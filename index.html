@@ -566,6 +566,7 @@ b.rb{background:linear-gradient(90deg,#ff7a7a,#ffd23f,#7aff9a,#7fe0ff,#d0a0ff);-
 #rhPad .rhb.on{opacity:1;transform:translateY(2px)}
 body.rhOn #ctrl{visibility:hidden}
 #frBox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,6,20,.72);z-index:60}#frBox.show{display:flex}
+#lfBox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,6,20,.72);z-index:90}#lfBox.show{display:flex}#lfBox p{margin:0;font-size:15px;line-height:1.6;text-align:center}
 #frList{width:100%;max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px}#frBox .jrow{display:flex;gap:8px;width:100%}#frBox .jrow input{flex:1;min-width:0}
 #frList .rm{flex-wrap:wrap}#frList .rm span i{font-style:normal;font-size:11px;margin-left:6px;color:#9fd8ff}#frList .rm span i.on{color:#7aff9a}#frList .acts{display:flex;gap:5px}
 #frList h4{margin:4px 0 0;font-size:12px;color:#ffd23f}#bFriends{position:relative}.frDot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;background:#ff4a6a;box-shadow:0 0 0 2px var(--ink);display:none}.frDot.on{display:block}
@@ -716,6 +717,7 @@ body.rhOn #ctrl{visibility:hidden}
 
 <div id="layBar"><b>拖曳按鍵調整位置</b><label>透明度<input type="range" id="layOp" min="0.15" max="1" step="0.05"></label><label>大小<input type="range" id="laySc" min="0.7" max="1.4" step="0.05"></label><button class="mb c-cy" id="layReset">重設</button><button class="mb c-gr" id="layDone">完成</button></div>
 <div id="toast"></div>
+<div id="lfBox"><div class="invw"><h3>本場判負</h3><p>你在另一個分頁進行中的對戰已判負</p><button class="mb sm" id="bLfOk">我知道了</button></div></div>
 <div id="bcast"><b>📢 全服廣播</b><span></span></div>
 <div class="scr" id="chat"><h2>全服聊天室</h2><div class="olc in"><i></i><span>在線 — 人</span></div>
   <div class="cbox"><div class="clist scrollable" id="chatList"></div>
@@ -4015,7 +4017,7 @@ async function enterLobby(){if(!ME){openLogin();return}
   if(NET.lobby)return;NET.sid=Math.random().toString(36).slice(2);NET.sin=Date.now();
   NET.lobby=joinChannel('xfb-lobby',ME.uid,{onPresence:(l,st)=>{if(loginDup(st?Object.values(st).flat():l))return;NET.lobbyList=l;renderRooms();if(NET.queueMode)tryMatch()},
     onMsg:(e,d)=>{if(e==='match'&&d.uids.includes(ME.uid)&&!NET.room&&NET.queueMode===d.mode){joinRoom(d.code,false,true,d.mode,null,d.teams)}
-      else if(e==='lf'&&d.uid===ME.uid&&NET.sid)toast('你在另一個分頁進行中的對戰已判負')},
+      else if(e==='lf'&&d.uid===ME.uid&&NET.sid)$('#lfBox').classList.add('show')},
     onError:()=>onMsg('連線伺服器失敗')});
   NET.lobby.track(lobbyMeta());}
 function leaveLobby(){if(NET.lobby){NET.lobby.leave();NET.lobby=null}}
@@ -4024,6 +4026,7 @@ function loginDup(all){if(!ME||!NET.sid||!all.some(m=>m&&m.uid===ME.uid&&m.sid&&
   NET.sid=null;setTimeout(()=>{if(G&&G.online&&!G.online.done){if(NET.lobby)NET.lobby.send('lf',{uid:ME.uid});if(NET.role==='host'){for(const f of G.fighters)if(f.netUid===ME.uid){f.out=true;f.alive=false}}
       else{netAbort('帳號已在其他地方登入');$('#rsTitle').textContent='落敗';$('#rsInfo').textContent='帳號已在其他地方登入，本場判負';AUTH.report(false,G.used?[...G.used]:[])}}else{if(NET.queueMode)cancelQueue();if(NET.room)leaveRoom(true);show('menu')}
     leaveLobby();toast('你的帳號已在其他地方登入，這個分頁已離開連線')},0);return true}
+$('#lfBox').onclick=e=>{if(e.target.id==='lfBox'||e.target.id==='bLfOk'){sfx('ui');$('#lfBox').classList.remove('show')}};
 function onMsg(t){const m=$('#onMsg');if(m)m.textContent=t||''}
 function drawPorts(root){root.querySelectorAll('canvas[data-ci]').forEach(cv=>{const c=CHARS[+cv.dataset.ci];if(!c)return;const g2=cv.getContext('2d');g2.clearRect(0,0,cv.width,cv.height);const e=baseBody({kind:'teacher',char:c,name:'',x:5,y:4,w:14,h:34,pal:cv.dataset.sk?skinPal(c,cv.dataset.sk):c.pal,face:+(cv.dataset.f||1),onGround:true});drawTeacher(g2,e,0,0)})}
 const MODE_SUB={'relay':'選3位老師',
