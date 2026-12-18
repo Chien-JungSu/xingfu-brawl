@@ -4014,7 +4014,7 @@ function lobbyMeta(extra){return Object.assign({uid:ME.uid,name:ME.name,st:'idle
 async function enterLobby(){if(!ME){openLogin();return}
   if(!LOCAL){try{await sbInit()}catch(e){onMsg('連線元件載入失敗，請確認網路');return}}
   show('online');renderOnline();
-  if(NET.lobby)return;NET.sid=Math.random().toString(36).slice(2);NET.sin=Date.now();
+  if(NET.lobby)return;NET.lfMsg='';NET.sid=Math.random().toString(36).slice(2);NET.sin=Date.now();
   NET.lobby=joinChannel('xfb-lobby',ME.uid,{onPresence:(l,st)=>{if(loginDup(st?Object.values(st).flat():l))return;NET.lobbyList=l;renderRooms();if(NET.queueMode)tryMatch()},
     onMsg:(e,d)=>{if(e==='match'&&d.uids.includes(ME.uid)&&!NET.room&&NET.queueMode===d.mode){joinRoom(d.code,false,true,d.mode,null,d.teams)}
       else if(e==='lf'&&d.uid===ME.uid&&NET.sid)$('#lfBox').classList.add('show')},
@@ -4023,8 +4023,8 @@ async function enterLobby(){if(!ME){openLogin();return}
 function leaveLobby(){if(NET.lobby){NET.lobby.leave();NET.lobby=null}}
 // 搶登：同一帳號在別的分頁或裝置較晚進入連線大廳時，這裡（較早的）退出連線；對戰中則判這個帳號落敗（房主：讓自己出局把比賽打完；對手端：離開房間，房主會判出局）
 function loginDup(all){if(!ME||!NET.sid||!all.some(m=>m&&m.uid===ME.uid&&m.sid&&m.sid!==NET.sid&&(m.sin>NET.sin||m.sin===NET.sin&&m.sid>NET.sid)))return false;
-  NET.sid=null;setTimeout(()=>{if(G&&G.online&&!G.online.done){if(NET.lobby)NET.lobby.send('lf',{uid:ME.uid});if(NET.role==='host'){for(const f of G.fighters)if(f.netUid===ME.uid){f.out=true;f.alive=false}}
-      else{netAbort('帳號已在其他地方登入');$('#rsTitle').textContent='落敗';$('#rsInfo').textContent='帳號已在其他地方登入，本場判負';AUTH.report(false,G.used?[...G.used]:[])}}else{if(NET.queueMode)cancelQueue();if(NET.room)leaveRoom(true);show('menu')}
+  NET.sid=null;setTimeout(()=>{if(G&&G.online&&!G.online.done){NET.lfMsg='帳號已在其他地方登入，本場判負';if(NET.lobby)NET.lobby.send('lf',{uid:ME.uid});if(NET.role==='host'){for(const f of G.fighters)if(f.netUid===ME.uid){f.out=true;f.alive=false}}
+      else{leaveRoom(true);const me=G.fighters.find(f=>f.netUid===ME.uid),ot=[...new Set(G.fighters.filter(f=>f.netUid&&(!me||f.team!==me.team)).map(f=>f.team))];if(me){me.out=true;me.alive=false}showResult(ot.length===1?ot[0]:-1)}}else{if(NET.queueMode)cancelQueue();if(NET.room)leaveRoom(true);show('menu')}
     leaveLobby();toast('你的帳號已在其他地方登入，這個分頁已離開連線')},0);return true}
 $('#lfBox').onclick=e=>{if(e.target.id==='lfBox'||e.target.id==='bLfOk'){sfx('ui');$('#lfBox').classList.remove('show')}};
 function onMsg(t){const m=$('#onMsg');if(m)m.textContent=t||''}
@@ -4266,7 +4266,7 @@ async function showResult(win){if(!G||!G.online||G.online.done)return;G.online.d
   show('result');sfx(won?'bell':'ui');
   setTimeout(()=>{$('#rsBoard').querySelectorAll('.nm').forEach(el=>countUp(el,+el.dataset.n,900))},700);
   const c0=ME?ME.coins:0;await AUTH.report(!!won,G&&G.used?[...G.used]:[]);const c1=ME?ME.coins:0;
-  $('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won?'<span>◎ <b id="rsCoin">'+c0+'</b>　<span class="plus">＋'+((c1-c0)||5)+'</span></span>':'<span>◎ <b>'+c1+'</b></span><i>贏了才有金幣喔</i>')+(ME?'<i>勝場 '+ME.wins+'</i>':'');if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
+  $('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won?'<span>◎ <b id="rsCoin">'+c0+'</b>　<span class="plus">＋'+((c1-c0)||5)+'</span></span>':'<span>◎ <b>'+c1+'</b></span><i>'+(NET.lfMsg||'贏了才有金幣喔')+'</i>')+(ME?'<i>勝場 '+ME.wins+'</i>':'');if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
   if(friendly){inChClose();NET.started=false;NET.role=null;NET.ready=false;try{NET.room.track(roomMeta())}catch(_){}if(NET.lobby&&NET.host)hostLobby();renderRoom()}
   else{leaveRoom(true);NET.role=null}updAcct()}
 function cdStart(){G.cd=3;cdShow(3);setTimeout(()=>{if(!G)return;const yz=G.fighters.some(f=>f.char&&f.char.id==='yingzhu'&&!f.isClone)||(G.online&&(NET.players||[]).some(p=>(CHARS[p.char]||{}).id==='yingzhu'));if(yz)voicePlay('yz_open')},300);try{inputReset()}catch(_){}}
