@@ -4024,12 +4024,13 @@ function leaveLobby(){if(NET.lobby){NET.lobby.leave();NET.lobby=null}}
 // 搶登：同一帳號在別的分頁或裝置較晚進入連線大廳時，這裡（較早的）退出連線；對戰中則判這個帳號落敗（房主：讓自己出局把比賽打完；對手端：離開房間，房主會判出局）
 function loginDup(all){if(!ME||!NET.sid||!all.some(m=>m&&m.uid===ME.uid&&m.sid&&m.sid!==NET.sid&&(m.sin>NET.sin||m.sin===NET.sin&&m.sid>NET.sid)))return false;
   NET.sid=null;setTimeout(()=>{if(G&&G.online&&!G.online.done){NET.lfMsg='帳號已在其他地方登入，本場判負';if(NET.lobby)NET.lobby.send('lf',{uid:ME.uid});
-      if(NET.role==='host')lkHost(ME.uid);else{if(NET.room)NET.room.send('lk',{uid:ME.uid});setTimeout(()=>leaveRoom(true),1000);lkEnd(ME.uid,lkWin(ME.uid))}}
+      if(NET.role==='host')lkHost(ME.uid);else{if(NET.room)NET.room.send('lk',{uid:ME.uid});setTimeout(()=>leaveRoom(true),1000);const me=G.fighters.find(f=>f.netUid===ME.uid),ts=[...new Set(G.fighters.filter(f=>f.netUid&&!f.out&&f.netUid!==ME.uid).map(f=>f.team))];lkEnd(ME.uid,ts.length===1&&(!me||ts[0]!==me.team)?ts[0]:-1)}}
     else{if(NET.queueMode)cancelQueue();if(NET.room)leaveRoom(true);show('menu');toast('你的帳號已在其他地方登入，這個分頁已離開連線')}leaveLobby()},0);return true}
-// 對戰中搶登：被搶登的帳號出局、比賽立刻結束，雙方畫面停住並跳出說明，按掉後進入原本的結算畫面
+// 對戰中搶登：被搶登的帳號出局並跳出說明。只剩一隊時比賽立刻結束、雙方畫面停住；2v2、亂鬥還有兩隊以上時，其他人繼續打（和斷線一樣）
 function lkWin(uid){const live=G.fighters.filter(f=>f.netUid&&!f.out&&f.netUid!==uid),ts=[...new Set(live.map(f=>f.team))];if(ts.length===1)return ts[0];
   const sc={};let w=null,b=-1;for(const f of live)sc[f.team]=(sc[f.team]||0)+f.stocks*10000+Math.max(0,f.hp);for(const t in sc){if(sc[t]>b){b=sc[t];w=+t}else if(sc[t]===b)w=null}return w}
-function lkHost(uid){if(!G||!G.online||G.online.over)return;for(const f of G.fighters)if(f.netUid===uid){f.out=true;f.alive=false}const w=lkWin(uid);if(NET.room)NET.room.send('end',{win:w,lk:uid});lkEnd(uid,w)}
+function lkHost(uid){if(!G||!G.online||G.online.over)return;for(const f of G.fighters)if(f.netUid===uid){f.out=true;f.alive=false;if(uid!==ME.uid)floatT(cx(f),f.y-20,f.name+' 帳號搶登，出局','#bbbbbb',10,1.5,-15)}
+  if(uid!==ME.uid&&new Set(G.fighters.filter(f=>f.netUid&&!f.out).map(f=>f.team)).size>1)return;const w=lkWin(uid);if(NET.room)NET.room.send('end',{win:w,lk:uid});lkEnd(uid,w)}
 function lkEnd(uid,w){if(!G||!G.online||G.online.done||state!=='play')return;G.online.over=G.online.done=true;state='lk';$('#ctrl').classList.remove('show');try{inputReset()}catch(_){}
   const me=G.fighters.find(f=>f.netUid===ME.uid),k=G.fighters.find(f=>f.netUid===uid),mine=uid===ME.uid;if(mine&&w==null)w=-1;
   lfPop('對戰結束',mine?'您已在其他地方登入，對戰結束':(me&&k&&me.team===k.team?'隊友':'對手')+'帳號發生搶登，對戰結束',()=>{if(mine&&!NET.host)leaveRoom(true);if(G&&G.online){G.online.done=false;showResult(w)}},'確定')}
