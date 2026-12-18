@@ -4275,7 +4275,7 @@ async function showResult(win){if(!G||!G.online||G.online.done)return;G.online.d
   show('result');sfx(won?'bell':'ui');
   setTimeout(()=>{$('#rsBoard').querySelectorAll('.nm').forEach(el=>countUp(el,+el.dataset.n,900))},700);
   const c0=ME?ME.coins:0;await AUTH.report(!!won,G&&G.used?[...G.used]:[]);const c1=ME?ME.coins:0;
-  $('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won?'<span>◎ <b id="rsCoin">'+c0+'</b>　<span class="plus">＋'+((c1-c0)||5)+'</span></span>':'<span>◎ <b>'+c1+'</b></span><i>'+(NET.lfMsg||'贏了才有金幣喔')+'</i>')+(ME?'<i>勝場 '+ME.wins+'</i>':'');if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
+  const gain=Math.max(0,c1-c0);$('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won?'<span>◎ <span class="plus">＋'+gain+'</span></span><i>持有 ◎ <b id="rsCoin">'+c0+'</b></i>':'<span>◎ <b>＋0</b></span><i>'+(NET.lfMsg||'贏了才有金幣喔')+'</i>')+(ME?'<i>累計勝場 '+ME.wins+'</i>':'');if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
   if(friendly){inChClose();NET.started=false;NET.role=null;NET.ready=false;try{NET.room.track(roomMeta())}catch(_){}if(NET.lobby&&NET.host)hostLobby();renderRoom()}
   else{leaveRoom(true);NET.role=null}updAcct()}
 function cdStart(){G.cd=3;cdShow(3);setTimeout(()=>{if(!G)return;const yz=G.fighters.some(f=>f.char&&f.char.id==='yingzhu'&&!f.isClone)||(G.online&&(NET.players||[]).some(p=>(CHARS[p.char]||{}).id==='yingzhu'));if(yz)voicePlay('yz_open')},300);try{inputReset()}catch(_){}}
