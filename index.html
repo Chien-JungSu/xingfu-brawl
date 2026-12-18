@@ -4018,9 +4018,10 @@ async function enterLobby(){if(!ME){openLogin();return}
     onError:()=>onMsg('連線伺服器失敗')});
   NET.lobby.track(lobbyMeta());}
 function leaveLobby(){if(NET.lobby){NET.lobby.leave();NET.lobby=null}}
-// 搶登：同一帳號在別的分頁或裝置較晚進入連線大廳時，這裡（較早的）退出連線
+// 搶登：同一帳號在別的分頁或裝置較晚進入連線大廳時，這裡（較早的）退出連線；對戰中則判這個帳號落敗（房主：讓自己出局把比賽打完；對手端：離開房間，房主會判出局）
 function loginDup(all){if(!ME||!NET.sid||!all.some(m=>m&&m.uid===ME.uid&&m.sid&&m.sid!==NET.sid&&(m.sin>NET.sin||m.sin===NET.sin&&m.sid>NET.sid)))return false;
-  NET.sid=null;setTimeout(()=>{if(G&&G.online&&!G.online.done)netAbort('帳號已在其他地方登入');else{if(NET.queueMode)cancelQueue();if(NET.room)leaveRoom(true);show('menu')}
+  NET.sid=null;setTimeout(()=>{if(G&&G.online&&!G.online.done){if(NET.role==='host'){for(const f of G.fighters)if(f.netUid===ME.uid){f.out=true;f.alive=false}}
+      else{netAbort('帳號已在其他地方登入');$('#rsTitle').textContent='落敗';$('#rsInfo').textContent='帳號已在其他地方登入，本場判負';AUTH.report(false,G.used?[...G.used]:[])}}else{if(NET.queueMode)cancelQueue();if(NET.room)leaveRoom(true);show('menu')}
     leaveLobby();toast('你的帳號已在其他地方登入，這個分頁已離開連線')},0);return true}
 function onMsg(t){const m=$('#onMsg');if(m)m.textContent=t||''}
 function drawPorts(root){root.querySelectorAll('canvas[data-ci]').forEach(cv=>{const c=CHARS[+cv.dataset.ci];if(!c)return;const g2=cv.getContext('2d');g2.clearRect(0,0,cv.width,cv.height);const e=baseBody({kind:'teacher',char:c,name:'',x:5,y:4,w:14,h:34,pal:cv.dataset.sk?skinPal(c,cv.dataset.sk):c.pal,face:+(cv.dataset.f||1),onGround:true});drawTeacher(g2,e,0,0)})}
