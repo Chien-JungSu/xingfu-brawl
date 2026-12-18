@@ -3880,6 +3880,11 @@ $('#bResume').onclick=()=>setPause(false);
 $('#bResetD').onclick=()=>{const d=G.dummy;if(!d)return;d.hp=d.maxHp;d.koT=0;d.x=d.homeX;d.y=GROUND_Y-d.h;d.vx=d.vy=0;d.stun=0;G.total=0;G.maxCombo=0;G.combo=0;setPause(false)};
 $('#bQuit').onclick=()=>{$('#dlg').style.display='none';SC=null;netQuit();ctrlEl.style.visibility='';state='menu';G=null;playMusic('menu');$('#ctrl').classList.remove('show');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);show('menu')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play'&&G&&!G.paused)setPause(true)});
+// 修正：主機切到背景時 requestAnimationFrame 會停，改用計時器繼續跑對戰邏輯，對手才不會整場凍結
+let hostBgT=0;document.addEventListener('visibilitychange',()=>{clearInterval(hostBgT);hostBgT=0;if(document.hidden&&NET.role==='host')hostBgT=setInterval(hostBgTick,200)});
+function hostBgTick(){if(!document.hidden||state!=='play'||!G||!G.online||NET.role!=='host'){clearInterval(hostBgT);hostBgT=0;return}
+  const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;
+  if(G.cd>0){cdTick(dt);return}acc+=dt;let n=0;while(acc>=1/60&&n<60){update(1/60);hostAfterUpdate();acc-=1/60;n++}if(n>=60)acc=0}
 
 // =====================================================================
 // ================= 連線、登入、排行榜、金幣 =================
@@ -4076,10 +4081,13 @@ function joinRoom(code,host,auto,mode,uids,teams){code=(code||'').toUpperCase().
 function leaveRoom(silent){try{invClose()}catch(_){}clearTimeout(NET.autoTimer);inChClose();clearInterval(NET.helloTimer);if(NET.room){if(NET.host)NET.room.send('close',{});NET.room.leave();NET.room=null}NET.members=[];NET.code=null;NET.host=false;NET.started=false;
   if(NET.lobby)NET.lobby.track(lobbyMeta({st:'idle'}));if(!silent){show('online');renderOnline()}}
 function hostMeta(){return NET.members.find(m=>m.host)}
+// 修正：房主短暫從名單消失（網路抖動、程式卡頓）先等 8 秒再中止；勝負已分時交給結算
+function hostGoneCheck(H){if(H){clearTimeout(NET.hostGoneT);NET.hostGoneT=0;return}if(NET.hostGoneT||(G&&G.online&&G.online.over))return;
+  NET.hostGoneT=setTimeout(()=>{NET.hostGoneT=0;if(NET.role==='client'&&!hostMeta())netAbort('房主離線，對戰中止')},8000)}
 function roomPresence(list){NET.members=list.slice().sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));const H=hostMeta();
   if(!NET.host&&H){NET.hostSeen=Date.now();if(H.mode)NET.mode=H.mode}
   if(NET.started){if(NET.role==='host'&&G&&G.online){for(const f of G.fighters)if(f.netUid&&!f.out&&!NET.members.some(m=>m.uid===f.netUid)){f.out=true;f.alive=false;floatT(cx(f),f.y-20,f.name+' 離線','#bbbbbb',10,1.5,-15)}}
-    else if(NET.role==='client'&&!H){netAbort('房主離線，對戰中止')}return}
+    else if(NET.role==='client')hostGoneCheck(H);return}
   if(!NET.auto&&NET.code){const n=(MODES[NET.mode]||MODES['1v1']).n;if(NET.members.length>n){const i=NET.members.findIndex(m=>m.uid===ME.uid);if(!NET.host&&i>=n&&!NET.members[i].host){leaveRoom();onMsg('房間已滿，無法加入');return}NET.members=NET.members.filter((m,j)=>j<n||m.host)}}
   hostLobby();
   if(NET.auto&&NET.host&&NET.expect&&NET.expect.every(u=>NET.members.some(m=>m.uid===u)))setTimeout(()=>{if(!NET.started)hostStart()},400);
@@ -4180,7 +4188,7 @@ function snapshot(){for(const p of G.projs)if(!p._id)p._id=++PID;
   return{s:++NET.seq,t:Math.round(G.t*100)/100,f:G.fighters.filter(e=>e.alive!==false||e.netUid).map(e=>{const o=ser(e,true);o.cid=e.char.id;return o}),pj:ser(G.projs),tr:ser(G.terrains),fo:ser(G.foams),sw:ser(G.swords),pi:ser(G.pillars),ha:ser(G.hands),wv:ser(G.waves),fx:ser(G.fx),fl:ser(newOnly(G.floats,30)),
     bn:ser(G.banner),dm:ser(G.domain),po:ser(G.pool),bo:ser(G.booths||[]),mk:ser(G.mkts||[]),cr:ser(G.crash),co:ser(G.court),cu:G.cut?{id:G.cut.id,t:G.cut.t,dur:G.cut.dur}:null,ex:ser(G.exec),sk:Math.round(G.shake*10)/10,
     pa:newOnly(G.parts,45).map(p=>p.ring?[p.x|0,p.y|0,0,0,'R',+p.life.toFixed(2),p.max]:[p.x|0,p.y|0,p.vx|0,p.vy|0,p.col,+p.life.toFixed(2),p.max,p.size,p.grav|0]),
-    ack:NET.ack,pack:NET.lastP,snd:NET.sndq.splice(0),on:{time:Math.round(G.online.time*10)/10,over:G.online.over,st:G.fighters.filter(e=>e.netUid).map(e=>[e.netUid,e.stocks,e.out?1:0])}}}
+    ack:NET.ack,pack:NET.lastP,snd:NET.sndq.splice(0),on:{time:Math.round(G.online.time*10)/10,over:G.online.over,win:G.online.win,st:G.fighters.filter(e=>e.netUid).map(e=>[e.netUid,e.stocks,e.out?1:0])}}}
 function resolveRefs(v){if(v==null||typeof v!=='object')return v;if(Array.isArray(v)){for(let i=0;i<v.length;i++)v[i]=resolveRefs(v[i]);return v}
   if(v.$f!=null)return NET.fmap.get(v.$f)||null;for(const k in v)v[k]=resolveRefs(v[k]);return v}
 function applySnap(S){if(!G||!G.online)return;if(S.s&&S.s<=(NET.lastS||0)&&S.s>(NET.lastS||0)-500)return;NET.lastS=S.s||0;const now=performance.now(),list=[];
@@ -4207,7 +4215,10 @@ function applySnap(S){if(!G||!G.online)return;if(S.s&&S.s<=(NET.lastS||0)&&S.s>(
         if(fo.onGround&&NET.pred.onGround)NET.pred.jumps=2}}
       me.x=me._px=me._tx=NET.pred.x+NET.vo.x;me.y=me._py=me._ty=NET.pred.y+NET.vo.y;me.vx=NET.pred.vx;me.onGround=NET.pred.onGround;me.walkT=NET.myWalk;if(NET.myFace)me.face=NET.myFace}}
   if(!NET.tInit){G.t=S.t;NET.tInit=1}NET.snapAt=now;for(const n of S.snd||[])sfx(n);
-  G.online.time=S.on.time;G.online.st=S.on.st;}
+  G.online.time=S.on.time;G.online.st=S.on.st;onlineSnapExtra(S.on);}
+// 修正：對手端從快照得知勝負，就算 'end' 訊息遺失也會自己結算
+function onlineSnapExtra(on){if(!G||!G.online)return;
+  if(on.over&&!G.online.over){G.online.over=true;G.online.win=on.win;const w=on.win;setTimeout(()=>{if(G&&G.online&&!G.online.done&&NET.role==='client')showResult(w)},3500)}}
 function clientFrame(dt){const jp=!!latch.jump,d=clientInput(),now=performance.now(),me=G.player;
   if(me&&me.alive!==false&&predictable(me)){
     if(!NET.pred){NET.pred={x:me.x,y:me.y,vx:me.vx||0,vy:me.vy||0,onGround:!!me.onGround,jumps:me.onGround?2:1};NET.vo={x:0,y:0}}
