@@ -4026,11 +4026,11 @@ function loginDup(all){if(!ME||!NET.sid||!all.some(m=>m&&m.uid===ME.uid&&m.sid&&
   NET.sid=null;setTimeout(()=>{if(G&&G.online&&!G.online.done){NET.lfMsg='帳號已在其他地方登入，本場判負';if(NET.lobby)NET.lobby.send('lf',{uid:ME.uid});
       if(NET.role==='host')lkHost(ME.uid);else{if(NET.room)NET.room.send('lk',{uid:ME.uid});setTimeout(()=>leaveRoom(true),1000);const me=G.fighters.find(f=>f.netUid===ME.uid),ts=[...new Set(G.fighters.filter(f=>f.netUid&&!f.out&&f.netUid!==ME.uid).map(f=>f.team))];lkEnd(ME.uid,ts.length===1&&(!me||ts[0]!==me.team)?ts[0]:-1)}}
     else{if(NET.queueMode)cancelQueue();if(NET.room)leaveRoom(true);show('menu');toast('你的帳號已在其他地方登入，這個分頁已離開連線')}leaveLobby()},0);return true}
-// 對戰中搶登：被搶登的帳號出局並跳出說明。只剩一隊時比賽立刻結束、雙方畫面停住；2v2、亂鬥還有兩隊以上時，其他人繼續打（和斷線一樣）
+// 對戰中搶登：被搶登的帳號出局並跳出說明。只剩一隊時比賽立刻結束、雙方畫面停住；2v2、亂鬥還有兩隊以上時，其他人繼續打，房主被搶登則由房主分頁跑完比賽
 function lkWin(uid){const live=G.fighters.filter(f=>f.netUid&&!f.out&&f.netUid!==uid),ts=[...new Set(live.map(f=>f.team))];if(ts.length===1)return ts[0];
   const sc={};let w=null,b=-1;for(const f of live)sc[f.team]=(sc[f.team]||0)+f.stocks*10000+Math.max(0,f.hp);for(const t in sc){if(sc[t]>b){b=sc[t];w=+t}else if(sc[t]===b)w=null}return w}
-function lkHost(uid){if(!G||!G.online||G.online.over)return;for(const f of G.fighters)if(f.netUid===uid){f.out=true;f.alive=false;if(uid!==ME.uid)floatT(cx(f),f.y-20,f.name+' 帳號搶登，出局','#bbbbbb',10,1.5,-15)}
-  if(uid!==ME.uid&&new Set(G.fighters.filter(f=>f.netUid&&!f.out).map(f=>f.team)).size>1)return;const w=lkWin(uid);if(NET.room)NET.room.send('end',{win:w,lk:uid});lkEnd(uid,w)}
+function lkHost(uid){if(!G||!G.online||G.online.over)return;for(const f of G.fighters)if(f.netUid===uid){f.out=true;f.alive=false;floatT(cx(f),f.y-20,f.name+' 帳號搶登，出局','#bbbbbb',10,1.5,-15)}
+  if(new Set(G.fighters.filter(f=>f.netUid&&!f.out).map(f=>f.team)).size>1){if(uid===ME.uid){$('#ctrl').classList.remove('show');try{inputReset()}catch(_){}lfPop('本場判負','您已在其他地方登入，本場判負。其他玩家會繼續對戰，結束後顯示結算',null,'確定')}return}const w=lkWin(uid);if(NET.room)NET.room.send('end',{win:w,lk:uid});lkEnd(uid,w)}
 function lkEnd(uid,w){if(!G||!G.online||G.online.done||state!=='play')return;G.online.over=G.online.done=true;state='lk';$('#ctrl').classList.remove('show');try{inputReset()}catch(_){}
   const me=G.fighters.find(f=>f.netUid===ME.uid),k=G.fighters.find(f=>f.netUid===uid),mine=uid===ME.uid;if(mine&&w==null)w=-1;
   lfPop('對戰結束',mine?'您已在其他地方登入，對戰結束':(me&&k&&me.team===k.team?'隊友':'對手')+'帳號發生搶登，對戰結束',()=>{if(mine&&!NET.host)leaveRoom(true);if(G&&G.online){G.online.done=false;showResult(w)}},'確定')}
@@ -4260,7 +4260,7 @@ function hostAfterUpdate(){if(!G||!G.online)return;NET.tick++;
     for(const p of NET.players){if(p.uid===ME.uid)continue;if(!(p2pOpenTo(p.uid)&&p2pSend(p.uid,'snap',S)))need=true}
     if(need)NET.room.send('snap',S)}
   if(NET.tick%60===0)p2pStatus()}
-async function showResult(win){if(!G||!G.online||G.online.done)return;G.online.done=true;const me=NET.players.find(p=>p.uid===ME.uid),won=win!=null&&me&&me.team===win;
+async function showResult(win){if(!G||!G.online||G.online.done)return;G.online.done=true;const me=NET.players.find(p=>p.uid===ME.uid),won=win!=null&&me&&me.team===win&&!NET.lfMsg;
   state='menu';$('#ctrl').classList.remove('show');playMusic('menu');
   const rows=G.fighters.filter(f=>f.netUid).map(f=>({uid:f.netUid,name:f.name,team:f.team,ci:CHARS.indexOf(f.char),skin:f.skin,dd:Math.round(f.dd||0),kos:f.kos||0,st:f.out?0:Math.max(0,f.stocks|0),win:win!=null&&f.team===win}));
   rows.sort((a,b)=>(b.win-a.win)||(b.st-a.st)||(b.dd-a.dd));
