@@ -622,6 +622,8 @@ body.rhOn #ctrl{visibility:hidden}
       <label>帳號名稱（2～12 字，會顯示在對戰中）<input id="lgName" placeholder="例如：Jayvan" maxlength="12" autocomplete="username"></label>
       <label>密碼（至少 6 碼）<input id="lgPw" type="password" placeholder="••••••" autocomplete="current-password"></label>
       <div class="row"><button class="mb c-gr" id="bSignup">註冊新帳號</button><button class="mb" id="bLogin">登入</button></div>
+      <button class="mb" id="bGoogle" style="background:#fff;color:#1a1424;box-shadow:0 5px 0 #9aa3c8,0 9px 0 #000;margin-top:4px">用 Google 帳號登入</button>
+      <div class="sub2" style="font-size:11px">已經有舊帳號？請先用帳號密碼登入，再按主選單帳號列的「綁定Google」，戰績會保留，之後就能直接用 Google 登入</div>
       <div class="msg" id="lgMsg"></div>
       <div class="sub2" style="font-size:11px">不想註冊？單人訓練、故事模式和聊天室都能用訪客身分玩</div>
     </div>
@@ -1250,7 +1252,7 @@ const PAL_JB={skin:'#e8b58e',skinD:'#c48f68',hair:'#121014',hairH:'#3a3440',shir
 const ATK={1:{dur:.26,a0:.08,a1:.15,dmg:28,kb:50,up:0,range:28},2:{dur:.3,a0:.1,a1:.19,dmg:32,kb:70,up:40,range:30},3:{dur:.42,a0:.15,a1:.26,dmg:55,kb:240,up:170,range:36}};
 const ATK_JB={1:{dur:.3,a0:.1,a1:.18,dmg:30,kb:60,up:30,range:34},2:{dur:.32,a0:.11,a1:.2,dmg:34,kb:80,up:60,range:34},3:{dur:.5,a0:.2,a1:.3,dmg:62,kb:200,up:230,range:42}};
 const PAL_XJ={skin:'#e9b996',skinD:'#c8916d',hair:'#2b2729',hairH:'#8a8688',shirt:'#b8bbc0',shirtL:'#d6d8dc',shirtD:'#8f9297',trim:'#1e2444',btn:'#e8e8ea',logo:'#2a2a33',pants:'#2c3e68',pantsL:'#47598a',pantsD:'#1f2c4c',shoe:'#16171b',sole:'#2c2c31',glass:'#26262b',lens:'#cfe2ea',eye:'#1a1418',mouth:'#9a4a4a',teeth:'#ffffff',watch:'#c9cdd3'};
-const ATK_XJ={1:{dur:.26,a0:.085,a1:.155,dmg:25,kb:45,up:20,range:28},2:{dur:.28,a0:.095,a1:.175,dmg:28,kb:60,up:40,range:28},3:{dur:.47,a0:.19,a1:.285,dmg:56,kb:220,up:170,range:38}};
+const ATK_XJ={1:{dur:.26,a0:.085,a1:.155,dmg:28,kb:45,up:20,range:28},2:{dur:.28,a0:.095,a1:.175,dmg:31,kb:60,up:40,range:28},3:{dur:.47,a0:.19,a1:.285,dmg:60,kb:220,up:170,range:38}};
 const PAL_TIM={skin:'#e8b48e',skinD:'#c48c68',hair:'#1c1a1e',hairH:'#45404c',shirt:'#1f8a9a',shirtL:'#3fb0bf',shirtD:'#156572',trim:'#177482',logo:'#eef6f7',pants:'#1c2236',pantsL:'#2e3752',pantsD:'#141828',shoe:'#2b3c72',sole:'#d8dce6',glass:'#141414',lens:'#a8cbe6',eye:'#141414',mouth:'#8a3a3a',teeth:'#ffffff',watch:'#1a1a1a'};
 const PAL_XQ={skin:'#efc4a2',skinD:'#cf9c7c',hair:'#18161a',hairH:'#3c3644',shirt:'#f6f2f3',shirtD:'#d9d1d5',stripe:'#c07888',cuff:'#ffffff',pants:'#16161a',pantsL:'#2c2c34',pantsD:'#0c0c10',shoe:'#f3b6c3',sole:'#ffffff',glass:'#3a3a3a',lens:'#d4e8f4',eye:'#18161a',mouth:'#b0545c',teeth:'#ffffff',earring:'#c9a0ff',watch:'#1a1a1a'};
 const ATK_TIM={1:{dur:.26,a0:.085,a1:.155,dmg:26,kb:45,up:20,range:28},2:{dur:.28,a0:.095,a1:.175,dmg:29,kb:60,up:40,range:28},3:{dur:.46,a0:.18,a1:.28,dmg:57,kb:220,up:170,range:38}};
@@ -1265,35 +1267,35 @@ const CHARS=[
   {id:'maoniang',name:'貓娘',sub:'興附學生',hp:1000,pal:PAL_MN,ok:true,weapon:'paw',look:{},atk:ATK_MN,cd:[0,5,8,10,30],btn:['爪擊','萌萌喵','貼貼','喵軍'],
    info:'穿著女僕裝的男學生，移動速度比老師們快 12%。<br><b>普攻・貓爪連擊</b>：抓、抓、三爪重擊，第三下把人打飛。<br><b>技1 爪擊突進</b>：高速衝刺穿過敵人，路徑上每個人都受到 55 傷害並暈眩 0.5 秒；有打到人的話，冷卻直接減半。<br><b>技2 萌萌喵～♥</b>：比心發出愛心波，穿透前方所有敵人造成 40 傷害並「被萌到」1.3 秒：只能朝貓娘走過來，不能攻擊也不能放技能。<br><b>技3 貼貼</b>：黏在前方敵人身上 2 秒，期間不會被打下來（還是會受傷），對方不能移動（Boss 例外）並持續扣血，貓娘每下回 5 血；最後一腳踢飛造成 40 傷害。<br><b>大招 萌萌喵・喵星大軍</b>：施放瞬間無敵。14 隻貓從畫面兩側衝出來（每隻 22 傷害並讓對方變慢），最後一隻巨大貓掌從天而降，砸中造成 110 傷害並暈眩 1 秒。'},
   {id:'guoshi',name:'士士',sub:'地理科',hp:1000,pal:PAL,ok:true,weapon:'stick',look:{glasses:1,spiky:2,polo:1,pocket:1,untuck:1,smile:1,sole:1,short:1},atk:ATK,cd:[0,5,7,7,25],btn:['雞湯','位置','召喚','實察'],
-   info:'<b>普攻・教鞭三連擊</b>：點、劈、刺，第三下會把人打飛。<br><b>技1 心靈雞湯</b>：吐出勵志字句，命中暈眩 1.3 秒，並讓對方「喝下心靈雞湯」，5 秒內每 0.5 秒持續扣血。<br><b>技2 地理位置</b>：丟出圖釘彈，爆炸時傳送到爆炸點。<br><b>技3 地理召喚</b>：隨機召喚盆地（兩座山圍住前方）、台地（抬高地形）或溪流（往前沖退敵人）。地形 3 秒，溪流 2 秒。<br><b>技4 地理實察</b>：展開大里杙領域 10 秒，召喚反色分身「土土」（傷害與本體相同，會用技1、技3），領域內技2 變成與分身換位。'},
+   info:'<b>普攻・教鞭三連擊</b>：點、劈、刺，第三下會把人打飛。<br><b>技1 心靈雞湯</b>：吐出勵志字句，命中暈眩 1 秒，並讓對方「喝下心靈雞湯」，5 秒內每 0.5 秒持續扣血。<br><b>技2 地理位置</b>：丟出圖釘彈，爆炸時傳送到爆炸點。<br><b>技3 地理召喚</b>：隨機召喚盆地（兩座山圍住前方）、台地（抬高地形）或溪流（往前沖退敵人）。地形 3 秒，溪流 2 秒。<br><b>技4 地理實察</b>：展開大里杙領域 10 秒，召喚反色分身「土土」（傷害與本體相同，會用技1、技3），領域內技2 變成與分身換位。'},
   {id:'junbao',name:'Bao哥',sub:'數學科',hp:1000,pal:PAL_JB,ok:true,weapon:'tri',look:{tee:1,bowl:1,gentle:1,sole:1,short:1,untuck:1,plain:1,headset:1,bracelet:1},atk:ATK_JB,cd:[0,6,7,9,25],btn:['骰子','函數','根號','Bao力'],
-   info:'<b>普攻・大三角板</b>：橫掃、下劈、高舉重砸，第三下把人挑飛。<br><b>技1 機率骰子</b>：擲出大骰子，碰到敵人或彈地兩次後爆開，擲出 1～6 點：點數越大傷害與範圍越大；6 點暴擊暈眩 1 秒，1 點則 Bao哥回血 45。<br><b>技2 函數衝刺</b>：自動朝向最近的敵人，依相對位置沿函數圖形衝刺：同高度走正弦波、敵人在上方走拋物線、在下方走一次函數，路線上會顯示對應的函數式。<br><b>技3 根號牢籠</b>：巨大的 √ 從天而降砸在最近的敵人身上（範圍更大），不論在空中或地面，被砸到都會被打回地面並定身 1.6 秒。<br><b>技4 Bao力份子</b>：比出手槍手勢指向敵人，敵人被 6 團刮鬍泡包圍並被持續狂射 3 秒，期間完全不能動。'},
+   info:'<b>普攻・大三角板</b>：橫掃、下劈、高舉重砸，第三下把人挑飛。<br><b>技1 機率骰子</b>：擲出大骰子，碰到敵人或彈地兩次後爆開，擲出 1～6 點：點數越大傷害與範圍越大；6 點暴擊暈眩 1 秒，1 點則 Bao哥回血 45。<br><b>技2 函數衝刺</b>：自動朝向最近的敵人，依相對位置沿函數圖形衝刺：同高度走正弦波、敵人在上方走拋物線、在下方走一次函數，路線上會顯示對應的函數式。<br><b>技3 根號牢籠</b>：巨大的 √ 從天而降砸在最近的敵人頭上（落下前有一瞬間可以閃開），不論在空中或地面，被砸到都會被打回地面並定身 1.2 秒。<br><b>技4 Bao力份子</b>：比出手槍手勢指向敵人，敵人被 6 團刮鬍泡包圍並被持續狂射 3 秒，期間完全不能動。'},
   {id:'yingzhu',name:'珠珠姐',sub:'國文科',hp:1050,pal:PAL_YZ,ok:true,weapon:'book',look:{bun:1,vneck:1,wide:1,headset:1,sole:1,gentle:1,untuck:1,short:1,watch:1},atk:ATK_YZ,cd:[0,5,8,7,28],btn:['退秦','舞劍','死當','作文'],
    info:'<b>普攻・國文課本</b>：拿課本拍、劈、重砸，第三下把人拍飛。<br><b>技1 燭之武退秦師</b>：一句「退！」化成文字衝擊波往前推，穿透所有敵人並大幅擊退。<br><b>技2 鴻門宴・項莊舞劍</b>：召喚一把劍在身邊飛舞 2.4 秒，意在沛公，會自動閃到最近的敵人兩側連續斬擊。<br><b>技3 死當</b>：丟出紅色「死當」印章，命中後對方 2 秒內的技能傷害只剩 39%。<br><b>技4 收作文囉</b>：全場敵人都欠一篇作文。要打中珠珠姐一下才算交出，交的時候依拖了幾秒受到傷害，越晚交傷害呈指數暴增；拖到 12 秒會被強制記遲交。'},
-  {id:'cangge',name:'蒼哥',sub:'公民科',hp:1000,pal:PAL_CG,ok:true,weapon:'gavel',look:{},atk:ATK_CG,cd:[0,6,8,8,35],btn:['三權','無形手','碎唸','審判'],
-   info:'<b>普攻・法槌</b>：法槌敲、再敲、高舉重錘，第三下震飛對手。<br><b>技1 三權分立</b>：前方依序升起行政、立法、司法三根石柱，每根都把敵人往上頂。<br><b>技2 看不見的手</b>：經濟學那隻「看不見的手」從天而降，抓住最近的敵人往你這邊甩。<br><b>技3 碎唸爆音波</b>：<b>按住</b>持續朝前方發射碎唸（最多 3 秒），被打中會被釘住並持續扣血，放開就停。<br><b>技4 公民審判</b>：全場定格、強制開庭 5 秒。依被告累計對你造成的傷害判刑：傷害罪（沒收技能）、重傷罪與殺人未遂（監禁＋沒收）；若你血量低於 5% 且對方血量超過你 10 倍，判殺人罪死刑——10 秒內蒼哥只要攻擊命中對方一下（普攻或技能），即一擊必殺；單純身體碰到不算。'},
+  {id:'cangge',name:'蒼哥',sub:'公民科',hp:1000,pal:PAL_CG,ok:true,weapon:'gavel',look:{},atk:ATK_CG,cd:[0,5,8,7,35],btn:['三權','無形手','碎唸','審判'],
+   info:'<b>普攻・法槌</b>：法槌敲、再敲、高舉重錘，第三下震飛對手。<br><b>技1 三權分立</b>：前方依序升起行政、立法、司法三根石柱，每根都把敵人往上頂（每根 40 傷害並短暫暈眩）。<br><b>技2 看不見的手</b>：經濟學那隻「看不見的手」從天而降，抓住最近的敵人往你這邊甩。<br><b>技3 碎唸爆音波</b>：<b>按住</b>持續朝前方發射碎唸（最多 3 秒），被打中會被釘住並持續扣血，放開就停。<br><b>技4 公民審判</b>：全場定格、強制開庭 5 秒。依被告累計對你造成的傷害判刑：傷害罪（沒收技能）、重傷罪與殺人未遂（監禁＋沒收）；若你血量低於 5% 且對方血量超過你 10 倍，判殺人罪死刑——10 秒內蒼哥只要攻擊命中對方一下（普攻或技能），即一擊必殺；單純身體碰到不算。'},
   {id:'guangshun',name:'廣順',sub:'體育科',hp:1060,pal:PAL_GS,ok:true,weapon:'fist',look:{},atk:ATK_GS,cd:[0,6,8,7,30],btn:['暴扣','桌球','籃球','泳池'],
    info:'<b>普攻・體育拳</b>：刺拳、刺拳、上勾拳，第三下把人打上天。<br><b>技1 羽毛球暴扣</b>：跳起來扣殺。面向的方向有敵人才會自動瞄準，背對敵人就往前方地面一般扣殺。<br><b>技2 桌球連打</b>：<b>按住</b>才會連續對打（射程 220；範圍內沒人就會打空並進入冷卻，對手中途跑太遠也接不到），每一球路徑隨機，球打到人會彈回來、你再打回去，越打越快、越打越痛，最多 9 連打；放開後球回來就結束。連打期間有<b>霸體</b>，一般攻擊打不斷，吃到大招、強力暈眩或累積受傷 90 才會破。<br><b>技3 爆破籃球</b>：丟出籃球，彈跳三次或碰到敵人就爆炸。<br><b>技4 游泳池</b>：地板變成泳池 12 秒（平台還在），廣順移動與傷害 ×1.5，技3 變成游泳衝刺；在水裡出的每一招都會激起水花追加傷害，暴扣打進水裡會掀起小海嘯。掉進水裡的人都要游泳。'},
   {id:'shishi',name:'儀姐',sub:'公民科',hp:1100,pal:PAL_SS,ok:true,weapon:'scroll',look:{},atk:ATK_SS,cd:[0,5,8,11,28],btn:['通膨','供需','補貼','恐慌'],
-   info:'<b>普攻・國富論</b>：用捲起來的《國富論》拍、掃、重敲，第三下把人打飛。<br><b>技1 通貨膨脹</b>：撒出一疊鈔票往前飛，命中造成 50 傷害，並讓對方「貨幣貶值」4 秒：期間受到的所有傷害 +15%。<br><b>技2 供需法則</b>：在前方畫出供給線與需求線，交會點形成「市場均衡」，0.4 秒後把周圍的敵人全部吸到均衡點，造成 48 傷害並暈眩 0.5 秒。<br><b>技3 政府補貼</b>（唯一的回血技）：自己回復 90 血，身邊 150 範圍內的隊友回復 65 血（冷卻 11 秒）。<br><b>大招 經濟大恐慌</b>（大招能量累積較慢）：股市崩盤！一條暴跌的紅色 K 線劃過全場，所有敵人受到 90 傷害並「破產」：大招能量歸零、三個技能全部重新冷卻，而且 3 秒內移動變慢。'},
+   info:'<b>普攻・國富論</b>：用捲起來的《國富論》拍、掃、重敲，第三下把人打飛。<br><b>技1 通貨膨脹</b>：撒出一疊鈔票往前飛，命中造成 50 傷害，並讓對方「貨幣貶值」4 秒：期間受到的所有傷害 +15%。<br><b>技2 供需法則</b>：在前方畫出供給線與需求線，交會點形成「市場均衡」，0.4 秒後把周圍的敵人全部吸到均衡點，造成 48 傷害並暈眩 0.5 秒。<br><b>技3 政府補貼</b>（唯一的回血技）：自己回復 90 血，身邊 150 範圍內的隊友回復 65 血（冷卻 11 秒）。<br><b>大招 經濟大恐慌</b>（大招能量累積較慢）：股市崩盤！一條暴跌的紅色 K 線劃過全場，所有敵人受到 90 傷害並「破產」：大招能量減半、三個技能全部重新冷卻，而且 3 秒內移動變慢。'},
   {id:'xiaojie',name:'小介',sub:'物理科',hp:1000,pal:PAL_XJ,ok:true,weapon:'fist',look:{},atk:ATK_XJ,cd:[0,7,8,9,30],btn:['重力','干涉','撿鞋','引力'],
-   info:'<b>普攻・物理拳</b>：直拳、下勾拳，第三下「F = ma」推掌把人推飛。<br><b>技1 重力加速度</b>：在地面會先跳起來，到最高點再朝最近的敵人俯衝；已經在空中就直接俯衝。<b>起點越高傷害越高</b>（24～90），落地還有小範圍震波。<br><b>技2 干涉</b>：發射紅藍兩道光波交織成的干涉波，命中造成 24 傷害，並讓對方<b>左右移動顛倒 2 秒</b>。<br><b>技3 撿鞋運動</b>：把鞋子丟出去，落地後留在場上 8 秒。敵人撿到（或直接被砸中）會被<b>定身 3 秒並持續扣血</b>；小介自己或隊友撿到則<b>3 秒內持續回血</b>。<br><b>大招 萬有引力</b>：紫色重力場籠罩全場，所有敵人被壓在地上 3 秒動彈不得。期間小介的技能<b>100% 命中，而且同時命中每一個敵人</b>。'},
+   info:'<b>普攻・物理拳</b>：直拳、下勾拳，第三下「F = ma」推掌把人推飛。<br><b>技1 重力加速度</b>：在地面會先跳起來，到最高點再朝最近的敵人俯衝；已經在空中就直接俯衝。<b>起點越高傷害越高</b>（38～100），俯衝會穿過擋路的平台，落地還有小範圍震波。<br><b>技2 干涉</b>：發射紅藍兩道光波交織成的干涉波，命中造成 40 傷害，並讓對方<b>左右移動顛倒 2 秒</b>。<br><b>技3 撿鞋運動</b>：把鞋子丟出去，落地後留在場上 8 秒。敵人撿到（或直接被砸中）會被<b>定身 3 秒並持續扣血</b>；小介自己或隊友撿到則<b>3 秒內持續回血</b>。<br><b>大招 萬有引力</b>：紫色重力場籠罩全場，所有敵人被壓在地上 3 秒動彈不得。期間小介的技能<b>100% 命中，而且同時命中每一個敵人</b>。'},
   {id:'tim',name:'Tim',sub:'數學科',hp:1000,pal:PAL_TIM,ok:true,weapon:'fist',look:{},atk:ATK_TIM,cd:[0,7,8,10,30],btn:['等差','向量','集合','報名費'],
    info:'<b>普攻・解題拳</b>：兩記直拳，第三下全力推掌把人推飛。<br><b>技1 等差數列</b>：前方先出現一排藍色半透明殘影（間距相等的等差數列），接著沿殘影一格一格閃現衝刺撞向敵人；衝得越遠，殘影越多、傷害越高。<br><b>技2 向量</b>：從最近的敵人身上畫出一支向量 AB→ 指向 Tim，把敵人<b>整個拉到 Tim 面前</b>，造成 30 傷害並暈眩 0.45 秒，方便接普攻連段。<br><b>技3 集合</b>：在最近的敵人身上畫出 A、B 兩個交疊的大圓（範圍大、很難躲）。站在 <b>A∩B 交集</b>的敵人受 60 傷害並<b>定身 1.2 秒</b>，只在其中一個圓裡受 25 傷害。<br><b>大招 繳報名費</b>：強制向所有敵人收報名費，扣除目前血量的一定比例並<b>全部補給 Tim</b>。敵人越多每人收越少：1～5 人依序 25%、20%、15%、10%、5%。'},
   {id:'xiaoqi',name:'小祈',sub:'生物科',hp:1000,pal:PAL_XQ,ok:true,weapon:'fist',look:{},atk:ATK_XQ,cd:[0,6,11,9,30],btn:['分裂','光合','病毒','極寒'],
    info:'<b>普攻・掌擊</b>：兩記掌擊，第三下推掌把人推飛。<br><b>技1 細胞分裂</b>：丟出一顆細胞，飛行中一分為二、再分成四，散開打中多個敵人。母細胞 55、分裂後 38、最小的 28 傷害；打中人時會當場分裂，碎片能再打一次同一個人（每一代最多一次），貼身全中最多 121。<br><b>技2 光合作用</b>：在腳邊種下一株植物 4 秒，持續幫自己和附近隊友回血（每人最多約 80）。<br><b>技3 病毒感染</b>：射出病毒，命中後 3 秒內持續扣血；被感染的人碰到自己的隊友會<b>把病毒傳染出去</b>。這一波病毒只流行 6 秒，而且<b>每個人每一波只會被感染一次</b>，痊癒後要等小祈下一次放技能才會再中。<br><b>大招 極寒領域</b>（大招能量累積較慢）：講一個冷笑話，全場進入極寒 10 秒：所有敵人<b>移動速度 -20%</b>，而且尷尬到 <b>2 秒內放不出技能</b>。<br>有 <b>1%</b> 機率講出真的好笑的笑話：所有敵人笑到動彈不得 5 秒（沒有極寒效果），小祈和隊友不會笑，而且<b>傷害 ×2 持續 10 秒並回復 100 血</b>。'},
-  {id:'chelsea',name:'Chelsea',sub:'英文科',hp:1000,pal:PAL_CH,ok:true,weapon:'fist',look:{},atk:ATK_CH,cd:[0,6,7,14,30],btn:['紅筆','單字卡','過去式','找趴呢'],
-   info:'<b>普攻・Phonics 拳</b>：兩記直拳，第三下推掌把人推飛。<br><b>技1 紅筆批改</b>：拿紅筆朝最近的敵人一劃衝過去，路上每個敵人受 55 傷害並被挑飛，還會被打上紅色「✗」4 秒：<b>攻擊力 -30%、受到的傷害 +15%</b>。<br><b>技2 單字卡</b>：一次扇形射出 3 張單字卡，每張 24 傷害。<br><b>技3 過去式</b>：把自己倒轉回 3 秒前的位置和血量（血量只會變多），同時解除暈眩、定身和持續傷害。<br><b>大招 找趴呢</b>（大招能量累積較慢）：全場被傳送到派對小地圖 10 秒，兩兩配對 1v1；人數是奇數時隨機一人變成「曠野裡的孤狼」。<b>孤狼是自己人</b>：變身狼人，速度和攻擊 ×1.2，可以穿越各個場地到處幫忙。<b>孤狼是敵人</b>：被關進烙單區，我方受到的傷害有 5% 轉移到他身上。'},
+  {id:'chelsea',name:'Chelsea',sub:'英文科',hp:1000,pal:PAL_CH,ok:true,weapon:'fist',look:{},atk:ATK_CH,cd:[0,6,7,11,30],btn:['紅筆','單字卡','過去式','找趴呢'],
+   info:'<b>普攻・Phonics 拳</b>：兩記直拳，第三下推掌把人推飛。<br><b>技1 紅筆批改</b>：拿紅筆朝最近的敵人一劃衝過去，路上每個敵人受 55 傷害並被挑飛，還會被打上紅色「✗」4 秒：<b>攻擊力 -30%、受到的傷害 +15%</b>。<br><b>技2 單字卡</b>：一次扇形射出 3 張單字卡，每張 32 傷害並讓對方變慢 1 秒。<br><b>技3 過去式</b>：把自己倒轉回 3 秒前的位置和血量（血量只會變多），同時解除暈眩、定身和持續傷害。<br><b>大招 找趴呢</b>（大招能量累積較慢）：全場被傳送到派對小地圖 10 秒，兩兩配對 1v1，<b>派對期間 Chelsea 這隊傷害 ×1.25</b>；人數是奇數時隨機一人變成「曠野裡的孤狼」。<b>孤狼是自己人</b>：變身狼人，速度和攻擊 ×1.2，可以穿越各個場地到處幫忙。<b>孤狼是敵人</b>：被關進烙單區，我方受到的傷害有 5% 轉移到他身上。'},
   {id:'zhizhi',name:'芝芝',sub:'音樂科',hp:1000,pal:PAL_ZZ,ok:true,weapon:'fist',look:{},atk:ATK_ZZ,cd:[0,6,9,10,30],btn:['DoReMi','節拍器','HighC','音樂劇'],
    info:'<b>普攻・指揮手</b>：兩記揮擊，第三下推掌把人推飛。<br><b>技1 Do Re Mi</b>：連射 Do、Re、Mi 三顆音符，每顆 22 傷害。<br><b>技2 節拍器</b>：頭上的大節拍器左右擺動，跟著拍子前後各打兩下（每下 17），被擺錘打到的敵人會被<b>大力推開</b>。<br><b>技3 High C</b>：飆高音，以芝芝為中心<b>全方向</b>擴散的大範圍音波（半徑約 160），45 傷害並把敵人往外震飛，<b>能打斷霸體</b>。<br><b>大招 音樂劇開演</b>（大招能量累積很慢）：戰鬥暫停，全場一起打音遊 10 秒，打中 80% 以上算成功。芝芝這隊成功的人<b>速度、傷害 ×1.5 持續 10 秒</b>；敵人一律受到 <b>200 + 每 miss 一個多 20</b> 的傷害。1% 機率出現十鍵隱藏版，芝芝這隊成功的人改成<b>無敵 7 秒</b>。'},
   {id:'chengcheng',name:'阿菊',sub:'生物科',hp:1050,pal:PAL_CC,ok:true,weapon:'fist',look:{},atk:ATK_CC,cd:[0,7,8,12,30],btn:['反射','酵素','腎上腺','起床'],
-   info:'<b>普攻・生物拳</b>：兩記直拳，第三下推掌把人推飛。打人時不時會喊出聲。<br><b>技1 膝跳反射</b>：進入反射狀態 1.5 秒（期間可以移動），這段時間被打到會<b>完全擋下</b>並立刻反擊，45 傷害、把對方打飛並暈眩 0.5 秒。<br><b>技2 消化酵素</b>：丟出一團消化酵素，落地變成酵素池 3 秒，站在裡面的敵人<b>持續扣血並減速</b>。<br><b>技3 腎上腺素</b>：4 秒內<b>移動速度 +35%、普攻傷害 +25%</b>。<br><b>大招 普斯普斯起床起床</b>：所有敵人昏昏欲睡 5 秒，<b>左右移動顛倒</b>；被打一下就會驚醒，並<b>額外扣 100 血</b>。'},
+   info:'<b>普攻・生物拳</b>：兩記直拳，第三下推掌把人推飛。打人時不時會喊出聲。<br><b>技1 膝跳反射</b>：進入反射狀態 1.5 秒（期間可以移動），這段時間被打到會<b>完全擋下</b>並立刻反擊，45 傷害、把對方打飛並暈眩 0.5 秒。<br><b>技2 消化酵素</b>：丟出一團消化酵素，落地變成大範圍酵素池 4 秒，站在裡面的敵人<b>持續扣血並減速</b>。<br><b>技3 腎上腺素</b>：4 秒內<b>移動速度 +35%、普攻傷害 +25%</b>。<br><b>大招 普斯普斯起床起床</b>：所有敵人先受到 50 傷害，接著昏昏欲睡 5 秒，<b>左右移動顛倒</b>；被打一下就會驚醒，並<b>額外扣 100 血</b>。'},
   {ok:false}];
 const PASSIVES={
   guoshi:['田野調查','在地面上累積走動 350 距離後完成一次田野調查，下一次普攻命中傷害 +30% 並暈眩 0.4 秒。'],
   junbao:['刮鬍泡','每使用 3 次技能（普攻與大招不算），獲得 3 秒刮鬍泡護盾，受到的傷害降低 20%。'],
   yingzhu:['小朋友們開工','開場時全隊傷害與移動速度提升 5%（10 秒），對手傷害降低 5%（10 秒）。'],
-  cangge:['夫妻同心','與儀姐同隊出場時，攻擊力提升 10%。'],
+  cangge:['夫妻同心','攻擊力永久提升 5%；與儀姐同隊出場時改為提升 10%。'],
   guangshun:['逆轉勝','血量越低傷害越高，血量見底時最多提升 10%。'],
   shishi:['夫妻同心','與蒼哥同隊出場時，最大血量提升 10%。'],
   tim:['馬拉松跑者','長跑訓練有素，移動速度永久 +8%。'],
@@ -1396,7 +1398,7 @@ function damage(src,tgt,dmg,o={}){
   if(src.weakT>0&&!o.melee&&!o.raw)dmg*=0.39;
   if(G.pool&&!G.pool.closing&&G.pool.owner===src&&!o.raw)dmg*=1.5;
   if(!o.raw){const A=src.isClone&&src.owner?src.owner:src;let m=1;if(tgt.devalT>0)m*=1.15;
-    if(A.coupleAtk)m*=1.1;if(A.char&&A.char.id==='guangshun')m*=1+.1*Math.max(0,1-A.hp/A.maxHp);if(A.yzBuffT>0)m*=1.05;if(A.yzDebuffT>0)m*=.95;m*=dmgExtra(A,tgt,o);
+    if(A.coupleAtk)m*=1.1;else if(A.char&&A.char.id==='cangge')m*=1.05;if(A.char&&A.char.id==='guangshun')m*=1+.1*Math.max(0,1-A.hp/A.maxHp);if(A.yzBuffT>0)m*=1.05;if(A.yzDebuffT>0)m*=.95;m*=dmgExtra(A,tgt,o);
     if(o.melee&&A.fieldReady){m*=1.3;A.fieldReady=0;o.stun=Math.max(o.stun||0,.4);floatT(cx(tgt),tgt.y-30,'田野調查！','#8ff0c8',10,1,-20)}
     if(tgt.shaveT>0)m*=.8;if(tgt.boss&&tgt.boss.weakT>0&&G.story){m*=2;o.col='#ffd23f';o.big=true}dmg*=m;dmg=chTransfer(src,tgt,dmg,o);ccPost(src,tgt,dmg,o);
     if(tgt.shieldHp>0){const ab=Math.min(tgt.shieldHp,dmg*(src.dmgMul||1));tgt.shieldHp-=ab;dmg-=ab/(src.dmgMul||1);sfx('foamHit');
@@ -1432,7 +1434,7 @@ function startAttack(e){
 function attackHitbox(e){const a=e.char.atk[e.combo];const s=e.scale||1,rg=a.range*s;return{x:e.face>0?e.x+e.w-2:e.x-rg+2,y:e.y+6*s,w:rg,h:24*s}}
 
 const EN_MAX=100;
-function enGain(e,v){if(!e||e.isClone||e.kind!=='teacher'||!(v>0))return;if(e.char&&e.char.id==='shishi'&&!e.boss)v*=.82;if(e.char&&e.char.id==='xiaoqi'&&!e.boss)v*=.7;if(e.char&&e.char.id==='zhizhi'&&!e.boss)v*=.5;if(e.char&&e.char.id==='chelsea'&&!e.boss)v*=.7;if((e.ultLock||0)>0)return;const b=e.en||0;e.en=Math.min(EN_MAX,b+v);
+function enGain(e,v){if(!e||e.isClone||e.kind!=='teacher'||!(v>0))return;if(e.char&&e.char.id==='shishi'&&!e.boss)v*=.82;if(e.char&&e.char.id==='xiaoqi'&&!e.boss)v*=.82;if(e.char&&e.char.id==='zhizhi'&&!e.boss)v*=.62;if(e.char&&e.char.id==='chelsea'&&!e.boss)v*=.8;if((e.ultLock||0)>0)return;const b=e.en||0;e.en=Math.min(EN_MAX,b+v);
   if(b<EN_MAX&&e.en>=EN_MAX){floatT(cx(e),e.y-26,'大招集滿！','#ff9ad0',11,1.2,-22);if(e===G.player)sfx('bell')}}
 function useSkill(e,n){
   if(n>=1&&n<=4&&tqSilenced(e))return false;
@@ -1521,7 +1523,7 @@ function junbaoSkill(e,n){
     sfx('dash');sfx('chime');
     G.fx.push({type:'graph',pts,label,ox:cx(e),oy:e.y+e.h/2,dir,life:1.5,max:1.5});
   }else if(n===3){
-    const t=nearestEnemy(e,280);if(t)e.face=cx(t)>=cx(e)?1:-1;
+    const t=nearestEnemy(e,230);if(t)e.face=cx(t)>=cx(e)?1:-1;
     e.cast=.35;e.castType=3;e.cd[3]=cd[3];
     const tx=t?cx(t):cx(e)+e.face*110,gy=t?t.y+t.h:surfaceBelow(tx,e.y);
     G.projs.push({type:'root',x:tx-16,y:gy-150,w:32,h:26,vy:0,gy,life:2,owner:e});
@@ -1604,7 +1606,7 @@ function guangshunSkill(e,n){
   }else if(n===2){const tg=frontEnemy(e,PP_RANGE);if(!tg){e.cd[2]=cd[2];e.cast=.25;e.castType=6;e.atkT=0;sfx('pong');const sx=cx(e)+e.face*14,sy=e.y+11;ppFx(sx,sy,'乒',0);G.projs.push({type:'ppmiss',x:sx,y:sy,sx,sy,k:0,dir:e.face,life:2});floatT(cx(e),e.y-16,'打空了！','#bbbbbb',9,.8,-25);return true}
     e.atkT=0;e.pp={t:0,target:tg,hits:0,ball:null};
   }else if(n===3){
-    if(pool&&e.inWater){e.cd[3]=3.5;e.cast=.45;e.castType=5;e.swimD={t:0,hit:new Set()};sfx('splash');floatT(cx(e),e.y-16,'游泳衝刺','#7fd3f7',9,.8,-25)}
+    if(pool&&e.inWater){const tg0=nearestEnemy(e,320);if(tg0&&Math.abs(cx(tg0)-cx(e))>4)e.face=Math.sign(cx(tg0)-cx(e));e.cd[3]=3.5;e.cast=.45;e.castType=5;e.swimD={t:0,hit:new Set()};sfx('splash');floatT(cx(e),e.y-16,'游泳衝刺','#7fd3f7',9,.8,-25)}
     else{e.cast=.3;e.castType=3;e.cd[3]=cd[3];sfx('throw');G.projs.push({type:'bball',x:cx(e)+e.face*6-4,y:e.y+2,w:8,h:8,vx:e.face*210,vy:-260,life:3,owner:e,bounces:0,rot:0})}
   }else if(n===4){if(G.pool)return false;
     e.cast=.6;e.castType=4;e.cd[4]=cd[4];e.atkT=0;
@@ -1657,10 +1659,10 @@ function timSkill(e,n){const cd=e.char.cd;
 function timTick(e,dt){const D=e.tdash;if(!D)return;
   if(e.koT>0||e.stun>0||(e.kbT>0&&D.ph>0)){e.tdash=null;return}
   D.t+=dt;e.vx=0;e.vy=Math.min(e.vy,0);
-  e.y=D.y;e.vy=0;if(D.ph===0){if(D.t>=.06*D.pts.length+.12){D.ph=1;D.t=0;sfx('swap')}return}
-  while(D.t>=.045&&D.i<D.pts.length){D.t-=.045;const nx=D.pts[D.i++],ox2=e.x;e.x=nx;e.y=D.y;
+  e.y=D.y;e.vy=0;if(D.ph===0){if(D.t>=.035*D.pts.length+.06){D.ph=1;D.t=0;sfx('swap');const tg=nearestEnemy(e,320);if(tg&&Math.sign(cx(tg)-cx(e)||D.dir)===D.dir){let dist=Math.min(260,Math.max(70,Math.abs(cx(tg)-cx(e))+24));dist=Math.min(dist,D.dir>0?WORLD_W-e.w-e.x:e.x);if(dist>=24){const n2=D.pts.length,d=dist/n2;D.pts=[];for(let i=1;i<=n2;i++)D.pts.push(Math.round(e.x+D.dir*d*i))}}}return}
+  while(D.t>=.035&&D.i<D.pts.length){D.t-=.035;const nx=D.pts[D.i++],ox2=e.x;e.x=nx;e.y=D.y;
     burst(cx(e),e.y+16,5,['#8fd0ff','#ffffff'],60,.25);
-    const hb={x:Math.min(ox2,nx)-2,y:e.y-2,w:Math.abs(nx-ox2)+e.w+4,h:e.h+4};
+    const hb={x:Math.min(ox2,nx)-4,y:e.y-10,w:Math.abs(nx-ox2)+e.w+8,h:e.h+14};
     for(const t of enemiesOf(e))if(!D.hit.includes(t.id)&&ov(hb,t)){D.hit.push(t.id);const dm=22+D.pts.length*6;
       damage(e,t,dm,{kb:150,up:120,dir:D.dir,stop:.05,big:D.pts.length>=5,col:'#8fd0ff'});floatT(cx(t),t.y-24,'第 '+D.i+' 項！','#8fd0ff',9,.8,-20)}}
   if(D.i>=D.pts.length){e.tdash=null;fixOverlap(e);e.vx=D.dir*60}}
@@ -1976,7 +1978,7 @@ function czTick(e,dt){rpenTick(e,dt);if(e.markT>0)e.markT=Math.max(0,e.markT-dt)
 
 function czProj(p,dt){
   if(p.type==='wcard'){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy*=Math.max(0,1-dt*2.5);
-    for(const t of enemiesOf(p.owner))if(t.alive!==false&&!(t.koT>0)&&ov(p,t)){p.life=0;damage(p.owner,t,24,{kb:50,up:30,dir:Math.sign(p.vx)||1,col:'#9fd8ff'});floatT(cx(t),t.y-20,p.word,'#ffffff',8,.8,-25);break}
+    for(const t of enemiesOf(p.owner))if(t.alive!==false&&!(t.koT>0)&&ov(p,t)){p.life=0;damage(p.owner,t,32,{kb:50,up:30,dir:Math.sign(p.vx)||1,col:'#9fd8ff'});t.slowT=Math.max(t.slowT||0,1);floatT(cx(t),t.y-20,p.word,'#ffffff',8,.8,-25);break}
     if(p.x<-30||p.x>WORLD_W+30)p.life=0;return}
   if(p.type==='note'){p.age+=dt;if(p.age<0)return;p.x+=p.vx*dt;p.y=p.y0+Math.sin(p.age*14)*3;
     for(const t of enemiesOf(p.owner))if(t.alive!==false&&!(t.koT>0)&&ov(p,t)){p.life=0;damage(p.owner,t,22,{kb:40,up:30,dir:Math.sign(p.vx)||1,col:p.col});burst(p.x+4,p.y+4,5,[p.col,'#ffffff'],60,.3);break}
@@ -2096,7 +2098,7 @@ function czWorld(dt){
   const P=partyOn();if(P&&P.life<=dt+.001)partyEnd(P);partySync();
   const R=rhFx();if(R){R.t+=dt;if(R.t>=RH_END+(G.online?.6:0))rhFinish(R)}}
 function czSpd(e){let m=1;if(e.adrT>0)m*=1.35;if(e.zzBuffT>0)m*=1.5;if(e.wolfA)m*=1.2;return m}
-function czDmg(A,tgt,o){let m=ccDmg(A,o);if(tgt&&tgt.markT>0)m*=1.15;if(A.atkDownT>0)m*=.7;if(A.zzBuffT>0)m*=1.5;if(A.wolfA)m*=1.2;
+function czDmg(A,tgt,o){let m=ccDmg(A,o);{const PF=partyOn();if(PF&&A.team===PF.team)m*=1.25}if(tgt&&tgt.markT>0)m*=1.15;if(A.atkDownT>0)m*=.7;if(A.zzBuffT>0)m*=1.5;if(A.wolfA)m*=1.2;
   if(o&&o.melee&&A.char&&A.char.id==='zhizhi'){A.beat=(A.beat||0)+1;if(A.beat%4===0){m*=1.5;floatT(cx(tgt),tgt.y-30,'♪ 重拍！','#ff8ac8',9,.8,-25)}}return m}
 
 // ---------- 角色外觀：狼人 ----------
@@ -2126,7 +2128,7 @@ function ccSkill(e,n){const cd=e.char.cd;
   if(n===4){// 普斯普斯起床起床
     e.cast=.9;e.castType=4;e.cd[4]=cd[4];e.atkT=0;G.cut={id:'chengcheng',t:ULT_CUT};sfx('cutIn');sfx('cc_ult');
     G.banner={text:'普斯普斯～起床起床！',t:2};
-    for(const t of tqEnemies(e)){t.sleepyT=t.boss?2.5:5;t.revT=Math.max(t.revT||0,t.sleepyT);floatT(cx(t),t.y-26,'Zzz…','#bfe8ff',11,1.4,-16)}
+    for(const t of tqEnemies(e)){damage(e,t,50,{ult:1,col:'#bfe8ff'});t.sleepyT=t.boss?2.5:5;t.revT=Math.max(t.revT||0,t.sleepyT);floatT(cx(t),t.y-26,'Zzz…','#bfe8ff',11,1.4,-16)}
     return true}
   return false}
 function ccTick(e,dt){for(const k of['reflexT','adrT','sleepyT'])if(e[k]>0)e[k]=Math.max(0,e[k]-dt);
@@ -2146,11 +2148,12 @@ function ccPost(src,tgt,dmg,o){
     if(G.t-(A.ccV==null?-9:A.ccV)>4&&Math.random()<.35){A.ccV=G.t;sfx('cc_atk')}}}
 function ccProj(p,dt){if(p.type!=='enzyme')return;
   if(!p.land){p.vy+=800*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-    if(!p.hit)for(const t of enemiesOf(p.owner))if(t.alive!==false&&!(t.koT>0)&&ov(p,t)){p.hit=1;damage(p.owner,t,14,{col:'#c8ff5a'});p.vx=0;p.vy=Math.max(p.vy,120);break}
-    const sy=surfaceBelow(p.x+p.w/2,p.y);if(p.vy>0&&p.y+p.h>=sy){p.land=1;const c=p.x+p.w/2;p.x=c-34;p.w=68;p.y=sy-8;p.h=8;p.life=3.2;sfx('splash');burst(c,sy-2,12,['#c8ff5a','#7ad04a','#ffffff'],90,.4)}
+    if(!p.hit)for(const t of enemiesOf(p.owner))if(t.alive!==false&&!(t.koT>0)&&ov(p,t)){p.hit=1;damage(p.owner,t,24,{col:'#c8ff5a'});p.vx=0;p.vy=Math.max(p.vy,120);break}
+    if(p.gv&&p.home&&p.home.alive!==false){if(p.y+p.h>=p.home.y+p.home.h-2)xjPickShoe(p,p.home,true);return}
+      const sy=surfaceBelow(p.x+p.w/2,p.y);if(p.vy>0&&p.y+p.h>=sy){p.land=1;const c=p.x+p.w/2;p.x=c-50;p.w=100;p.y=sy-8;p.h=8;p.life=4;sfx('splash');burst(c,sy-2,12,['#c8ff5a','#7ad04a','#ffffff'],90,.4)}
     if(p.x<-40||p.x>WORLD_W+40)p.life=0;return}
-  p.acc+=dt;const zone={x:p.x,y:p.y-26,w:p.w,h:p.h+26};
-  for(const t of enemiesOf(p.owner))if(t.alive!==false&&!(t.koT>0)&&ov(zone,t)){t.slowT=Math.max(t.slowT||0,.3);if(p.acc>=.5)damage(p.owner,t,8,{col:'#c8ff5a'})}
+  p.acc+=dt;const zone={x:p.x,y:p.y-34,w:p.w,h:p.h+34};
+  for(const t of enemiesOf(p.owner))if(t.alive!==false&&!(t.koT>0)&&ov(zone,t)){t.slowT=Math.max(t.slowT||0,.3);if(p.acc>=.5)damage(p.owner,t,14,{col:'#c8ff5a'})}
   if(p.acc>=.5)p.acc-=.5;if(Math.random()<.3)part(p.x+Math.random()*p.w,p.y+2,0,-30,Math.random()<.5?'#c8ff5a':'#ffffff',.5,1,0)}
 function drawCCProj(g,p,x,y,t){if(p.type!=='enzyme')return;
   if(!p.land){pcircle(g,x+4,y+4,4,'#4a8a2a');pcircle(g,x+4,y+4,3,'#c8ff5a');g.fillStyle='#ffffff';g.fillRect(x+3,y+2,1,1);return}
@@ -2179,7 +2182,7 @@ function xiaojieSkill(e,n){
     return true}
   if(n===3){// 撿鞋運動
     e.cast=.3;e.castType=3;e.cd[3]=cd[3];e.atkT=0;sfx('throw');
-    if(gv){for(const t of enemiesOf(e))G.projs.push({type:'xjshoe',x:cx(t)-4,y:Math.min(t.y-70,40),w:9,h:6,vx:0,vy:260,life:9,owner:e,rot:0,land:0,age:0,home:t,gv:1})}
+    if(gv){for(const t of enemiesOf(e))G.projs.push({type:'xjshoe',x:cx(t)-4,y:t.y-60,w:9,h:6,vx:0,vy:260,life:9,owner:e,rot:0,land:0,age:0,home:t,gv:1})}
     else G.projs.push({type:'xjshoe',x:cx(e)+e.face*6-4,y:e.y+4,w:9,h:6,vx:e.face*230,vy:-250,life:9,owner:e,rot:0,land:0,age:0});
     return true}
   if(n===4){// 萬有引力
@@ -2204,7 +2207,7 @@ function xjTick(e,dt){
   M.t+=dt;
   if(M.ph===0){e.vx*=Math.max(0,1-dt*6);if(e.vy>=-30||M.t>.8){
       const h=Math.max(0,GROUND_Y-(e.y+e.h)),gv=xjGravOn(e),tg=nearestEnemy(e,gv?9999:520);
-      M.h=h;M.dmg=Math.round(Math.min(90,24+h*.24));M.ph=1;M.t=0;M.gv=gv?1:0;
+      M.h=h;M.dmg=Math.round(Math.min(100,38+h*.26));M.ty=tg?tg.y+tg.h:null;M.ph=1;M.t=0;M.gv=gv?1:0;
       let dx,dy;if(tg){dx=cx(tg)-cx(e);dy=(tg.y+tg.h/2)-(e.y+e.h/2);if(dy<20)dy=20}else{dx=e.face*120;dy=120}
       const d=Math.hypot(dx,dy)||1,sp=640;M.vx=dx/d*sp;M.vy=dy/d*sp;if(Math.abs(dx)>4)e.face=Math.sign(dx);
       sfx('smash');floatT(cx(e),e.y-16,'h = '+Math.round(h/10)+' m','#ffd23f',10,.8,-25);G.parts.push({ring:1,x:cx(e),y:e.y+e.h/2,life:.25,max:.25})}
@@ -2233,7 +2236,7 @@ function xjProj(p,dt){
     if(Math.random()<.4)G.parts.push({x:p.x+p.w/2,y:p.y+Math.random()*p.h,vx:-p.dir*30,vy:0,col:Math.random()<.5?'#ff8a8a':'#8ad8ff',life:.3,max:.3,size:1,grav:0});
     const list=p.home?[p.home]:enemiesOf(p.owner);
     for(const t of list)if(t.alive!==false&&!p.hit.has(t)&&ov(p,t)){p.hit.add(t);p.life=0;
-      damage(p.owner,t,24,{kb:30,up:20,dir:p.dir,col:'#9ad8ff',stop:.03,ult:p.gv});t.revT=t.boss?1:2;
+      damage(p.owner,t,40,{kb:30,up:20,dir:p.dir,col:'#9ad8ff',stop:.03,ult:p.gv});t.revT=t.boss?1:2;
       floatT(cx(t),t.y-24,'左右顛倒！','#9ad8ff',10,1.2,-18);burst(cx(t),t.y+8,10,['#ff6a6a','#6ad7ff','#ffffff'],100,.4);break}
     if(p.x<-60||p.x>WORLD_W+60)p.life=0;return}
   if(p.type==='xjshoe'){
@@ -2423,7 +2426,7 @@ function updateFighter(e,it,dt){
           G.projs.push({type:'nag',text:tx,x:cx(e)+e.face*8,y:e.y+4+Math.random()*16-6,vx:e.face*(190+Math.random()*60),vy:(Math.random()-.5)*50,life:.75,owner:e,hue:Math.random()});sfx('talk');sfx('buzz')}
         G.shake=Math.max(G.shake,1.3);
         for(let q=0;q<2;q++){const d=Math.random()*150;part(cx(e)+e.face*(8+d),e.y+9+(Math.random()-.5)*(6+d*.35),e.face*240,(Math.random()-.5)*40,Math.random()<.5?'#ff7aa8':'#ffffff',.22,Math.random()<.3?2:1,0)}
-        if(C.tick<=0){C.tick=.2;for(const t of enemiesOf(e))if(ov(zone,t)){damage(e,t,7,{col:'#ffb0b0'});t.pinT=Math.max(t.pinT,.35);t.stun=Math.max(t.stun,.35);t.vx=0}}}}
+        if(C.tick<=0){C.tick=.2;for(const t of enemiesOf(e))if(ov(zone,t)){damage(e,t,9,{col:'#ffb0b0'});t.pinT=Math.max(t.pinT,.35);t.stun=Math.max(t.stun,.35);t.vx=0}}}}
     if(e.pp){const Q=e.pp,tg=Q.target;Q.t+=dt;e.ppSwing=Math.max(0,e.ppSwing-dt);e.vx*=Math.max(0,1-dt*14);
       const hold=e.human||e===G.player?it.h2:Q.t<2.5,A=()=>({x:cx(e)+e.face*14,y:e.y+11}),B=()=>({x:cx(tg),y:tg.y+tg.h/2});
       const far=Math.hypot(B().x-A().x,B().y-A().y)>PP_RANGE+30;
@@ -2435,7 +2438,7 @@ function updateFighter(e,it,dt){
         bl.x=f0.x+(f1.x-f0.x)*k+pp[0]*(bl.dir>0?e.face:-e.face);bl.y=f0.y+(f1.y-f0.y)*k+pp[1];bl.tr.push([bl.x,bl.y]);if(bl.tr.length>12)bl.tr.shift();
         if(bl.path==='bounce'&&!bl.bounced&&k>=.5){bl.bounced=1;sfx('pong');burst(bl.x,bl.y+2,4,['#ffffff','#ffe0b0'],60,.2)}
         if(Q.hits>=4)part(bl.x,bl.y,(Math.random()-.5)*40,-30-Math.random()*40,Math.random()<.5?'#ff6a2a':'#ffd23f',.25,1,0);
-        if(bl.k>=1){if(bl.dir>0){if(!bad&&!far){damage(e,tg,Math.min(16,6+Q.hits*2),{kb:15,up:10,col:Q.hits>=4?'#ff8a3a':'#ffe0b0'});Q.hits++;sfx('pong');ppFx(bl.x,bl.y,'乓',Q.hits)}bl.dir=-1;bl.spd*=1.15;ppPath(bl,b,a)}
+        if(bl.k>=1){if(bl.dir>0){if(!bad&&!far){damage(e,tg,Math.min(22,Math.round(6+Q.hits*2.5)),{kb:15,up:10,col:Q.hits>=4?'#ff8a3a':'#ffe0b0'});Q.hits++;sfx('pong');ppFx(bl.x,bl.y,'乓',Q.hits)}bl.dir=-1;bl.spd*=1.15;ppPath(bl,b,a)}
           else{if(far)endPP('太遠了，接不到！');else if(Q.hits>=PP_MAX)endPP(PP_MAX+' 連打結束！');else if(hold&&!bad&&Q.t<6){bl.dir=1;ppPath(bl,a,b);e.ppSwing=.12;sfx('pong');ppFx(bl.x,bl.y,'乒',Q.hits)}else endPP()}}}
       else if(bad)endPP()}
     if(e.smash){const M=e.smash;M.t+=dt;e.vx*=Math.max(0,1-dt*4);if(e.vy>0)e.vy*=.85;
@@ -2444,8 +2447,8 @@ function updateFighter(e,it,dt){
         G.projs.push({type:'shuttle',x:sx-3,y:sy-3,w:6,h:6,vx:(tx-sx)/d*560,vy:(ty-sy)/d*560,life:1.4,owner:e,tr:[[sx,sy]]});
         sfx('smash');G.shake=Math.max(G.shake,3);floatT(cx(e),e.y-24,'殺！','#ffffff',12,.6,-30);G.parts.push({ring:1,x:sx,y:sy,life:.25,max:.25});burst(sx,sy,10,['#ffffff','#9fe8ff'],160,.3)}}
     if(e.swimD){const S=e.swimD;S.t+=dt;e.vx=e.face*460;if(Math.random()<.8)waterSplash(cx(e)-e.face*8,e.y+e.h,0);
-      const hb={x:e.x-4,y:e.y,w:e.w+8,h:e.h};for(const t of enemiesOf(e))if(!S.hit.has(t)&&ov(hb,t)){S.hit.add(t);damage(e,t,42,{kb:260,up:160,dir:e.face,big:true,stop:.05,col:'#7fd3f7'});waterSplash(cx(t),t.y+t.h,1)}
-      if(S.t>=.42||(S.t>.1&&!e.inWater)){e.swimD=null;e.cast=0;e.vx=e.face*80}}
+      const hb={x:e.x-12,y:e.y-30,w:e.w+24,h:e.h+34};for(const t of enemiesOf(e))if(!S.hit.has(t)&&ov(hb,t)){S.hit.add(t);damage(e,t,48,{kb:260,up:160,dir:e.face,big:true,stop:.05,col:'#7fd3f7'});waterSplash(cx(t),t.y+t.h,1)}
+      if(S.t>=.5||(S.t>.1&&!e.inWater)){e.swimD=null;e.cast=0;e.vx=e.face*80}}
     const ctrl=e.stun<=0&&e.kbT<=0&&e.koT<=0&&!e.channel&&!e.pp&&!e.swimD&&!e.pounce&&!e.cling&&!e.gdive&&!e.tdash&&!e.caged&&!e.rpen;
     if(e.atkT>0){
       const a=e.char.atk[e.combo],el=e.atkDur-e.atkT;
@@ -2472,7 +2475,7 @@ function updateFighter(e,it,dt){
   for(const s of S)if(ov(e,s)){if(e.vx>0)e.x=s.x-e.w;else if(e.vx<0)e.x=s.x+s.w;if(e.kbT>0)e.vx*=-0.3}
   const pb=e.y+e.h;e.y+=e.vy*dt;e.onGround=false;
   for(const s of S)if(ov(e,s)){if(e.vy>0){e.y=s.y-e.h;e.vy=0;e.onGround=true}else if(e.vy<0){e.y=s.y+s.h;e.vy=0}}
-  if(e.vy>=0)for(const p of PLATS)if(pb<=p.y+0.5&&e.y+e.h>=p.y&&e.x+e.w>p.x&&e.x<p.x+p.w){e.y=p.y-e.h;e.vy=0;e.onGround=true}
+  if(e.vy>=0)for(const p of PLATS)if(!(e.gdive&&e.gdive.ph===1&&e.gdive.ty!=null&&p.y<e.gdive.ty-2)&&pb<=p.y+0.5&&e.y+e.h>=p.y&&e.x+e.w>p.x&&e.x<p.x+p.w){e.y=p.y-e.h;e.vy=0;e.onGround=true}
   if(e.x<0||e.x>WORLD_W-e.w)e.x=Math.max(0,Math.min(WORLD_W-e.w,e.x));if(e.arena!=null||e.wolfA||e.caged)e.x=partyClampX(e,e.x);
   if(e.onGround&&Math.abs(e.vx)>15)e.walkT+=dt;else e.walkT=0;
   {const was=e.inWater;e.inWater=!!(G.pool&&G.pool.k>=1&&!G.pool.closing&&e.onGround&&Math.abs(e.y+e.h-GROUND_Y)<1.5);if(e.inWater&&!was&&G.t>.2)waterSplash(cx(e),GROUND_Y,1)}
@@ -2508,7 +2511,7 @@ function update(dt){
   // 投射物
   for(const p of G.projs){p.life-=dt;if(MN_T.has(p.type)){mnProj(p,dt);continue}if(XJ_T.has(p.type)){xjProj(p,dt);continue}if(TQ_T.has(p.type)){tqProj(p,dt);continue}if(CZ_T.has(p.type)){czProj(p,dt);continue}if(CC_T.has(p.type)){ccProj(p,dt);continue}
     if(p.type==='text'){p.x+=p.vx*dt;if(Math.random()<.5)part(p.x+p.w/2,p.y+6,-p.vx*.1,-20,'#ffe08a',.3);
-      for(const t of enemiesOf(p.owner))if(ov(p,t)){damage(p.owner,t,45,{stun:1.3,kb:40,up:30,col:'#ffd23f',stop:.05});t.soup={t:5,tick:.5,src:p.owner};floatT(cx(t),t.y-24,'喝下心靈雞湯','#ffd27a',9,1.1,-18);p.life=0;break}
+      for(const t of enemiesOf(p.owner))if(ov(p,t)){damage(p.owner,t,45,{stun:1.0,kb:40,up:30,col:'#ffd23f',stop:.05});t.soup={t:5,tick:.5,src:p.owner};floatT(cx(t),t.y-24,'喝下心靈雞湯','#ffd27a',9,1.1,-18);p.life=0;break}
       if(p.life>0)for(const s of solids())if(ov({x:p.x+2,y:p.y+2,w:p.w-4,h:p.h-4},s)){p.life=0;burst(p.x+p.w/2,p.y+6,6,['#ffe08a','#fff'],60,.3);break}}
     else if(p.type==='nag'){p.x+=p.vx*dt;p.y+=p.vy*dt}
     else if(p.type==='cash'){p.x+=p.vx*dt;if(Math.random()<.4)part(p.x+p.w/2,p.y+4,-p.vx*.1,(Math.random()-.5)*30,Math.random()<.5?'#9be37a':'#e8f5d0',.35,1,60);
@@ -2551,10 +2554,10 @@ function update(dt){
       for(const t of enemiesOf(p.owner)){const c=p.hitCd.get(t)||0;if(c<=G.t&&ov(hb,t)){p.hitCd.set(t,G.t+.14);damage(p.owner,t,17,{kb:20,up:20,col:'#ffe08a'})}}
       if(p.life<=0)burst(p.x+4,p.y+4,8,['#ffe08a','#fff'],70,.3)}
     else if(p.type==='root'){p.vy+=1500*dt;p.y+=p.vy*dt;
-      if(p.y+p.h>=p.gy){p.life=0;const zone={x:p.x-26,y:p.gy-130,w:p.w+52,h:142};
+      if(p.y+p.h>=p.gy){p.life=0;const zone={x:p.x-10,y:p.gy-130,w:p.w+20,h:142};
         burst(p.x+p.w/2,p.gy,18,['#7ad7ff','#fff','#2f6fa0'],150,.45,2);sfx('rootHit');G.shake=Math.max(G.shake,4);
         for(const t of enemiesOf(p.owner))if(ov(zone,t)){damage(p.owner,t,58,{col:'#7ad7ff',stop:.05,big:true});const air=!t.onGround;t.kbT=0;t.dash=null;t.gdive=null;t.swimD=null;t.pounce=null;t.cling=null;
-          t.y=surfaceBelow(cx(t),t.y+t.h-2)-t.h;t.vx=0;t.vy=0;t.onGround=true;t.rootT=Math.max(t.rootT,1.6);if(air){burst(cx(t),t.y+t.h,12,['#7ad7ff','#fff'],120,.4,2);floatT(cx(t),t.y-14,'砸回地面！','#7ad7ff',9,1)}else floatT(cx(t),t.y-14,'定身！','#7ad7ff',9,1)}}}
+          t.y=surfaceBelow(cx(t),t.y+t.h-2)-t.h;t.vx=0;t.vy=0;t.onGround=true;t.rootT=Math.max(t.rootT,1.2);if(air){burst(cx(t),t.y+t.h,12,['#7ad7ff','#fff'],120,.4,2);floatT(cx(t),t.y-14,'砸回地面！','#7ad7ff',9,1)}else floatT(cx(t),t.y-14,'定身！','#7ad7ff',9,1)}}}
     else if(p.type==='foam'){p.x+=p.vx*dt;p.y+=p.vy*dt;
       if(p.target&&ov(p,p.target)){damage(p.owner,p.target,2,{nonum:1,sum:p.sum});burst(p.x+1,p.y+1,2,['#fff','#dff1ff'],40,.2);p.life=0}}
     else if(p.type==='pin'){p.vy+=700*dt;const py=p.y+p.h;p.x+=p.vx*dt;p.y+=p.vy*dt;
@@ -2574,7 +2577,7 @@ function update(dt){
   for(const pl of G.pillars){pl.t+=dt;const k=pl.t-pl.delay;if(k<0)continue;
     if(!pl.snd){pl.snd=1;sfx('pillar');burst(pl.x,pl.base,8,['#d8d2c0','#8a8270'],90,.4)}
     pl.h=k<.12?44*k/.12:k<.5?44:Math.max(0,44*(1-(k-.5)/.15));
-    if(k<.3){const zone={x:pl.x-9,y:pl.base-44,w:18,h:44};for(const t of enemiesOf(pl.owner))if(!pl.hit.has(t)&&ov(zone,t)){pl.hit.add(t);damage(pl.owner,t,28,{kb:20,up:300,kbT:.35,col:'#e8e2d0'})}}}
+    if(k<.3){const zone={x:pl.x-13,y:pl.base-44,w:26,h:44};for(const t of enemiesOf(pl.owner))if(!pl.hit.has(t)&&ov(zone,t)){pl.hit.add(t);damage(pl.owner,t,40,{kb:20,up:300,kbT:.35,stun:.3,col:'#e8e2d0'})}}}
   G.pillars=G.pillars.filter(pl=>pl.t-pl.delay<.66);
   // 供需法則
   if(G.mkts){for(const M of G.mkts){M.t+=dt;if(!M.done&&M.t>=.4){M.done=1;sfx('heavy');G.shake=Math.max(G.shake,3);
@@ -2584,7 +2587,7 @@ function update(dt){
   // 經濟大恐慌
   if(G.crash){const C=G.crash;C.t+=dt;if(!C.done&&C.t>=.55){C.done=1;sfx('heavy');G.shake=9;
       for(const t of enemiesOf(C.owner)){damage(C.owner,t,90,{big:true,ult:1,kb:120,up:160,col:'#ff4a4a',stop:.08});
-        if(t.kind==='teacher'){t.en=0;if(t.char)for(let k=1;k<=3;k++)t.cd[k]=Math.max(t.cd[k],t.char.cd[k])}t.slowT=Math.max(t.slowT||0,3);floatT(cx(t),t.y-30,'破產！','#ff4a4a',12,1.5,-15)}}
+        if(t.kind==='teacher'){t.en=Math.floor((t.en||0)*.5);if(t.char)for(let k=1;k<=3;k++)t.cd[k]=Math.max(t.cd[k],t.char.cd[k])}t.slowT=Math.max(t.slowT||0,3);floatT(cx(t),t.y-30,'破產！','#ff4a4a',12,1.5,-15)}}
     if(C.t>=1.3)G.crash=null}
   // 投票所
   if(G.booths){for(const B of G.booths){B.t-=dt;B.tick-=dt;if(B.tick<=0){B.tick=.5;
@@ -3940,8 +3943,15 @@ const AUTH={
     if(LOCAL){const s=lsGet('xfb_local_session',null);if(s){const u=lsGet('xfb_local_users',{})[s];if(u)ME={uid:u.uid,name:s,coins:u.coins,wins:u.wins,games:u.games,admin:LOCAL_ADMIN(s),cstats:u.cstats||{}}}return ME}
     try{const sb=await sbInit();const{data}=await sb.auth.getSession();if(data&&data.session)await AUTH.loadProfile(data.session.user)}catch(_){}return ME},
   async loadProfile(user){const sb=await sbInit();let{data:p}=await sb.from('xfb_profiles').select('*').eq('id',user.id).maybeSingle();
+    const ids=(user.identities||[]).map(i=>i.provider),hasPw=ids.includes('email')||!!(user.email&&/@xfb\.game$/.test(user.email)),hasGoogle=ids.includes('google');
+    if(!p&&!(user.user_metadata&&user.user_metadata.username)){// 第一次用 Google 登入：請玩家取遊戲名稱
+      let hint='第一次用 Google 登入，請取一個遊戲名稱（2～12 字）\n\n已經有舊帳號的話請按「取消」，用舊帳號密碼登入後再按「綁定Google」，戰績才會保留';
+      for(;;){const n=prompt(hint,'');if(n==null){await sb.auth.signOut();ME=null;throw new Error('已取消 Google 登入')}
+        try{const nm=AUTH.check(n,'xxxxxx');if(censor(nm)!==nm)throw new Error('名稱含有不雅字詞');const r=await sb.from('xfb_profiles').insert({id:user.id,username:nm}).select().single();if(r.error)throw new Error(r.error.message.includes('duplicate')?'這個名稱已被使用':r.error.message);p=r.data;break}
+        catch(e){hint=e.message+'，請換一個名稱'}}}
     if(!p){const name=(user.user_metadata&&user.user_metadata.username)||'玩家';const r=await sb.from('xfb_profiles').insert({id:user.id,username:name}).select().single();if(r.error)throw new Error(r.error.message.includes('duplicate')?'這個名稱已被使用':r.error.message);p=r.data}
-    ME={uid:user.id,name:p.username,coins:p.coins,wins:p.wins,games:p.games,admin:false,cstats:p.cstats||{}};try{unlSync(p.unlocks)}catch(_){}try{cosFromProfile(p)}catch(_){}
+    ME={uid:user.id,name:p.username,coins:p.coins,wins:p.wins,games:p.games,admin:false,cstats:p.cstats||{},hasPw,hasGoogle};
+    try{if(sessionStorage.getItem('xfb_linking')){sessionStorage.removeItem('xfb_linking');setTimeout(()=>toast(hasGoogle?'綁定成功！之後可以直接用 Google 登入':'Google 綁定沒有完成，請再試一次'),800)}}catch(_){}try{unlSync(p.unlocks)}catch(_){}try{cosFromProfile(p)}catch(_){}
     try{const{data:ad}=await sb.rpc('xfb_is_admin');ME.admin=ad===true}catch(_){}
     return ME},
   check(name,pw){name=(name||'').trim();if(name.length<2||name.length>12)throw new Error('帳號名稱要 2～12 個字');if(/[\s<>]/.test(name))throw new Error('名稱不能有空白或 < >');if((pw||'').length<6)throw new Error('密碼至少 6 碼');return name},
@@ -3953,6 +3963,12 @@ const AUTH={
   async signIn(name,pw){name=AUTH.check(name,pw);
     if(LOCAL){const u=lsGet('xfb_local_users',{})[name];if(!u||u.pw!==pw)throw new Error('帳號或密碼錯誤');lsSet('xfb_local_session',name);ME={uid:u.uid,name,coins:u.coins,wins:u.wins,games:u.games,admin:LOCAL_ADMIN(name),cstats:u.cstats||{}};return ME}
     const sb=await sbInit();const{data,error}=await sb.auth.signInWithPassword({email:emailOf(name),password:pw});if(error)throw new Error('帳號或密碼錯誤');return AUTH.loadProfile(data.user)},
+  redirectUrl(){return location.origin+location.pathname},
+  async google(){if(LOCAL)throw new Error('本機模式不支援 Google 登入');const sb=await sbInit();const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:AUTH.redirectUrl()}});if(error)throw new Error('Google 登入暫時無法使用：'+error.message)},
+  async linkGoogle(){if(LOCAL)throw new Error('本機模式不支援 Google 綁定');const sb=await sbInit();try{sessionStorage.setItem('xfb_linking','1')}catch(_){}const{error}=await sb.auth.linkIdentity({provider:'google',options:{redirectTo:AUTH.redirectUrl()}});if(error){try{sessionStorage.removeItem('xfb_linking')}catch(_){}throw new Error(/already|exists/i.test(error.message)?'這個 Google 帳號已經綁定其他遊戲帳號了':'綁定失敗：'+error.message)}},
+  async changePw(pw){if((pw||'').length<6)throw new Error('密碼至少 6 碼');
+    if(LOCAL){const us=lsGet('xfb_local_users',{}),u=us[ME.name];if(!u)throw new Error('找不到帳號');u.pw=pw;lsSet('xfb_local_users',us);return}
+    const sb=await sbInit();const{error}=await sb.auth.updateUser({password:pw});if(error)throw new Error(/different|same/i.test(error.message)?'新密碼跟舊密碼一樣':'修改失敗：'+error.message)},
   async signOut(){if(LOCAL)lsSet('xfb_local_session',null);else{try{(await sbInit()).auth.signOut()}catch(_){}}ME=null},
   // 戰績結算（3.1 起）：勝負不再由客戶端自報。房主開打時向後端登記 match，
   // 結束時由房主回報勝隊，每位玩家再 claim，後端依登記的隊伍判定勝負、每場限領一次。
@@ -3961,6 +3977,9 @@ const AUTH={
       const rpc=sb.rpc('xfb_start_match',{p_mode:mode,p_players:ps});
       const{data,error}=await Promise.race([rpc,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),5000))]);if(error)throw error;
       return typeof data==='string'?data:(data&&data.match_id)||null}catch(_){return null}},
+  async flagMatch(matchId,reason){if(LOCAL||!ME||!matchId)return;
+    for(let i=0;i<3;i++){try{const sb=await sbInit();const{error}=await sb.rpc('xfb_flag_match',{p_match_id:matchId,p_reason:String(reason||'').slice(0,80)});if(!error)return}catch(_){}
+      await new Promise(r=>setTimeout(r,800))}},
   async confirmMatch(matchId){if(LOCAL||!ME||!matchId)return;
     for(let i=0;i<3;i++){try{const sb=await sbInit();const{error}=await sb.rpc('xfb_confirm_match',{p_match_id:matchId});if(!error)return}catch(_){}
       await new Promise(r=>setTimeout(r,800))}},
@@ -4156,14 +4175,14 @@ async function hostStart(){const n=MODES[NET.mode].n;if(!NET.host||NET.members.l
   const players=NET.members.map((m,i)=>({uid:m.uid,name:m.name,char:chars[i],team:teams[i],cos:m.cos||null,relay:NET.mode==='relay'?relayFix(m):null}));
   if(NET.starting)return;NET.starting=true;
   const roomCode=NET.code,mode0=NET.mode,sig=NET.members.map(m=>m.uid).sort().join(',');
-  const matchId=await AUTH.startMatch(players,NET.mode);// 登記失敗仍可打，但本場不計獎勵（不走舊自報路徑）
+  const matchId=NET.auto?await AUTH.startMatch(players,NET.mode):null;// 好友房不計戰績// 登記失敗仍可打，但本場不計獎勵（不走舊自報路徑）
   NET.starting=false;
   if(NET.started||!NET.room||!NET.host||NET.code!==roomCode||NET.mode!==mode0||NET.members.length!==n||NET.members.map(m=>m.uid).sort().join(',')!==sig)return;
   NET.room.send('start',{players,mode:NET.mode,matchId});beginOnline(players,NET.mode,'host',matchId)}
 
 // ---------- 對戰 ----------
 const SPAWNS={2:[200,900],3:[180,550,920],4:[150,420,680,950],5:[130,340,550,760,970]};
-function beginOnline(players,mode,role,matchId){clearTimeout(NET.autoTimer);NET.started=true;NET.role=role;NET.matchId=matchId||null;NET.pendingEnd=null;if(role==='client'&&matchId)AUTH.confirmMatch(matchId);NET.queueMode=null;NET.inputs={};NET.pend={};NET.ack={};NET.lastP={};NET.pressQ=[];NET.pressId=0;NET.pressAck=0;NET.pressSent=0;NET.vo={x:0,y:0};NET.wasPred=false;NET.inAt={};NET.q=0;NET.sentAt={};NET.rtt=0;NET.pred=null;NET.hist=[];NET.myWalk=0;NET.fmap=new Map();NET.sndq=[];NET.seq=0;NET.tick=0;NET.snapAt=0;NET.players=players;NET.snapEvery=players.length<=2?3:4;NET.sbuf=[];NET.off=null;NET.atkPred=0;inChOpen(players);NET.p2pN=0;NET.p2pTot=0;NET.p2pSnapAt=0;NET.lastS=0;setTimeout(()=>{if(G&&G.online&&NET.room)p2pStart(players)},NET.role==='host'?700:0);if(NET.role!=='host'){NET.peers={}}
+function beginOnline(players,mode,role,matchId){clearTimeout(NET.autoTimer);NET.started=true;NET.acFlag=0;NET.acEx=0;NET.role=role;NET.matchId=matchId||null;NET.pendingEnd=null;if(role==='client'&&matchId)AUTH.confirmMatch(matchId);NET.queueMode=null;NET.inputs={};NET.pend={};NET.ack={};NET.lastP={};NET.pressQ=[];NET.pressId=0;NET.pressAck=0;NET.pressSent=0;NET.vo={x:0,y:0};NET.wasPred=false;NET.inAt={};NET.q=0;NET.sentAt={};NET.rtt=0;NET.pred=null;NET.hist=[];NET.myWalk=0;NET.fmap=new Map();NET.sndq=[];NET.seq=0;NET.tick=0;NET.snapAt=0;NET.players=players;NET.snapEvery=players.length<=2?3:4;NET.sbuf=[];NET.off=null;NET.atkPred=0;inChOpen(players);NET.p2pN=0;NET.p2pTot=0;NET.p2pSnapAt=0;NET.lastS=0;setTimeout(()=>{if(G&&G.online&&NET.room)p2pStart(players)},NET.role==='host'?700:0);if(NET.role!=='host'){NET.peers={}}
   if(NET.lobby)NET.lobby.track(lobbyMeta({st:'play'}));
   newGame();G.fighters=[];G.dummy=null;G.player=null;G.online={mode,time:MATCH_TIME,over:false,players};cdStart();
   const xs=SPAWNS[players.length]||SPAWNS[4];
@@ -4235,7 +4254,17 @@ function applySnap(S){if(!G||!G.online)return;if(S.s&&S.s<=(NET.lastS||0)&&S.s>(
       me.x=me._px=me._tx=NET.pred.x+NET.vo.x;me.y=me._py=me._ty=NET.pred.y+NET.vo.y;me.vx=NET.pred.vx;me.onGround=NET.pred.onGround;me.walkT=NET.myWalk;if(NET.myFace)me.face=NET.myFace}}
   if(!NET.tInit){G.t=S.t;NET.tInit=1}NET.snapAt=now;for(const n of S.snd||[])sfx(n);
   G.online.time=S.on.time;G.online.st=S.on.st;G.online.over=!!S.on.over;
+  acCheck();
   if(NET.pendingEnd&&G.online.over){const pe=NET.pendingEnd;NET.pendingEnd=null;showResult(pe.win)}}
+// 異常傷害偵測：client 端比對房主送來的血量變化，超出合理上限就向後端檢舉本場，後端會讓該場不計戰績。
+// 門檻依正常對戰實測（單幀最高約 265、1.5 秒內最高約 320）留足空間；死刑、開庭、音樂劇、交作文期間不檢查。
+function acCheck(){if(!NET.matchId||NET.acFlag||!G||!G.online||G.online.over)return;const now=performance.now()/1000;
+  if(G.exec||G.court||rhFx())NET.acEx=now;
+  for(const f of G.fighters){if(!f.netUid)continue;const A=f._ac||(f._ac={last:f.hp,w:[]});if(f.essay)A.ex=now;
+    const d=A.last-f.hp;A.last=f.hp;if(!(d>0))continue;if(now-(NET.acEx||-9)<1.5||now-(A.ex||-9)<1.5)continue;
+    A.w.push([now,d]);A.w=A.w.filter(x=>now-x[0]<1.5);const sum=A.w.reduce((q,x)=>q+x[1],0);
+    const opp=Math.max(1,G.fighters.filter(o=>o.netUid&&o.team!==f.team&&!o.out).length);
+    if(d>450||sum>800+250*(opp-1)){NET.acFlag=1;AUTH.flagMatch(NET.matchId,(d>450?'hit ':'burst ')+Math.round(d>450?d:sum)+' '+(f.char&&f.char.id||''));toast('偵測到異常傷害數值，本場將不計戰績');break}}}
 function clientFrame(dt){const jp=!!latch.jump,d=clientInput(),now=performance.now(),me=G.player;
   if(me&&me.alive!==false&&predictable(me)){
     if(!NET.pred){NET.pred={x:me.x,y:me.y,vx:me.vx||0,vy:me.vy||0,onGround:!!me.onGround,jumps:me.onGround?2:1};NET.vo={x:0,y:0}}
@@ -4284,8 +4313,8 @@ async function showResult(win){if(!G||!G.online||G.online.done)return;G.online.d
   const friendly=!NET.auto&&!!NET.room;$('#bRsRoom').style.display=friendly?'':'none';$('#bRsLobby').style.display=friendly?'none':'';
   show('result');sfx(won?'bell':'ui');
   setTimeout(()=>{$('#rsBoard').querySelectorAll('.nm').forEach(el=>countUp(el,+el.dataset.n,900))},700);
-  const c0=ME?ME.coins:0;await AUTH.report(!!won,G&&G.used?[...G.used]:[],NET.matchId);NET.matchId=null;const c1=ME?ME.coins:0;
-  $('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won&&c1>c0?'<span>◎ <b id="rsCoin">'+c0+'</b>　<span class="plus">＋'+(c1-c0)+'</span></span>':won?'<span>◎ <b>'+c1+'</b></span><i>本場未計獎勵</i>':'<span>◎ <b>'+c1+'</b></span><i>贏了才有金幣喔</i>')+(ME?'<i>勝場 '+ME.wins+'</i>':'');if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
+  const c0=ME?ME.coins:0,acF=!!NET.acFlag;await AUTH.report(!!won,G&&G.used?[...G.used]:[],NET.matchId);NET.matchId=null;const c1=ME?ME.coins:0;const why=friendly?'好友房不計戰績':acF?'偵測到異常傷害，本場不計':'本場未計獎勵';
+  $('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won&&c1>c0?'<span>◎ <b id="rsCoin">'+c0+'</b>　<span class="plus">＋'+(c1-c0)+'</span></span>':(won||friendly||acF)?'<span>◎ <b>'+c1+'</b></span><i>'+why+'</i>':'<span>◎ <b>'+c1+'</b></span><i>贏了才有金幣喔</i>')+(ME?'<i>勝場 '+ME.wins+'</i>':'');if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
   if(friendly){inChClose();NET.started=false;NET.role=null;NET.ready=false;try{NET.room.track(roomMeta())}catch(_){}if(NET.lobby&&NET.host)hostLobby();renderRoom()}
   else{leaveRoom(true);NET.role=null}updAcct()}
 function cdStart(){G.cd=3;cdShow(3);setTimeout(()=>{if(!G)return;const yz=G.fighters.some(f=>f.char&&f.char.id==='yingzhu'&&!f.isClone)||(G.online&&(NET.players||[]).some(p=>(CHARS[p.char]||{}).id==='yingzhu'));if(yz)voicePlay('yz_open')},300);try{inputReset()}catch(_){}}
@@ -4299,8 +4328,10 @@ function netAbort(msg){if(!G||!G.online||G.online.done)return;G.online.done=true
 function netQuit(){if(G&&G.online){G.online.done=true;leaveRoom(true);NET.role=null}}
 
 // ---------- 帳號與排行榜畫面 ----------
-function updAcct(){const a=$('#acct');if(ME)a.innerHTML='<b>'+esc(ME.name)+'</b>　金幣 '+ME.coins+'　勝 '+ME.wins+'　'+(ME.admin?'<button class="chip on" id="bAdmin">管理員</button>':'')+'<button class="chip" id="bRename">改名</button><button class="chip" id="bLogout">登出</button>';else a.innerHTML='<button class="chip" id="bAcct">登入／註冊</button>';
-  const brn=$('#bRename');if(brn)brn.onclick=async()=>{sfx('ui');const n=prompt('輸入新名稱（2～12 字，7 天只能改一次）',ME.name);if(n==null)return;try{await AUTH.rename(n);toast('改名成功！之後請用「'+ME.name+'」登入');updAcct();renderOnline()}catch(e){toast(e.message)}};const bo=$('#bLogout');if(bo)bo.onclick=async()=>{sfx('ui');leaveLobby();await AUTH.signOut();updAcct()};const bi=$('#bAcct');if(bi)bi.onclick=()=>{sfx('ui');openLogin()};const ba=$('#bAdmin');if(ba)ba.onclick=()=>{sfx('ui');openAdmin()};presTrack()}
+function updAcct(){const a=$('#acct');if(ME)a.innerHTML='<b>'+esc(ME.name)+'</b>　金幣 '+ME.coins+'　勝 '+ME.wins+'　'+(ME.admin?'<button class="chip on" id="bAdmin">管理員</button>':'')+'<button class="chip" id="bRename">改名</button>'+(ME.hasPw!==false?'<button class="chip" id="bPw">改密碼</button>':'')+(!LOCAL&&!ME.hasGoogle?'<button class="chip" id="bLinkG">綁定Google</button>':'')+'<button class="chip" id="bLogout">登出</button>';else a.innerHTML='<button class="chip" id="bAcct">登入／註冊</button>';
+  const brn=$('#bRename');if(brn)brn.onclick=async()=>{sfx('ui');const n=prompt('輸入新名稱（2～12 字，7 天只能改一次）',ME.name);if(n==null)return;try{await AUTH.rename(n);toast('改名成功！之後請用「'+ME.name+'」登入');updAcct();renderOnline()}catch(e){toast(e.message)}};const bp=$('#bPw');if(bp)bp.onclick=async()=>{sfx('ui');const a=prompt('輸入新密碼（至少 6 碼）\n改好後請記下來，換網址或換手機都要用','');if(a==null)return;const b=prompt('再輸入一次新密碼確認','');if(b==null)return;if(a!==b){toast('兩次輸入的密碼不一樣');return}try{await AUTH.changePw(a);toast('密碼已更新！之後請用「'+ME.name+'」＋新密碼登入')}catch(e){toast(e.message)}};
+  const bg=$('#bLinkG');if(bg)bg.onclick=async()=>{sfx('ui');if(!confirm('要把「'+ME.name+'」綁定到你的 Google 帳號嗎？\n綁定後可以直接用 Google 登入，戰績和金幣都會保留'))return;try{await AUTH.linkGoogle()}catch(e){toast(e.message)}};
+  const bo=$('#bLogout');if(bo)bo.onclick=async()=>{sfx('ui');leaveLobby();await AUTH.signOut();updAcct()};const bi=$('#bAcct');if(bi)bi.onclick=()=>{sfx('ui');openLogin()};const ba=$('#bAdmin');if(ba)ba.onclick=()=>{sfx('ui');openAdmin()};presTrack()}
 // ---------- 在線人數 ----------
 const PRES={ch:null,key:'k'+Math.random().toString(36).slice(2,10),list:[],n:0};
 function presSt(){return state==='play'&&G?'play':NET.room?(NET.started?'play':'room'):'idle'}
@@ -4441,7 +4472,8 @@ function censor(s){
 
 function chatRender(){const html=CHAT.list.length?CHAT.list.map(m=>m.kind==='bc'?'<div class="cm bc"><b>📢 全服廣播</b><span>'+esc(m.msg)+'</span><i>'+chatTime(m.created_at)+'</i></div>':
     '<div class="cm'+(chatMine(m)?' me':'')+(m.uid?'':' gs')+'">'+(m.title?'<em class="ct">「'+esc(m.title)+'」</em>':'')+'<b'+(m.ncol?(ncolOf(m.ncol)==='rainbow'?' class="rb"':' style="color:'+esc(ncolOf(m.ncol)||'')+'"'):'')+'>'+esc(m.name)+'</b><span>'+esc(m.msg)+'</span><i>'+chatTime(m.created_at)+'</i></div>').join(''):'<div class="empty">還沒有人說話，來打聲招呼吧！</div>';const html2=CHAT.err?'<div class="cm bc"><b>⚠️</b><span>'+esc(CHAT.err)+'</span></div>'+html:html;
-  for(const box of[$('#chatList'),$('#dockList')]){if(!box)continue;const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<40||!box.dataset.init;box.innerHTML=html2;if(atBottom||CHAT.forceDown){box.scrollTop=box.scrollHeight;box.dataset.init=1}}CHAT.forceDown=false;
+  for(const box of[$('#chatList'),$('#dockList')]){if(!box)continue;const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<40||!box.dataset.init;box.innerHTML=html2;if(atBottom||CHAT.forceDown){box.scrollTop=box.scrollHeight;if(box.clientHeight>0)box.dataset.init=1}
+    if(!box._ro&&window.ResizeObserver){box._ro=new ResizeObserver(()=>{const h=box.clientHeight;if(h>0&&!(box._lh>0)){box.scrollTop=box.scrollHeight;box.dataset.init=1}box._lh=h});box._ro.observe(box)}}CHAT.forceDown=false;
   $('#chatMe').textContent='你的名字：'+chatName();
   const ad=!!(ME&&ME.admin);$('#chatAdm').style.display=ad?'':'none';$('#bChat').style.display=ad?'':'none'}
 let bcT=0;function chatBanner(m){const e=$('#bcast');e.querySelector('span').textContent=m.msg;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');sfx('bell');clearTimeout(bcT);bcT=setTimeout(()=>e.classList.remove('show'),Math.min(14000,6000+m.msg.length*120))}
@@ -4660,7 +4692,7 @@ $('#bAdGive').onclick=async()=>{const b=$('#bAdGive'),n=parseInt($('#adGive').va
 let afterLogin=null;
 function openLogin(next){afterLogin=next||null;$('#lgMsg').textContent=LOCAL?'本機測試模式：帳號只存在這個瀏覽器':'';show('login')}
 async function doAuth(up){const m=$('#lgMsg');m.textContent='處理中…';try{await(up?AUTH.signUp:AUTH.signIn)($('#lgName').value,$('#lgPw').value);m.textContent='';$('#lgPw').value='';updAcct();if(afterLogin){const f=afterLogin;afterLogin=null;f()}else show('menu')}catch(e){m.textContent=e.message||'發生錯誤'}}
-$('#bLogin').onclick=()=>doAuth(false);$('#bSignup').onclick=()=>doAuth(true);$('#bLgBack').onclick=()=>show('menu');
+$('#bLogin').onclick=()=>doAuth(false);$('#bGoogle').onclick=async()=>{sfx('ui');$('#lgMsg').textContent='正在前往 Google…';try{await AUTH.google()}catch(e){$('#lgMsg').textContent=e.message}};$('#bSignup').onclick=()=>doAuth(true);$('#bLgBack').onclick=()=>show('menu');
 $('#lgPw').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth(false)});
 $('#bOnline').onclick=()=>{if(!ME)openLogin(enterLobby);else enterLobby()};
 $('#bOnBack').onclick=()=>{leaveLobby();show('menu')};
@@ -4689,6 +4721,26 @@ $('#bBdBack').onclick=()=>show('menu');
 AUTH.restore().then(updAcct);updAcct();
 
 }
+</script>
+<div id="moveNote" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(10,8,20,.78);align-items:center;justify-content:center;padding:16px;font-family:var(--pf)">
+ <div style="max-width:420px;width:100%;background:#1c2252;border:4px solid #ffd23f;box-shadow:0 8px 0 #000;border-radius:6px;padding:18px 18px 16px;color:#fff;text-align:center">
+  <div style="font-size:22px;font-weight:900;color:#ffd23f;margin-bottom:8px">📢 興附亂鬥搬家了！</div>
+  <div style="font-size:14px;line-height:1.7;color:#e8eaff">遊戲換到新網址，載入更快、更穩定：<br><b id="mnUrl" style="font-size:16px;color:#7fe3ff;word-break:break-all">xingfu-brawl.pages.dev</b><br>帳號、金幣、戰績都通用，<br>到新網址重新登入就好，記得加入書籤！</div>
+  <button class="mb" id="mnGo" style="margin-top:14px;min-width:0;width:100%">前往新網址</button>
+  <button id="mnStay" style="margin-top:10px;background:none;border:0;color:#9aa3d6;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer">先留在這裡</button>
+ </div>
+</div>
+<a id="moveBar" href="https://xingfu-brawl.pages.dev/" style="display:none;position:fixed;left:50%;top:calc(4px + env(safe-area-inset-top));transform:translateX(-50%);z-index:99998;background:#ffd23f;color:#1a1424;font:900 12px var(--pf);padding:5px 12px;border:2px solid #1a1424;box-shadow:0 3px 0 #000;border-radius:4px;text-decoration:none;white-space:nowrap">📢 遊戲已搬家 → xingfu-brawl.pages.dev（點我前往）</a>
+<script>
+(()=>{const NEW='https://xingfu-brawl.pages.dev/',h=location.hostname;
+ if(/\.pages\.dev$/.test(h)||!/onrender\.com$/.test(h)||location.hash.includes('local'))return;
+ const bar=document.getElementById('moveBar');const ctl=document.getElementById('ctrl');
+ const upd=()=>{bar.style.display=(ctl&&ctl.classList.contains('show'))?'none':'block'};upd();setInterval(upd,500);
+ let seen=false;try{seen=sessionStorage.getItem('xfb_move_seen')==='1'}catch(_){}
+ if(seen)return;const m=document.getElementById('moveNote');m.style.display='flex';
+ document.getElementById('mnGo').onclick=()=>{location.href=NEW};
+ document.getElementById('mnStay').onclick=()=>{m.style.display='none';try{sessionStorage.setItem('xfb_move_seen','1')}catch(_){}};
+})();
 </script>
 </body>
 </html>
