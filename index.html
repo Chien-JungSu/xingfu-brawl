@@ -3904,6 +3904,9 @@ const MODES={'1v1':{n:2,teams:[1,2],label:'1v1'},'2v2':{n:4,teams:[1,1,2,2],labe
 const TEAMCOL={1:'#ffd23f',2:'#5fb8ff',3:'#ff6a6a',4:'#7aff9a',5:'#d58aff'};
 const STOCKS=3,MATCH_TIME=180,IN_HEARTBEAT=200,IN_TIMEOUT=700;
 function snapEvery(){return NET.snapEvery||4}
+// 走 Supabase 轉送時降低頻率（每則訊息都算進 Supabase 用量）；直連不受影響
+function relayEvery(){return Math.min(8,snapEvery()*2)}
+function clientRelay(){return!(NET.hostUid&&p2pOpenTo(NET.hostUid))&&!Object.keys(NET.peers||{}).some(k=>p2pOpenTo(k))}
 // 每位玩家自己的輸入頻道：輸入只送給房主，不再廣播給所有人
 function inChOpen(players){inChClose();const code=NET.code;if(!code)return;NET.inStart=performance.now();
   if(NET.role==='host'){for(const p of players)if(p.uid!==ME.uid)NET.inChs.push(joinChannel('xfb-in-'+code+'-'+p.uid,'h'+ME.uid,{onMsg:(e,d)=>{if(e==='in')roomMsg('in',d)}}))}
@@ -4212,7 +4215,8 @@ function clientInput(){const now=performance.now();for(const k in latch)if(latch
   NET.pressQ=NET.pressQ.filter(x=>x[0]>NET.pressAck);
   const d={u:ME.uid,mx:(kb.right||touch.right?1:0)-(kb.left||touch.left?1:0),a:!!(kb.atk||touch.atk),h2:!!(kb.s2||touch.s2),h3:!!(kb.s3||touch.s3),p:NET.pressQ.slice(-12)};if(RH.res)d.rh=RH.res;
   const sig=d.mx+'|'+d.a+'|'+d.h2+'|'+d.h3+'|'+(RH.res?RH.res.id:''),hasP=NET.pressId>NET.pressSent;
-  if((hasP||sig!==NET.lastIn)&&now-NET.lastSend>16||now-NET.lastSend>IN_HEARTBEAT){d.q=++NET.q;NET.sentAt[d.q]=now;if(NET.q%40===0)for(const k in NET.sentAt)if(now-NET.sentAt[k]>3000)delete NET.sentAt[k];
+  const hu0=Object.keys(NET.peers||{}).find(k=>p2pOpenTo(k)),gap=hu0?16:50,hb=hu0?IN_HEARTBEAT:IN_HEARTBEAT*2;
+  if((hasP||sig!==NET.lastIn)&&now-NET.lastSend>gap||now-NET.lastSend>hb){d.q=++NET.q;NET.sentAt[d.q]=now;if(NET.q%40===0)for(const k in NET.sentAt)if(now-NET.sentAt[k]>3000)delete NET.sentAt[k];
     {const hu=Object.keys(NET.peers||{}).find(k=>p2pOpenTo(k));if(!(hu&&p2pSend(hu,'in',d))){const useIn=NET.inCh&&NET.inReady&&now-(NET.inStart||0)>2000;(useIn?NET.inCh:NET.room)&&(useIn?NET.inCh:NET.room).send('in',d)}}NET.lastSend=now;NET.lastIn=sig;NET.pressSent=NET.pressId}
   return d}
 // ---------- 自己角色的即時預測（不用等房主回傳就能移動） ----------
@@ -4284,7 +4288,7 @@ function clientFrame(dt){const jp=!!latch.jump,d=clientInput(),now=performance.n
     NET.hist.push({t:now,x:NET.pred.x,y:NET.pred.y});while(NET.hist.length&&now-NET.hist[0].t>1500)NET.hist.shift();
   }else{if(NET.pred&&me){NET.stopAt={x:me.x,y:me.y}}NET.pred=null;NET.hist=[];NET.myFace=0}
   {const k=Math.max(0,1-dt*7);NET.vo.x*=k;NET.vo.y*=k;if(Math.abs(NET.vo.x)>220||Math.abs(NET.vo.y)>220)NET.vo={x:0,y:0}}
-  const iv=snapEvery()/60,rT=now/1000+(NET.off||0)-iv*1.7;{const est=now/1000+(NET.off||0);G.t+=dt;if(Math.abs(G.t-est)>.3)G.t=est;else G.t+=(est-G.t)*.08}
+  const iv=(clientRelay()?relayEvery():snapEvery())/60,rT=now/1000+(NET.off||0)-iv*1.7;{const est=now/1000+(NET.off||0);G.t+=dt;if(Math.abs(G.t-est)>.3)G.t=est;else G.t+=(est-G.t)*.08}
   const interp=(kind,id,fb)=>{const B=NET.sbuf;if(!B.length)return fb;let A=null,Z=null;for(const s of B){const v=s[kind].get(id);if(!v)continue;if(s.t<=rT)A=[s.t,v];else if(!Z){Z=[s.t,v];break}}
     if(A&&Z){const k=(rT-A[0])/Math.max(.001,Z[0]-A[0]);return[A[1][0]+(Z[1][0]-A[1][0])*k,A[1][1]+(Z[1][1]-A[1][1])*k]}
     if(A){const ex=Math.min(.1,rT-A[0]);return[A[1][0]+A[1][2]*ex,A[1][1]+(A[1][3]>0&&A[1][3]<20?0:A[1][3]*ex*.5)]}
@@ -4305,9 +4309,9 @@ function hostAfterUpdate(){if(!G||!G.online)return;NET.tick++;
       else if(teams.size>1){const sc={};for(const f of live)sc[f.team]=(sc[f.team]||0)+f.stocks*10000+Math.max(0,f.hp);let best=-1;for(const t in sc){if(sc[t]>best){best=sc[t];win=+t}else if(sc[t]===best)win=null}}
       G.online.over=true;G.online.win=win;if(win!=null)for(const f of G.fighters)if(f.netUid&&f.team===win&&f.emoId)f.emoT=2.6;G.banner={text:win==null?'平手！':'勝負已分！',t:2};sfx('verdict');
       const mid0=NET.matchId,room0=NET.room,win0=win;setTimeout(async()=>{await AUTH.finishMatch(mid0,win0);if(room0&&NET.room===room0)room0.send('end',{win:win0,matchId:mid0});if(NET.matchId===mid0)showResult(win0)},2600)}}
-  if(NET.tick%snapEvery()===0&&NET.room){const S=snapshot();let need=false;
-    for(const p of NET.players){if(p.uid===ME.uid)continue;if(!(p2pOpenTo(p.uid)&&p2pSend(p.uid,'snap',S)))need=true}
-    if(need)NET.room.send('snap',S)}
+  if(NET.tick%snapEvery()===0&&NET.room){const relayTick=NET.tick%relayEvery()===0;let S=null,need=false;
+    for(const p of NET.players){if(p.uid===ME.uid)continue;if(p2pOpenTo(p.uid)){S=S||snapshot();if(p2pSend(p.uid,'snap',S))continue}need=true}
+    if(need&&relayTick){S=S||snapshot();NET.room.send('snap',S)}}
   if(NET.tick%60===0)p2pStatus()}
 async function showResult(win){if(!G||!G.online||G.online.done)return;G.online.done=true;const me=NET.players.find(p=>p.uid===ME.uid),won=win!=null&&me&&me.team===win;
   state='menu';$('#ctrl').classList.remove('show');playMusic('menu');
@@ -4357,7 +4361,7 @@ async function presStart(){if(PRES.ch)return;if(!LOCAL&&!(NET_CFG.url&&NET_CFG.k
   PRES.ch=joinChannel('xfb-online',PRES.key,{onPresence:l=>{PRES.list=l.filter(Boolean);PRES.n=PRES.list.length;presRender();if($('#invBox').classList.contains('show'))invRender()},onMsg:(e,d)=>{if(e==='inv')invRecv(d);else if(e[0]==='p')partyRecv(e,d)},onReady:()=>presTrack()});
   presTrack()}
 setTimeout(presStart,300);
-setInterval(()=>{if(PRES.ch&&presSt()!==PRES.st)presTrack()},1500);
+setInterval(()=>{if(!PRES.ch)return;const st=presSt();if(st===PRES.st){PRES.pend=null;return}if(PRES.pend!==st){PRES.pend=st;PRES.pendT=Date.now();return}if(Date.now()-PRES.pendT>=4000){PRES.pend=null;presTrack()}},1500);
 // ---------- 邀請在線玩家進房間 ----------
 const INV={sent:{},pop:null,popT:0};
 function invOpen(){if(!NET.room||NET.auto)return;sfx('ui');$('#invBox').classList.add('show');invRender()}
