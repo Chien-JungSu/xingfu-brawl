@@ -3342,7 +3342,8 @@ function drawOnlineHUD2(g){const ps=G.fighters.filter(f=>f.netUid),ox=Math.round
     card(g,e,x,y,cw,{col:c,name:(pl.uid===ME.uid?'▶ ':'')+pl.name,tag:e&&e.char?e.char.sub:'',me:pl.uid===ME.uid,right:!left,stocks:sk})});
   timerBadge(g,G.online.time||0,W/2);
   {const pk=Object.keys(NET.peers||{}),on=pk.filter(k=>p2pOpenTo(k)).length,tot=NET.role==='host'?Math.max(0,(NET.players||[]).length-1):1,ok=tot>0&&on>=tot,part=on>0&&!ok,c=ok?'#5df08a':part?'#ffd23f':'#9aa3c8';
-   g.fillStyle='#14121f';g.fillRect(W/2-21,9,5,5);g.fillStyle=c;g.fillRect(W/2-20,10,3,3)}
+   g.fillStyle='#14121f';g.fillRect(W/2-21,9,5,5);g.fillStyle=c;g.fillRect(W/2-20,10,3,3);
+   {const D=netDiag();g.font='7px '+FONT;g.textAlign='center';g.textBaseline='top';const tw=Math.ceil(g.measureText(D.t).width)+8;g.globalAlpha=.7;g.fillStyle='#14121f';g.fillRect(Math.round(W/2-tw/2),44,tw,10);g.globalAlpha=1;g.fillStyle=D.bad?'#ffb0a0':'#dfe4ff';g.fillText(D.t,W/2,45)}}
   const d=G.domain;if(G.pool)ultBadge(g,'游泳池',G.pool.t,12,'#7fd3f7',46);if(d)ultBadge(g,'地理實察',d.t,10,'#ffcf73',G.pool?66:46);
   banner2(g);
   if(G.player&&G.player.alive===false&&!G.online.over){pxBox(g,W/2-70,H-34,140,18,'#1c2252','#9aa3c8');txt(g,'你已出局，觀戰中…',W/2,H-30,'#cfd2f5',9,'center')}
@@ -3435,7 +3436,7 @@ function updButtons(){const p=G.player;if(!p||!p.char)return;const cv2=G.court?'
 
 // ================= 主迴圈 =================
 let last=performance.now(),acc=0;
-let lastF=0;function loop(now){requestAnimationFrame(loop);if(now-lastF<10)return;lastF=now;const dt=Math.min(.1,(now-last)/1000);last=now;
+let lastF=0;function loop(now){requestAnimationFrame(loop);if(now-lastF<10)return;lastF=now;const dt=Math.min(.1,(now-last)/1000);last=now;if(dt>0)NET.fps=NET.fps?NET.fps*.95+.05/Math.max(dt,1/240):60;
   if(state==='play'&&G&&G.cd>0&&!G.paused){cdTick(dt)}
   else if(state==='play'&&G&&NET.role==='client'){clientFrame(dt);updButtons()}
   else if(state==='play'&&G&&!G.paused){acc+=dt;let n=0;while(acc>=1/60&&n<5){update(1/60);if(NET.role==='host')hostAfterUpdate();acc-=1/60;n++}if(n>=5)acc=0;updButtons()}
@@ -4070,6 +4071,11 @@ async function p2pSignal(d){if(!d||d.to!==ME.uid||!NET.peers)return;try{
 function p2pClose(){for(const k in NET.peers||{}){const P=NET.peers[k];try{P.dc&&P.dc.close()}catch(_){}try{P.pc.close()}catch(_){}}NET.peers={}}
 function p2pOpenTo(uid){const P=NET.peers&&NET.peers[uid];return!!(P&&P.open&&P.dc&&P.dc.readyState==='open')}
 function p2pSend(uid,e,d){const P=NET.peers[uid];try{P.dc.send(JSON.stringify({e,d}));return true}catch(_){P.open=false;return false}}
+async function p2pPathProbe(){for(const P of Object.values(NET.peers||{})){if(!P.open||!P.pc||!P.pc.getStats)continue;try{const st=await P.pc.getStats();let pair=null;st.forEach(r=>{if(r.type==='transport'&&r.selectedCandidatePairId)pair=st.get(r.selectedCandidatePairId)});if(!pair)st.forEach(r=>{if(r.type==='candidate-pair'&&r.state==='succeeded'&&(r.nominated||r.selected)&&!pair)pair=r});if(pair){const lc=st.get(pair.localCandidateId),rc=st.get(pair.remoteCandidateId);P.relay=(lc&&lc.candidateType==='relay')||(rc&&rc.candidateType==='relay');if(pair.currentRoundTripTime!=null)P.prtt=pair.currentRoundTripTime*1000}}catch(_){}}}
+setInterval(()=>{if(state==='play'&&G&&G.online)p2pPathProbe()},3000);
+function netDiag(){const ps=Object.values(NET.peers||{}).filter(P=>P.open),relay=ps.some(P=>P.relay),rtt=NET.role==='client'?(NET.rtt||ps.reduce((m,P)=>Math.max(m,P.prtt||0),0)):ps.reduce((m,P)=>Math.max(m,P.prtt||0),0);
+  const a=[];a.push(ps.length?(relay?'中繼':'直連'):'伺服器');if(rtt)a.push(Math.round(rtt)+'ms');if(NET.role==='client'&&NET.loss!=null)a.push('掉包'+Math.round(NET.loss*100)+'%');a.push((NET.role==='host'?'本機':'房主')+' '+Math.round(NET.role==='host'?(NET.fps||60):(NET.hostFps||60))+'fps');
+  const bad=(rtt>180)||(NET.loss>.08)||((NET.role==='host'?NET.fps:NET.hostFps)<45);return{t:a.join(' '),bad}}
 function p2pStatus(){if(!G||!G.online)return;const others=NET.players.filter(p=>p.uid!==ME.uid);
   const n=NET.role==='host'?others.filter(p=>p2pOpenTo(p.uid)).length:(Object.keys(NET.peers).some(k=>p2pOpenTo(k))?1:0),tot=NET.role==='host'?others.length:1;NET.p2pN=n;NET.p2pTot=tot}
 function inChClose(){p2pClose();for(const c of NET.inChs||[])try{c.leave()}catch(_){}NET.inChs=[];if(NET.inCh)try{NET.inCh.leave()}catch(_){}NET.inCh=null;NET.inReady=false}
@@ -4316,7 +4322,7 @@ function pickUnits(q,n){const seen=new Set(),units=[];
   return{uids:pick.flat(),teams}}
 function createRoom(mode){if(NET.room)return;NET.pub=!!$('#pubRoom').checked;joinRoom(randCode(),true,false,mode)}
 function hostLobby(){if(!NET.lobby||!NET.host||NET.auto)return;NET.lobby.track(lobbyMeta(NET.pub?{st:'host',room:{code:NET.code,mode:NET.mode,count:Math.max(1,NET.members.length),max:MODES[NET.mode].n}}:{st:'room'}))}
-function roomMeta(){return{v:GAME_VER,uid:ME.uid,name:ME.name,char:NET.mode==='relay'&&RELAY.length===3?RELAY[0]:selOK(),relay:NET.mode==='relay'&&RELAY.length===3?RELAY.slice():null,cos:myCos(),ready:!!NET.ready,team:NET.myTeam||0,t:NET.joinT,host:NET.host,mode:NET.host?NET.mode:undefined,auto:NET.auto}}
+function roomMeta(){return{v:GAME_VER,nz:1,uid:ME.uid,name:ME.name,char:NET.mode==='relay'&&RELAY.length===3?RELAY[0]:selOK(),relay:NET.mode==='relay'&&RELAY.length===3?RELAY.slice():null,cos:myCos(),ready:!!NET.ready,team:NET.myTeam||0,t:NET.joinT,host:NET.host,mode:NET.host?NET.mode:undefined,auto:NET.auto}}
 function joinRoom(code,host,auto,mode,uids,teams,rk){code=(code||'').toUpperCase().trim();if(!/^[A-Z0-9]{5}$/.test(code)){onMsg('房間代碼是 5 個英數字');return}
   NET.code=code;NET.host=host;NET.auto=auto;NET.ranked=!!(auto&&rk);NET.ready=false;NET.verWarn=false;NET.matchId=null;NET.mode=mode||'1v1';NET.expect=uids||null;NET.myTeam=(teams&&teams[ME.uid])||0;NET.joinT=Date.now();NET.members=[];NET.started=false;NET.queueMode=auto?NET.queueMode:null;
   NET.hostSeen=0;clearInterval(NET.helloTimer);if(!host)NET.pub=false;
@@ -4442,28 +4448,33 @@ function ser(v,top){if(v==null)return v;const t=typeof v;if(t==='number')return 
   if(!top&&v.kind&&v.team!=null&&v.id)return{$f:v.id};
   const o={};for(const k in v){if(SER_SKIP.has(k))continue;const s=ser(v[k]);if(s!==undefined)o[k]=s}return o}
 function newOnly(arr,cap){const o=[];for(const x of arr)if(!x._s){x._s=1;o.push(x)}return o.length>cap?o.slice(-cap):o}
-function snapshot(){for(const p of G.projs)if(!p._id)p._id=++PID;
-  return{s:++NET.seq,t:Math.round(G.t*100)/100,f:G.fighters.filter(e=>e.alive!==false||e.netUid).map(e=>{const o=ser(e,true);o.cid=e.char.id;return o}),pj:ser(G.projs),tr:ser(G.terrains),fo:ser(G.foams),sw:ser(G.swords),pi:ser(G.pillars),ha:ser(G.hands),wv:ser(G.waves),fx:ser(G.fx),fl:ser(newOnly(G.floats,30)),
+// 精簡快照：預設值（0/false/null）的角色欄位不送、地形沒變就不送，封包變小比較不容易在手機網路掉包
+const FDEF={stun:0,kbT:0,hurt:0,cast:0,castType:0,ultLock:0,rootT:0,foamT:0,weakT:0,essay:null,silenceT:0,pinT:0,jailT:0,channel:null,pp:null,swimD:null,smash:null,inWater:false,ppSwing:0,koT:0,punchT:0,dash:null,atkT:0,atkDur:0,combo:0,comboWin:0,queued:false,walkT:0,dd:0,kos:0,ttl:null,ncol:null,ufxId:null,emoId:null,skin:null,isClone:false,vx:0,vy:0,feverT:0,blindT:0,xhPull:null,cprWeak:0,emoT:0,walkDist:0};
+function snapCompact(){return(NET.members||[]).every(m=>m.uid===ME.uid||m.nz)}
+function snapshot(){for(const p of G.projs)if(!p._id)p._id=++PID;const cz=snapCompact();
+  let trv=ser(G.terrains);if(cz){const js=JSON.stringify(trv);if(js===NET.lastTr&&NET.seq%30!==0)trv=undefined;else NET.lastTr=js}
+  return{s:++NET.seq,t:Math.round(G.t*100)/100,cz:cz?1:0,f:G.fighters.filter(e=>e.alive!==false||e.netUid).map(e=>{const o=ser(e,true);o.cid=e.char.id;if(cz)for(const k in FDEF)if(o[k]===FDEF[k])delete o[k];return o}),pj:ser(G.projs),tr:trv,fo:ser(G.foams),sw:ser(G.swords),pi:ser(G.pillars),ha:ser(G.hands),wv:ser(G.waves),fx:ser(G.fx),fl:ser(newOnly(G.floats,30)),
     bn:ser(G.banner),dm:ser(G.domain),po:ser(G.pool),bo:ser(G.booths||[]),mk:ser(G.mkts||[]),cr:ser(G.crash),co:ser(G.court),dk:G.dark?{team:G.dark.team,t:Math.round(G.dark.t*10)/10}:null,fw:G.flashW>0?Math.round(G.flashW*100)/100:0,cu:G.cut?{id:G.cut.id,t:G.cut.t,dur:G.cut.dur}:null,ex:ser(G.exec),sk:Math.round(G.shake*10)/10,
     pa:newOnly(G.parts,45).map(p=>p.ring?[p.x|0,p.y|0,0,0,'R',+p.life.toFixed(2),p.max]:[p.x|0,p.y|0,p.vx|0,p.vy|0,p.col,+p.life.toFixed(2),p.max,p.size,p.grav|0]),
-    ack:NET.ack,pack:NET.lastP,snd:NET.sndq.splice(0),on:{time:Math.round(G.online.time*10)/10,over:G.online.over,st:G.fighters.filter(e=>e.netUid).map(e=>[e.netUid,e.stocks,e.out?1:0])}}}
+    ack:NET.ack,pack:NET.lastP,snd:NET.sndq.splice(0),on:{hf:Math.round(NET.fps||60),time:Math.round(G.online.time*10)/10,over:G.online.over,st:G.fighters.filter(e=>e.netUid).map(e=>[e.netUid,e.stocks,e.out?1:0])}}}
 function resolveRefs(v){if(v==null||typeof v!=='object')return v;if(Array.isArray(v)){for(let i=0;i<v.length;i++)v[i]=resolveRefs(v[i]);return v}
   if(v.$f!=null)return NET.fmap.get(v.$f)||null;for(const k in v)v[k]=resolveRefs(v[k]);return v}
-function applySnap(S){if(!G||!G.online)return;if(S.s&&S.s<=(NET.lastS||0)&&S.s>(NET.lastS||0)-500)return;NET.lastS=S.s||0;const now=performance.now(),list=[];
-  for(const fo of S.f){let e=NET.fmap.get(fo.id);const nx=fo.x,ny=fo.y;let px=nx,py=ny;if(e){px=e._bx!=null?e._bx:e.x;py=e._by!=null?e._by:e.y;for(const k in e)if(!(k in fo)&&k[0]!=='_')delete e[k]}else{e={};NET.fmap.set(fo.id,e)}
-    Object.assign(e,fo);e._px=px;e._py=py;e._tx=nx;e._ty=ny;e.x=px;e.y=py;e.char=CHARS.find(c=>c.id===fo.cid)||CHARS[0];e.pal=fo.isClone?(e.char._inv||(e.char._inv=invertPal(e.char.pal))):fo.skin?skinPal(e.char,fo.skin):e.char.pal;list.push(e)}
+function applySnap(S){if(!G||!G.online)return;if(S.s&&S.s<=(NET.lastS||0)&&S.s>(NET.lastS||0)-500)return;{const gap=NET.lastS&&S.s?Math.max(0,Math.min(30,S.s-NET.lastS-1)):0,W=NET.lossW||(NET.lossW=[]),tn=performance.now();W.push([tn,gap]);while(W.length&&tn-W[0][0]>4000)W.shift();let l=0;for(const x of W)l+=x[1];NET.loss=l/(l+W.length)}NET.lastS=S.s||0;if(S.on&&S.on.hf)NET.hostFps=S.on.hf;const now=performance.now(),list=[];
+  for(const fo of S.f){let e=NET.fmap.get(fo.id);const nx=fo.x,ny=fo.y;let px=nx,py=ny;if(e){px=e._bx!=null?e._bx:e.x;py=e._by!=null?e._by:e.y;for(const k in e)if(!(k in fo)&&k[0]!=='_'&&!(S.cz&&k in FDEF))delete e[k]}else{e={};NET.fmap.set(fo.id,e)}
+    if(S.cz)for(const k in FDEF)if(!(k in fo))e[k]=FDEF[k];Object.assign(e,fo);e._px=px;e._py=py;e._tx=nx;e._ty=ny;e.x=px;e.y=py;e.char=CHARS.find(c=>c.id===fo.cid)||CHARS[0];e.pal=fo.isClone?(e.char._inv||(e.char._inv=invertPal(e.char.pal))):fo.skin?skinPal(e.char,fo.skin):e.char.pal;list.push(e)}
   for(const id of[...NET.fmap.keys()])if(!S.f.some(f=>f.id===id))NET.fmap.delete(id);
   for(const e of list)resolveRefs(e);
   {const me=list.find(e=>e.netUid===ME.uid);if(me&&NET.atkLoc&&now-NET.atkPred<(NET.rtt||150)+180&&!(me.atkT>0)){const rem=NET.atkLoc.dur-(now-NET.atkLoc.at)/1000;if(rem>0){me.atkT=rem;me.atkDur=NET.atkLoc.dur;me.combo=NET.atkLoc.combo}}}
   G.fighters=list;G.player=list.find(e=>e.netUid===ME.uid)||G.player;
   const old=new Map(G.projs.map(p=>[p._id,p]));
   G.projs=resolveRefs(S.pj||[]).map(p=>{const o=old.get(p._id);p._px=o?o.x:p.x;p._py=o?o.y:p.y;p._tx=p.x;p._ty=p.y;p.x=p._px;p.y=p._py;return p});
-  G.terrains=resolveRefs(S.tr||[]);G.foams=resolveRefs(S.fo||[]);G.swords=resolveRefs(S.sw||[]);G.pillars=resolveRefs(S.pi||[]);G.hands=resolveRefs(S.ha||[]);G.waves=resolveRefs(S.wv||[]);G.fx=resolveRefs(S.fx||[]);for(const f of S.fl||[])G.floats.push(f);if(G.floats.length>60)G.floats.splice(0,G.floats.length-60);
+  if(S.tr!==undefined||!S.cz)G.terrains=resolveRefs(S.tr||[]);G.foams=resolveRefs(S.fo||[]);G.swords=resolveRefs(S.sw||[]);G.pillars=resolveRefs(S.pi||[]);G.hands=resolveRefs(S.ha||[]);G.waves=resolveRefs(S.wv||[]);G.fx=resolveRefs(S.fx||[]);for(const f of S.fl||[])G.floats.push(f);if(G.floats.length>60)G.floats.splice(0,G.floats.length-60);
   G.banner=S.bn;G.domain=resolveRefs(S.dm);G.pool=resolveRefs(S.po);G.court=resolveRefs(S.co);G.dark=S.dk||null;G.flashW=S.fw||0;G.cut=S.cu||null;G.booths=resolveRefs(S.bo||[]);G.mkts=resolveRefs(S.mk||[]);G.crash=resolveRefs(S.cr);G.exec=resolveRefs(S.ex);G.shake=S.sk||0;
   for(const a of S.pa||[])G.parts.push(a[4]==='R'?{ring:1,x:a[0],y:a[1],life:a[5],max:a[6]}:{x:a[0],y:a[1],vx:a[2],vy:a[3],col:a[4],life:a[5],max:a[6],size:a[7],grav:a[8]});if(G.parts.length>400)G.parts.splice(0,G.parts.length-400);
   {const smp=S.t-now/1000;if(NET.off==null||Math.abs(smp-NET.off)>.35)NET.off=smp;else NET.off+=(smp-NET.off)*(smp>NET.off?.25:.03);
+   {const L=NET.lates||(NET.lates=[]);L.push(Math.max(0,NET.off-smp));if(L.length>90)L.shift();if(L.length>=8){const q=L.slice().sort((a,b)=>a-b);NET.jit=q[Math.floor(q.length*.9)]}}
    const fm=new Map(),pm=new Map();for(const fo of S.f)fm.set(fo.id,[fo.x,fo.y,fo.vx||0,fo.vy||0]);for(const pj of G.projs)pm.set(pj._id,[pj._tx,pj._ty,pj.vx||0,pj.vy||0]);
-   NET.sbuf.push({t:S.t,f:fm,p:pm});if(NET.sbuf.length>10)NET.sbuf.shift()}
+   NET.sbuf.push({t:S.t,f:fm,p:pm});if(NET.sbuf.length>24)NET.sbuf.shift()}
   if(S.pack&&S.pack[ME.uid])NET.pressAck=Math.max(NET.pressAck,S.pack[ME.uid]);
   {const me=G.player,q=S.ack&&S.ack[ME.uid];if(q&&NET.sentAt[q]){const r=now-NET.sentAt[q];NET.rtt=NET.rtt?NET.rtt*.8+r*.2:r}
     if(me&&NET.pred&&predictable(me)){const fo=S.f.find(f=>f.id===me.id);if(fo){const T=now-(NET.rtt||120);let h=NET.hist[0];for(const x of NET.hist)if(Math.abs(x.t-T)<Math.abs(h.t-T))h=x;
@@ -4493,10 +4504,10 @@ function clientFrame(dt){const jp=!!latch.jump,d=clientInput(),now=performance.n
     NET.hist.push({t:now,x:NET.pred.x,y:NET.pred.y});while(NET.hist.length&&now-NET.hist[0].t>1500)NET.hist.shift();
   }else{if(NET.pred&&me){NET.stopAt={x:me.x,y:me.y}}NET.pred=null;NET.hist=[];NET.myFace=0}
   {const k=Math.max(0,1-dt*7);NET.vo.x*=k;NET.vo.y*=k;if(Math.abs(NET.vo.x)>220||Math.abs(NET.vo.y)>220)NET.vo={x:0,y:0}}
-  const iv=(clientRelay()?relayEvery():snapEvery())/60,rT=now/1000+(NET.off||0)-iv*1.7;{const est=now/1000+(NET.off||0);G.t+=dt;if(Math.abs(G.t-est)>.3)G.t=est;else G.t+=(est-G.t)*.08}
-  const interp=(kind,id,fb)=>{const B=NET.sbuf;if(!B.length)return fb;let A=null,Z=null;for(const s of B){const v=s[kind].get(id);if(!v)continue;if(s.t<=rT)A=[s.t,v];else if(!Z){Z=[s.t,v];break}}
+  const iv=(clientRelay()?relayEvery():snapEvery())/60,dly=Math.min(.38,Math.max(iv*1.7,(NET.jit||0)+iv*1.2)),rT=now/1000+(NET.off||0)-dly;NET.dly=NET.dly==null?dly:NET.dly+(dly-NET.dly)*.05;const rTs=now/1000+(NET.off||0)-NET.dly;{const est=now/1000+(NET.off||0);G.t+=dt;if(Math.abs(G.t-est)>.3)G.t=est;else G.t+=(est-G.t)*.08}
+  const interp=(kind,id,fb)=>{const B=NET.sbuf,rT=rTs;if(!B.length)return fb;let A=null,Z=null;for(const s of B){const v=s[kind].get(id);if(!v)continue;if(s.t<=rT)A=[s.t,v];else if(!Z){Z=[s.t,v];break}}
     if(A&&Z){const k=(rT-A[0])/Math.max(.001,Z[0]-A[0]);return[A[1][0]+(Z[1][0]-A[1][0])*k,A[1][1]+(Z[1][1]-A[1][1])*k]}
-    if(A){const ex=Math.min(.1,rT-A[0]);return[A[1][0]+A[1][2]*ex,A[1][1]+(A[1][3]>0&&A[1][3]<20?0:A[1][3]*ex*.5)]}
+    if(A){const ex=Math.min(.22,rT-A[0]);return[A[1][0]+A[1][2]*ex,A[1][1]+(A[1][3]>0&&A[1][3]<20?0:A[1][3]*ex*.5)]}
     if(Z){const ex=Math.min(.1,Z[0]-rT);return[Z[1][0]-Z[1][2]*ex,Z[1][1]-Z[1][3]*ex]}return fb};
   // 遠端角色的動畫計時器在兩次快照之間自己往前走，動作才不會一格一格
   for(const e of G.fighters){if(e===me&&NET.pred)continue;for(const k of ['atkT','cast','hurt','kbT','stun','ppSwing','punchT'])if(e[k]>0)e[k]=Math.max(0,e[k]-dt);if(e.onGround&&Math.abs(e.vx||0)>15)e.walkT=(e.walkT||0)+dt}
