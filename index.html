@@ -563,7 +563,40 @@ b.rb{background:linear-gradient(90deg,#ff7a7a,#ffd23f,#7aff9a,#7fe0ff,#d0a0ff);-
 #layBar.show{display:flex}
 .mpick{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}.mpick .mcard{padding-left:2px;padding-right:2px;min-width:0}.mpick .mcard b{font-size:13px;white-space:nowrap}@media (max-height:380px){.lgo{min-height:60px!important}.lgo .mb{padding-top:4px!important;padding-bottom:4px!important;font-size:20px!important}.mpick .mcard{min-height:54px}}
 .mpick .mcard small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.bdtabs{display:flex;gap:6px}.bdtabs .chip{font-size:13px;padding:5px 12px}
+.bdtabs{display:flex;gap:6px}
+#rkres{overflow:hidden;justify-content:center;background:#1a1640;padding-top:max(14px,env(safe-area-inset-top))!important;padding-bottom:10px}
+#rkres.rkW{background:#2a1d5c}#rkres.rkL{background:#1b1a30}
+.rkbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}.rkrays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 9deg,transparent 9deg 18deg);animation:rkspin 30s linear infinite;pointer-events:none}
+#rkres.rkL .rkrays{opacity:.4}
+@keyframes rkspin{to{transform:rotate(360deg)}}
+.rkw{position:relative;width:min(720px,94vw);display:flex;flex-direction:column;align-items:center;gap:8px}
+.rkhd2{display:flex;gap:12px;align-items:baseline}.rkhd2 b{font-size:26px;color:#fff;text-shadow:0 3px 0 #000;letter-spacing:4px}
+.rkhd2 span{font-size:18px;font-weight:900;padding:2px 10px;border-radius:3px}.rkhd2 .w{background:var(--y);color:#2a1a00}.rkhd2 .l{background:#59607e;color:#e5e8ff}.rkhd2 .t{background:#3a4278;color:#e5e8ff}
+.rkmid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px;width:100%}
+.rkch{justify-self:end;display:flex;flex-direction:column;align-items:center;gap:4px}.rkch canvas{width:60px;height:100px;image-rendering:pixelated}.rkch i{font-style:normal;font-size:12px;color:#cfd6ff}
+.rkemw{display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.rkem{width:92px;height:104px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--rc),var(--rd));clip-path:polygon(50% 0,100% 16%,100% 68%,50% 100%,0 68%,0 16%);filter:drop-shadow(0 4px 0 #000);transition:background .2s}
+.rkem big{font-size:48px;font-weight:900;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.45);line-height:1}
+.rkem.leg big{font-size:30px}
+.rkemw b{font-size:18px;color:var(--rc);text-shadow:0 2px 0 #000;white-space:nowrap}
+.rkem.pop{animation:rkpop .6s cubic-bezier(.2,1.6,.4,1)}@keyframes rkpop{0%{transform:scale(.4) rotate(-12deg)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.rkem.drop{animation:rkdrop .5s ease-out}@keyframes rkdrop{0%{transform:translateY(-18px);opacity:.3}100%{transform:none;opacity:1}}
+.rkpromo{position:absolute;top:-26px;font-size:22px;font-weight:900;color:var(--y);text-shadow:0 3px 0 #000;opacity:0;white-space:nowrap}
+.rkpromo.on{animation:rkup 1.6s ease-out forwards}.rkpromo.dn{color:#ff8a9a}@keyframes rkup{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(0) scale(1.2)}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.rkpts{justify-self:start;display:flex;flex-direction:column;gap:8px}
+.rkbig b{font-size:40px;color:#fff;text-shadow:0 4px 0 #000}.rkbig span{font-size:16px;color:#cfd6ff;margin-left:4px}
+.rkchips{display:flex;flex-direction:column;gap:5px;min-height:62px}
+.rkchips span{font-size:14px;font-weight:900;padding:3px 10px;border-radius:3px;background:#2f3770;color:#fff;animation:rkchip .35s cubic-bezier(.2,1.6,.4,1)}
+.rkchips .p{background:#1f8a4c}.rkchips .m{background:#a8344f}.rkchips .s{background:linear-gradient(90deg,#ff8a1f,#ff3d6e)}
+@keyframes rkchip{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.rkbarw{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;width:100%}
+.rkbarw span{font-size:13px;font-weight:900;color:#e5e8ff;white-space:nowrap;min-width:70px}.rkbarw span:last-child{text-align:right}
+.rkbar{position:relative;height:22px;background:#0d0b22;border:3px solid #000;box-shadow:0 3px 0 #000;overflow:hidden}
+.rkbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(180deg,var(--rc),var(--rd))}
+.rkbar em{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.55);width:0;left:0;transition:opacity .4s}
+.rkbar.flash{animation:rkflash .35s}@keyframes rkflash{50%{filter:brightness(2.2)}}
+.rkmsg{min-height:18px;font-size:13px;color:#cfd6ff;text-align:center}
+#bRkNext{min-width:180px;opacity:0;pointer-events:none;transition:opacity .3s}#rkres.show #bRkNext.on{opacity:1;pointer-events:auto}.lgo.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lgo.g3 .mb{font-size:21px}.bdr .rkb,#onWho .rkb,.rsrk .rkb{color:#141026!important;text-shadow:none}#rsRk{margin-top:6px}#rsRk i{font-size:11px;color:#aeb8ee}#bRanked[disabled]{filter:grayscale(.8) brightness(.8);cursor:default}.rkb{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:900;color:#141026;background:var(--rc,#9aa3d6);white-space:nowrap}.bdr.rk{grid-template-columns:44px 1fr 110px 60px 70px}.bdr.rk span:nth-child(3){text-align:center}.bdr.rk.top1{box-shadow:inset 3px 0 0 #ffd23f}.bdr.rk.top2{box-shadow:inset 3px 0 0 #c8d0e0}.bdr.rk.top3{box-shadow:inset 3px 0 0 #d88a4a}.bdr.rk.me{box-shadow:inset 0 0 0 2px var(--y)}#onWho .rkb{margin-left:4px}.rkhd{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:4px 6px 6px;font-size:12px;color:#cfd6ff}.rkhd .tiers{display:flex;flex-wrap:wrap;gap:4px}.rkhd .tiers span{font-size:10px}.rsrk{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:4px;font-size:14px}.rsrk .up{color:#7dff9a;font-weight:900}.rsrk .dn{color:#ff8a9a;font-weight:900}#rkPop{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(8,6,20,.7)}#rkPop.show{display:flex}#rkPop .invw{text-align:center;gap:10px}#rkPop .big{font-size:22px;font-weight:900;color:var(--y)}.bdtabs .chip{font-size:13px;padding:5px 12px}
 .bdchar{width:min(620px,100%);margin:0 auto;flex:1;min-height:0;display:flex;flex-direction:column}#bdCList{flex:1;min-height:0;max-height:60vh;overflow:auto}
 .bdr.cr{grid-template-columns:44px 1fr 120px 56px 56px}.bdr.cr i{font-style:normal;font-size:11px;color:#9fb0d0;margin-left:4px}.bdr.cr span:nth-child(3){position:relative}.bdr.cr em{display:block;height:3px;margin-top:2px;width:var(--w);background:#7dff9a}
 .bdr.cr.top1{box-shadow:inset 3px 0 0 #ffd23f}.bdr.cr.top2{box-shadow:inset 3px 0 0 #c8d0e0}.bdr.cr.top3{box-shadow:inset 3px 0 0 #d88a4a}.bdnote{text-align:center;padding:6px;font-size:11px}
@@ -644,7 +677,7 @@ body.rhOn #ctrl{visibility:hidden}
     <div class="panel lobL"><div class="lh"><b>① 選擇模式</b><button class="chip" id="bOnChar">換角色</button></div>
       <div class="mpick" id="lmModes"></div>
       <div class="lh"><b>② 怎麼玩</b><label class="chk"><input type="checkbox" id="pubRoom"> 建房時公開（列在右邊）</label></div>
-      <div class="lgo"><button class="mb c-pk" id="bQuick">隨機配對<small id="qkSub">跟陌生人對戰</small></button>
+      <div class="lgo g3"><button class="mb c-pk" id="bQuick">隨機配對<small id="qkSub">跟陌生人對戰</small></button><button class="mb c-y" id="bRanked">排位賽<small id="rkSub">目前只開放 1v1</small></button>
         <div class="lcr"><button class="mb c-gr" id="bCreate">建立房間<small id="crSub">邀請好友來打</small></button></div></div></div>
     <div class="panel lobR"><b>加入好友房間</b><div class="jrow"><input id="joinCode" placeholder="輸入 5 碼代碼" maxlength="5" autocapitalize="characters"><button class="mb sm" id="bJoin">加入</button></div>
       <div class="lh"><b>公開房間</b></div><div class="rooms scrollable" id="roomList"></div></div>
@@ -665,12 +698,20 @@ body.rhOn #ctrl{visibility:hidden}
 </div>
 <div id="frBox"><div class="invw"><h3>好友</h3><div class="jrow"><input id="frName" placeholder="輸入玩家名稱" maxlength="12"><button class="mb sm" id="bFrAdd">加好友</button></div>
   <div class="sub2" id="frHint">組隊 2v2：邀好友組隊後，隊長選 2v2 按「隨機配對」就會一起排在同一隊</div><div class="panel scrollable" id="frList"></div><button class="mb c-cy sm" id="bFrClose">關閉</button></div></div>
-<div id="invPop"><div id="invTxt"></div><div class="row"><button class="mb sm" id="bInvYes">加入</button><button class="mb c-pk sm" id="bInvNo">忽略</button></div></div>
+<div id="rkPop"><div class="invw"><h3>排位賽季結算</h3><div id="rkPopTx"></div><button class="mb sm" id="bRkPop">收下</button></div></div><div id="invPop"><div id="invTxt"></div><div class="row"><button class="mb sm" id="bInvYes">加入</button><button class="mb c-pk sm" id="bInvNo">忽略</button></div></div>
 
 <div class="scr v3" id="result"><div class="rsConf" id="rsConf"></div>
   <div class="rsw"><div class="rsL"><div class="logo" id="rsTitle">勝利！</div><div class="pod" id="rsPod"></div></div>
-  <div class="rsR"><div class="rsBoard" id="rsBoard"></div><div class="pxc" id="rsInfo"></div>
+  <div class="rsR"><div class="rsBoard" id="rsBoard"></div><div class="pxc" id="rsInfo"></div><div class="pxc rsrk" id="rsRk" hidden></div>
     <div class="rsbt"><button class="mb c-gr big" id="bRsRoom">回到房間再來一場<small>房間還在，大家要重新按準備</small></button><button class="mb c-cy" id="bRsLobby">連線大廳</button><button class="mb" id="bRsMenu">主選單</button></div></div></div></div>
+<div class="scr" id="rkres"><div class="rkbg"><div class="rkrays"></div></div><div class="rsConf" id="rkConf"></div>
+  <div class="rkw"><div class="rkhd2"><b>排位結算</b><span id="rkOut"></span></div>
+    <div class="rkmid"><div class="rkch"><canvas id="rkCv" width="24" height="40"></canvas><i id="rkChN"></i></div>
+      <div class="rkemw"><div class="rkem" id="rkEm"><big id="rkEmN"></big></div><b id="rkEmT"></b><div class="rkpromo" id="rkPromo"></div></div>
+      <div class="rkpts"><div class="rkbig"><b id="rkPts">0</b><span>分</span></div><div class="rkchips" id="rkChips"></div></div></div>
+    <div class="rkbarw"><span id="rkBL"></span><div class="rkbar"><i id="rkFill"></i><em id="rkGain"></em></div><span id="rkBR"></span></div>
+    <div class="rkmsg" id="rkMsg"></div>
+    <button class="mb c-y" id="bRkNext">繼續</button></div></div>
 <div id="cdOv"><b id="cdNum"></b></div>
 
 <div class="scr" id="admin">
@@ -683,9 +724,9 @@ body.rhOn #ctrl{visibility:hidden}
   <div class="msg" id="adMsg"></div>
 </div>
 
-<div class="scr v3" id="board"><div class="tbar"><button class="mb c-cy bk" id="bBdBack" aria-label="返回">‹</button><h2>排行榜</h2><span class="sp"></span><div class="bdtabs"><button class="chip on" data-bt="p">玩家排行</button><button class="chip" data-bt="c">角色排行</button></div></div>
+<div class="scr v3" id="board"><div class="tbar"><button class="mb c-cy bk" id="bBdBack" aria-label="返回">‹</button><h2>排行榜</h2><span class="sp"></span><div class="bdtabs"><button class="chip on" data-bt="p">玩家排行</button><button class="chip" data-bt="c">角色排行</button><button class="chip" data-bt="r">排位</button></div></div>
   <div class="panel bdlist bdchar" id="bdChar" style="display:none"><div class="bdr hd cr"><span>名次</span><span>老師</span><span>勝率</span><span>勝場</span><span>場數</span></div><div class="scrollable" id="bdCList"></div><div class="sub2 bdnote">全服所有玩家使用該老師的綜合戰績・場數少的勝率僅供參考</div></div>
-  <div class="bdw" id="bdPlayers"><div class="bdtop" id="bdTop"></div><div class="panel bdlist"><div class="bdr hd"><span>名次</span><span>玩家</span><span>勝場</span><span>場數</span><span>金幣</span></div><div class="scrollable" id="bdList"></div><div id="bdMe"></div></div></div></div>
+  <div class="panel bdlist bdrank" id="bdRank" style="display:none"><div class="rkhd" id="rkHd"></div><div class="bdr hd rk"><span>名次</span><span>玩家</span><span>段位</span><span>積分</span><span>勝/場</span></div><div class="scrollable" id="bdRList"></div><div id="bdRMe"></div></div><div class="bdw" id="bdPlayers"><div class="bdtop" id="bdTop"></div><div class="panel bdlist"><div class="bdr hd"><span>名次</span><span>玩家</span><span>勝場</span><span>場數</span><span>金幣</span></div><div class="scrollable" id="bdList"></div><div id="bdMe"></div></div></div></div>
 
 <div class="scr" id="sel">
   <div class="selw">
@@ -3885,7 +3926,7 @@ selChar=selOK();
 $('#bSolo').onclick=()=>{selMode='solo';buildCards();show('sel')};
 $('#bHelp').onclick=()=>show('help');$('#bHelpBack').onclick=()=>show('menu');
 $('#bBack').onclick=()=>{if(selMode==='relay'){RELAY_Q=0;if(NET.room){show('room');renderRoom()}else{show('online');renderOnline()}}else if(selMode==='online'){show('online');renderOnline()}else if(selMode==='room'){show('room');renderRoom()}else show('menu')};
-$('#bGo').onclick=()=>{if(selMode==='relay'){if(RELAY.length<3){toast('請依出場順序選 3 位老師');return}try{localStorage.setItem('xfb_relay',JSON.stringify(RELAY))}catch(_){}if(NET.room){NET.room.track(roomMeta());show('room');renderRoom()}else{show('online');renderOnline();if(RELAY_Q){RELAY_Q=0;startQueue('relay')}}return}if(!unlocked(CHARS[selChar])){toast('這位老師還沒解鎖，去故事模式打敗他吧！');return}if(selMode==='solo')return startGame();if(selMode==='room'&&NET.room){const ms=NET.members.map(m=>m.uid===ME.uid?Object.assign({},m,{char:selChar}):m),i=ms.findIndex(m=>m.uid===ME.uid),ts=assignTeams(ms,NET.mode);if(i>=0&&ms.some((m,j)=>j!==i&&ts[j]===ts[i]&&(m.char|0)===selChar)){toast('隊友已經選了這位老師，同一隊不能重複！');return}NET.room.track(roomMeta());show('room');renderRoom()}else{show('online');renderOnline()}};
+$('#bGo').onclick=()=>{if(selMode==='relay'){if(RELAY.length<3){toast('請依出場順序選 3 位老師');return}try{localStorage.setItem('xfb_relay',JSON.stringify(RELAY))}catch(_){}if(NET.room){NET.room.track(roomMeta());show('room');renderRoom()}else{show('online');renderOnline();if(RELAY_Q){const rk=RELAY_Q===2;RELAY_Q=0;startQueue('relay',undefined,rk)}}return}if(!unlocked(CHARS[selChar])){toast('這位老師還沒解鎖，去故事模式打敗他吧！');return}if(selMode==='solo')return startGame();if(selMode==='room'&&NET.room){const ms=NET.members.map(m=>m.uid===ME.uid?Object.assign({},m,{char:selChar}):m),i=ms.findIndex(m=>m.uid===ME.uid),ts=assignTeams(ms,NET.mode);if(i>=0&&ms.some((m,j)=>j!==i&&ts[j]===ts[i]&&(m.char|0)===selChar)){toast('隊友已經選了這位老師，同一隊不能重複！');return}NET.room.track(roomMeta());show('room');renderRoom()}else{show('online');renderOnline()}};
 $('#pz').addEventListener('pointerdown',e=>{e.preventDefault();setPause(true)});
 $('#bResume').onclick=()=>setPause(false);
 $('#bResetD').onclick=()=>{const d=G.dummy;if(!d)return;d.hp=d.maxHp;d.koT=0;d.x=d.homeX;d.y=GROUND_Y-d.h;d.vx=d.vy=0;d.stun=0;G.total=0;G.maxCombo=0;G.combo=0;setPause(false)};
@@ -3999,6 +4040,15 @@ const AUTH={
       const rpc=sb.rpc('xfb_start_match',{p_mode:mode,p_players:ps});
       const{data,error}=await Promise.race([rpc,new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),5000))]);if(error)throw error;
       return typeof data==='string'?data:(data&&data.match_id)||null}catch(_){return null}},
+  async startRanked(players,mode){if(LOCAL||!ME)return null;
+    try{const sb=await sbInit();const ps=players.map(pl=>({uid:pl.uid,team:pl.team,chars:(pl.relay&&pl.relay.length?pl.relay:[pl.char]).map(i=>(CHARS[i]||{}).id).filter(c=>c&&c!=='maoniang')}));
+      const{data,error}=await Promise.race([sb.rpc('xfb_start_ranked',{p_mode:mode,p_players:ps}),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),5000))]);
+      if(error){if(/function|schema cache|does not exist/i.test(error.message||''))return{fallback:await AUTH.startMatch(players,mode)};throw error}
+      return typeof data==='string'?data:null}catch(_){return null}},
+  async rankMe(){if(LOCAL||!ME)return null;try{const sb=await sbInit();const{data,error}=await sb.rpc('xfb_rank_me');if(error)return null;return data}catch(_){return null}},
+  async rankBoard(){if(LOCAL)return[];const sb=await sbInit();const{data,error}=await sb.rpc('xfb_rank_board');if(error)throw new Error(/function|schema cache/i.test(error.message)?'排位賽尚未開放':error.message);return data||[]},
+  async rankResult(mid){if(LOCAL||!ME||!mid)return null;for(let i=0;i<3;i++){try{const sb=await sbInit();const{data,error}=await sb.rpc('xfb_rank_result',{p_match_id:mid});if(!error&&data)return data}catch(_){}await new Promise(r=>setTimeout(r,700))}return null},
+  async rankReward(){if(LOCAL||!ME)return null;try{const sb=await sbInit();const{data,error}=await sb.rpc('xfb_rank_claim_reward');if(error)return null;if(data&&typeof data.coins==='number')ME.coins=data.coins;return data}catch(_){return null}},
   async flagMatch(matchId,reason){if(LOCAL||!ME||!matchId)return;
     for(let i=0;i<3;i++){try{const sb=await sbInit();const{error}=await sb.rpc('xfb_flag_match',{p_match_id:matchId,p_reason:String(reason||'').slice(0,80)});if(!error)return}catch(_){}
       await new Promise(r=>setTimeout(r,800))}},
@@ -4073,46 +4123,107 @@ function randCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let 
 function lobbyMeta(extra){return Object.assign({uid:ME.uid,name:ME.name,st:'idle',t:NET.myT||(NET.myT=Date.now())},extra||{})}
 async function enterLobby(){if(!ME){openLogin();return}
   if(!LOCAL){try{await sbInit()}catch(e){onMsg('連線元件載入失敗，請確認網路');return}}
-  show('online');renderOnline();
+  show('online');renderOnline();rankLoad().then(rankRewardCheck);
   if(NET.lobby)return;
   NET.lobby=joinChannel('xfb-lobby',ME.uid,{onPresence:l=>{NET.lobbyList=l;renderRooms();if(NET.queueMode)tryMatch()},
-    onMsg:(e,d)=>{if(e==='match'&&d.uids.includes(ME.uid)&&!NET.room&&NET.queueMode===d.mode){joinRoom(d.code,false,true,d.mode,null,d.teams)}},
+    onMsg:(e,d)=>{if(e==='match'&&d.uids.includes(ME.uid)&&!NET.room){const rk=!!d.rk,m=rk?d.m:d.mode;if(NET.queueMode===m&&!!NET.queueRk===rk&&MODES[m])joinRoom(d.code,false,true,m,null,d.teams,rk)}},
     onError:()=>onMsg('連線伺服器失敗')});
   NET.lobby.track(lobbyMeta());}
 function leaveLobby(){if(NET.lobby){NET.lobby.leave();NET.lobby=null}}
 function onMsg(t){const m=$('#onMsg');if(m)m.textContent=t||''}
 function drawPorts(root){root.querySelectorAll('canvas[data-ci]').forEach(cv=>{const c=CHARS[+cv.dataset.ci];if(!c)return;const g2=cv.getContext('2d');g2.clearRect(0,0,cv.width,cv.height);const e=baseBody({kind:'teacher',char:c,name:'',x:5,y:4,w:14,h:34,pal:cv.dataset.sk?skinPal(c,cv.dataset.sk):c.pal,face:+(cv.dataset.f||1),onGround:true});drawTeacher(g2,e,0,0)})}
+// ---------- 排位賽 ----------
+const RK_G=[{n:'新生',c:'#b8c2ee',d:'#6d78b8'},{n:'興附生',c:'#6fd6ff',d:'#2a7fc0'},{n:'興附紅人',c:'#ff6f95',d:'#b8285a'},{n:'興附傳奇',c:'#ffd23f',d:'#c77d12'}];
+const RANK_COIN=[10,40,100,200],RANK_MODES=['1v1'],RK_LEG=1200;
+let RANK=null;
+function rkTier(p){return Math.min(12,Math.max(0,p|0)/100|0)}
+function rkG(t){return RK_G[Math.min(3,t>>2)]}
+function rkName(t,pos){return t>=12?'興附傳奇'+(pos?' #'+pos:''):rkG(t).n+' '+(4-t%4)}
+function rkBadge(p,pos){const t=rkTier(p),g=rkG(t);return '<span class="rkb" style="--rc:'+g.c+'">'+rkName(t,pos)+'</span>'}
+function rkNext(p){const t=rkTier(p);return t<12?(t+1)*100-p:0}
+async function rankLoad(){const d=await AUTH.rankMe();if(d){RANK=d;if(state!=='play')renderOnline()}return d}
+let rkRewardTried=false;
+async function rankRewardCheck(){if(rkRewardTried||LOCAL||!ME)return;rkRewardTried=true;const d=await AUTH.rankReward();if(!d||!d.rewards||!d.rewards.length)return;
+  $('#rkPopTx').innerHTML=d.rewards.map(r=>'<div>'+esc(r.season)+' 賽季最終段位 '+rkBadge(r.pts,r.pos)+'（'+r.pts+' 分）'+(r.pos&&r.tier>=12?'・第 '+r.pos+' 名':'')+'</div><div class="big">◎ ＋'+r.coins+'</div>').join('')+'<div class="sub2">新賽季開始，大家都從 0 分重新出發，加油！</div>';
+  $('#rkPop').classList.add('show');updAcct();renderOnline()}
+$('#bRkPop').onclick=()=>{sfx('ui');$('#rkPop').classList.remove('show')};
+// 排位個人結算畫面
+const RKR={tok:0};
+function rkSetView(v,pos){const t=rkTier(v),g=rkG(t),em=$('#rkEm'),w=$('#rkres');w.style.setProperty('--rc',g.c);w.style.setProperty('--rd',g.d);
+  em.classList.toggle('leg',t>=12);$('#rkEmN').textContent=t>=12?(pos?'#'+pos:'♛'):String(4-t%4);$('#rkEmT').textContent=rkName(t,t>=12?pos:0).replace(/ #\d+$/,'');
+  $('#rkPts').textContent=Math.round(v);
+  if(t>=12){$('#rkFill').style.width='100%';$('#rkBL').textContent='興附傳奇';$('#rkBR').textContent=pos?'第 '+pos+' 名':''}
+  else{$('#rkFill').style.width=((v-t*100)/100*100)+'%';$('#rkBL').textContent=rkName(t);$('#rkBR').textContent=rkName(t+1)}}
+function rkResOpen(won,win,me,acF){const tk=++RKR.tok,w=$('#rkres');w.classList.toggle('rkW',!!won);w.classList.toggle('rkL',!won&&win!=null);
+  const o=$('#rkOut');o.className=won?'w':win==null?'t':'l';o.textContent=won?'勝利':win==null?'平手':'落敗';
+  const ci=me.relay&&me.relay.length?me.relay[0]:(me.char!=null?me.char:selOK()),cv=$('#rkCv');cv.dataset.ci=ci;cv.dataset.sk=(me.cos&&me.cos.skin)||'';drawPorts($('#rkres'));$('#rkChN').textContent=(CHARS[ci]||CHARS[1]).name;
+  $('#rkChips').innerHTML='';$('#rkMsg').textContent='排位結算中…';$('#rkConf').innerHTML='';$('#rkGain').style.width='0';$('#bRkNext').classList.remove('on');$('#rkPromo').className='rkpromo';
+  rkSetView(RANK?RANK.pts:0,RANK&&RANK.pos);show('rkres');sfx(won?'bell':'ui');
+  setTimeout(()=>{if(RKR.tok===tk&&!$('#bRkNext').classList.contains('on')){$('#bRkNext').classList.add('on')}},9000)}
+function rkTween(a,b,ms,pos){return new Promise(res=>{const t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);rkSetView(a+(b-a)*e,pos);if(k<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)})}
+const rkWait=ms=>new Promise(r=>setTimeout(r,ms));
+function rkChip(cls,txt){const c=$('#rkChips'),e=document.createElement('span');e.className=cls;e.innerHTML=txt;c.appendChild(e);sfx('chime')}
+function rkConfetti(){$('#rkConf').innerHTML=Array.from({length:46},(_,i)=>'<i style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*.8)+'s;animation-duration:'+(1.6+Math.random()*1.4)+'s;background:'+['#ffd23f','#ff6a8a','#5fe0ff','#7aff9a','#c08aff'][i%5]+'"></i>').join('')}
+async function rkRun(from,to,pos,tk){// 分段播放：每跨一個段位停一下做晉級/降級演出
+  let cur=from;const dir=to>=from?1:-1;
+  while(cur!==to){if(RKR.tok!==tk)return;const t=rkTier(cur);let edge=dir>0?Math.min(to,t>=12?to:(t+1)*100):Math.max(to,t*100-(cur===t*100?1:0));
+    if(dir<0&&cur===t*100)edge=Math.max(to,t*100-1);
+    const ms=Math.max(350,Math.min(1100,Math.abs(edge-cur)*28));await rkTween(cur,edge,ms,pos);cur=edge;
+    const nt=rkTier(cur);if(nt!==t){const em=$('#rkEm'),pr=$('#rkPromo');em.classList.remove('pop','drop');void em.offsetWidth;
+      if(nt>t){em.classList.add('pop');pr.className='rkpromo';void pr.offsetWidth;pr.textContent=nt>=12?'晉升興附傳奇！':'晉級！';pr.className='rkpromo on';sfx('bell');if((nt>>2)!==(t>>2)||nt>=12)rkConfetti();$('.rkbar').classList.add('flash');setTimeout(()=>$('.rkbar').classList.remove('flash'),400)}
+      else{em.classList.add('drop');pr.className='rkpromo';void pr.offsetWidth;pr.textContent='降級';pr.className='rkpromo on dn';sfx('ko')}
+      rkSetView(cur,pos);await rkWait(750)}}
+}
+async function rkResPlay(r,won,win,acF){const tk=RKR.tok,msg=$('#rkMsg'),next=$('#bRkNext');const done=()=>{if(RKR.tok===tk)next.classList.add('on')};
+  if(!r||!r.ranked){msg.textContent='本場未計排位';done();return}
+  if(r.delta==null){msg.textContent=acF?'偵測到異常傷害，本場不計排位':win==null?'平手不加減分':'本場未計排位';done();return}
+  const before=r.before!=null?r.before:r.pts-r.delta,base=r.delta-(r.bonus||0),pos=r.tier>=12?r.pos:null;
+  rkSetView(before,pos);msg.textContent='';await rkWait(500);if(RKR.tok!==tk)return;
+  if(r.note==='cap'){rkChip('','今天跟同一位對手已計滿 3 場');msg.textContent='本場不加減分（防止互刷）';done();return}
+  if(won){rkChip('p','勝利 ＋'+base);await rkRun(before,before+base,pos,tk);
+    if(r.bonus){await rkWait(250);rkChip('s','🔥 '+r.streak+' 連勝 ＋'+r.bonus);await rkRun(before+base,r.pts,pos,tk)}
+    else if(r.streak===1)msg.textContent='再贏一場就有連勝加成！'}
+  else{if(r.delta===0){rkChip('','新生 4 不扣分');msg.textContent='落敗不扣分，下一場加油！'}else{rkChip('m','落敗 －'+Math.abs(r.delta));await rkRun(before,r.pts,pos,tk)}}
+  if(RKR.tok!==tk)return;rkSetView(r.pts,pos);
+  if(!msg.textContent){const t=rkTier(r.pts);msg.textContent=t>=12?'本季第 '+(r.pos||'—')+' 名':'距離 '+rkName(t+1)+' 還差 '+rkNext(r.pts)+' 分'}
+  RANK=Object.assign(RANK||{},{pts:r.pts,tier:rkTier(r.pts),streak:r.streak,pos:r.pos});
+  {const rr=$('#rsRk');if(rr)rr.innerHTML=rkBadge(r.pts,r.pos)+' <b>'+r.pts+'</b> 分 <span class="'+(r.delta>=0?'up':'dn')+'">'+(r.delta>=0?'＋':'－')+Math.abs(r.delta)+'</span>'}
+  done();rankLoad()}
+$('#bRkNext').onclick=()=>{sfx('ui');RKR.tok++;$('#bRkNext').classList.remove('on');show('result')};
+window.__rk={open:rkResOpen,play:rkResPlay,set:v=>{RANK=v}};
 const MODE_SUB={'relay':'選3位老師',
 '1v1':'單挑','2v2':'組隊','1v1v1':'亂鬥','1v1v1v1':'亂鬥','1v1v1v1v1':'亂鬥'};
 function lmodeSet(m){NET.lmode=m;try{localStorage.setItem('xfb_lmode',m)}catch(_){}renderOnline()}
 function lmode(){if(!NET.lmode||!MODES[NET.lmode]){let v=null;try{v=localStorage.getItem('xfb_lmode')}catch(_){}NET.lmode=MODES[v]?v:'1v1'}return NET.lmode}
-function renderOnline(){try{partyRender()}catch(_){}$('#onWho').innerHTML=(LOCAL?'<i>本機測試</i>':'')+(ME?'<b>'+esc(ME.name)+'</b><span>'+esc(CHARS[selOK()].name)+'</span><span>◎ '+ME.coins+'</span>':'');
+function renderOnline(){try{partyRender()}catch(_){}$('#onWho').innerHTML=(LOCAL?'<i>本機測試</i>':'')+(ME?'<b>'+esc(ME.name)+'</b>'+(RANK?rkBadge(RANK.pts,RANK.pos)+'<span>'+RANK.pts+' 分</span>':'')+'<span>'+esc(CHARS[selOK()].name)+'</span><span>◎ '+ME.coins+'</span>':'');
   const cur=lmode(),box=$('#lmModes');
   box.innerHTML=Object.keys(MODES).map(m=>{const M=MODES[m];return '<button class="mcard'+(m===cur?' on':'')+'" data-m="'+m+'"><b>'+M.label+'</b><span class="dots">'+M.teams.map(t=>'<i style="background:'+(TEAMCOL[t]||'#fff')+'"></i>').join('')+'</span><small data-q="'+m+'">'+MODE_SUB[m]+'</small></button>'}).join('');
   box.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{sfx('ui');NET.lmode=b.dataset.m;try{localStorage.setItem('xfb_lmode',b.dataset.m)}catch(_){}renderOnline()});
-  const L=MODES[cur].label;$('#qkSub').textContent=L+'・跟陌生人對戰';$('#crSub').textContent=L+'・邀請好友來打';renderRooms()}
-function modeCounts(){const box=$('#lmModes');if(!box)return;box.querySelectorAll('[data-q]').forEach(el=>{const m=el.dataset.q,n=NET.lobbyList.filter(x=>x.st==='queue'&&x.mode===m).length;el.textContent=MODE_SUB[m]+(n?'・'+n+' 人排隊':'')})}
+  const L=MODES[cur].label;$('#qkSub').textContent=L+'・跟陌生人對戰';{const ok=RANK_MODES.includes(cur)&&!LOCAL,b=$('#bRanked');b.disabled=!ok;$('#rkSub').textContent=LOCAL?'本機模式不開放':!RANK_MODES.includes(cur)?'排位目前只開放 1v1':RANK?L+'・'+rkName(rkTier(RANK.pts),RANK.pos)+(RANK.streak>1?'・'+RANK.streak+' 連勝':''):L+'・計算積分'}$('#crSub').textContent=L+'・邀請好友來打';renderRooms()}
+function modeCounts(){const box=$('#lmModes');if(!box)return;box.querySelectorAll('[data-q]').forEach(el=>{const m=el.dataset.q,n=NET.lobbyList.filter(x=>x.st==='queue'&&(x.mode===m||x.mode==='rk:'+m)).length;el.textContent=MODE_SUB[m]+(n?'・'+n+' 人排隊':'')})}
 function renderRooms(){const box=$('#roomList');if(!box)return;modeCounts();const rs=NET.lobbyList.filter(m=>m.st==='host'&&m.room&&m.room.count<m.room.max);
   const html=rs.length?rs.map(m=>'<div class="rm2"><span class="md">'+esc((MODES[m.room.mode]||{}).label||m.room.mode)+'</span><span class="tx">'+esc(m.name)+' 的房間<i>'+m.room.count+' / '+m.room.max+' 人・代碼 '+esc(m.room.code)+'</i></span><button class="chip on" data-c="'+esc(m.room.code)+'" data-m="'+esc(m.room.mode)+'">加入</button></div>').join(''):'<div class="empty">目前沒有公開的房間<br>建立一個勾選「公開」，別人就看得到</div>';
   if(box._h!==html){box._h=html;box.innerHTML=html}
   if(!box._bound){box._bound=1;box.addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b||NET.room)return;sfx('ui');joinRoom(b.dataset.c,false,false,b.dataset.m)})}}
-$('#bQuick').onclick=()=>{sfx('ui');if(PARTY){if(lmode()!=='2v2'){toast('組隊中只能玩 2v2 隨機配對（先在左邊選 2v2）');return}if(PARTY.leader!==ME.uid){toast('等隊長按「隨機配對」');return}const t=Date.now();partySend('pq',{t});startQueue('2v2',t);return}if(lmode()==='relay'&&RELAY.length<3){toast('三角接力：先選好 3 位老師');selMode='relay';RELAY_Q=1;buildCards();show('sel');return}startQueue(lmode())};let RELAY_Q=0;$('#bCreate').onclick=()=>{sfx('ui');createRoom(lmode())};
+function quickGo(rk){sfx('ui');if(rk&&!RANK_MODES.includes(lmode())){toast('排位賽目前只開放 1v1');return}if(PARTY){if(lmode()!=='2v2'){toast('組隊中只能玩 2v2 配對（先在左邊選 2v2）');return}if(PARTY.leader!==ME.uid){toast('等隊長按「'+(rk?'排位賽':'隨機配對')+'」');return}const t=Date.now();partySend('pq',{t,rk:rk?1:0});startQueue('2v2',t,rk);return}if(lmode()==='relay'&&RELAY.length<3){toast('三角接力：先選好 3 位老師');selMode='relay';RELAY_Q=rk?2:1;buildCards();show('sel');return}startQueue(lmode(),undefined,rk)}
+$('#bQuick').onclick=()=>quickGo(false);$('#bRanked').onclick=()=>quickGo(true);let RELAY_Q=0;$('#bCreate').onclick=()=>{sfx('ui');createRoom(lmode())};
 const Q_TIPS=['小技巧：廣順打桌球時有霸體，一般攻擊打不斷','小技巧：被干涉命中後，左右方向會顛倒 2 秒','小技巧：故事模式的 Boss 會定時露出弱點','小技巧：蒼哥判你死刑後，被他打中就出局','小技巧：小介丟出的鞋子，自己撿起來可以回血','小技巧：大招能量要靠打中敵人才會集滿'];
-function startQueue(mode,pt){if(NET.room)return;NET.queueMode=mode;NET.matching=false;NET.myT=pt||Date.now();NET.lobby.track(lobbyMeta({st:'queue',mode,t:NET.myT,party:PARTY&&mode==='2v2'?{id:PARTY.id,m:PARTY.members.slice()}:null}));
-  $('#qTitle').textContent='尋找對手中…';$('#qInfo').textContent=MODES[mode].label+'・隨機配對';
-  {const ci=selOK(),cv=$('#qMe');cv.dataset.ci=ci;const pc=myCos();cv.dataset.sk=pc.skin||'';drawPorts($('#queue'));$('#qName').textContent=ME?ME.name:'';$('#qChar').textContent=CHARS[ci].name+'・'+CHARS[ci].sub+(ME?'・勝 '+ME.wins:'')}
+function qKey(m,rk){return rk?'rk:'+m:m}
+function startQueue(mode,pt,rk){if(NET.room)return;if(rk===undefined)rk=false;NET.queueMode=mode;NET.queueRk=!!rk;NET.matching=false;NET.myT=pt||Date.now();NET.lobby.track(lobbyMeta({st:'queue',mode:qKey(mode,rk),t:NET.myT,party:PARTY&&mode==='2v2'?{id:PARTY.id,m:PARTY.members.slice()}:null}));
+  $('#qTitle').textContent=rk?'排位賽配對中…':'尋找對手中…';$('#qInfo').textContent=MODES[mode].label+(rk?'・排位賽':'・隨機配對');
+  {const ci=selOK(),cv=$('#qMe');cv.dataset.ci=ci;const pc=myCos();cv.dataset.sk=pc.skin||'';drawPorts($('#queue'));$('#qName').textContent=ME?ME.name:'';$('#qChar').innerHTML=esc(CHARS[ci].name+'・'+CHARS[ci].sub)+(rk&&RANK?' '+rkBadge(RANK.pts,RANK.pos)+' '+RANK.pts:ME?esc('・勝 '+ME.wins):'')}
   $('#qTip').textContent=Q_TIPS[Math.random()*Q_TIPS.length|0];const t0=Date.now();clearInterval(NET.qTimer);
   const tk=()=>{if(!$('#queue').classList.contains('show')){clearInterval(NET.qTimer);return}const sec=(Date.now()-t0)/1000|0;$('#qTime').textContent=(sec/60|0)+':'+String(sec%60).padStart(2,'0')};$('#qTime').textContent='0:00';NET.qTimer=setInterval(tk,500);
   show('queue');tryMatch()}
-function cancelQueue(fromParty){if(!fromParty&&PARTY&&NET.queueMode==='2v2')partySend('pqc',{});NET.queueMode=null;if(NET.lobby)NET.lobby.track(lobbyMeta({st:'idle'}));if(NET.room)leaveRoom(true);show('online');renderOnline()}
-function tryMatch(){const mode=NET.queueMode;if(!mode||NET.room)return;const n=MODES[mode].n;
-  const q=NET.lobbyList.filter(m=>m.st==='queue'&&m.mode===mode).sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));
+function cancelQueue(fromParty){if(!fromParty&&PARTY&&NET.queueMode==='2v2')partySend('pqc',{});NET.queueMode=null;NET.queueRk=false;if(NET.lobby)NET.lobby.track(lobbyMeta({st:'idle'}));if(NET.room)leaveRoom(true);show('online');renderOnline()}
+function tryMatch(){const mode=NET.queueMode;if(!mode||NET.room)return;const n=MODES[mode].n,key=qKey(mode,NET.queueRk),rk=NET.queueRk;
+  const q=NET.lobbyList.filter(m=>m.st==='queue'&&m.mode===key).sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));
   $('#qInfo').textContent='目前 '+Math.min(q.length,n)+' / '+n+' 人';
   if(q.length>=n&&q[0].uid===ME.uid&&!NET.matching){NET.matching=true;
-    setTimeout(()=>{const q2=NET.lobbyList.filter(m=>m.st==='queue'&&m.mode===mode).sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));
-      if(NET.queueMode!==mode||NET.room||q2.length<n||q2[0].uid!==ME.uid){NET.matching=false;return}
+    setTimeout(()=>{const q2=NET.lobbyList.filter(m=>m.st==='queue'&&m.mode===key).sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));
+      if(NET.queueMode!==mode||NET.queueRk!==rk||NET.room||q2.length<n||q2[0].uid!==ME.uid){NET.matching=false;return}
       const pk=pickUnits(q2,n);if(!pk||!pk.uids.includes(ME.uid)){NET.matching=false;return}
-      const code=randCode();NET.lobby.send('match',{code,mode,uids:pk.uids,teams:pk.teams});joinRoom(code,true,true,mode,pk.uids,pk.teams)},700)}}
+      const code=randCode();NET.lobby.send('match',rk?{code,mode:key,uids:pk.uids,teams:pk.teams,rk:1,m:mode}:{code,mode,uids:pk.uids,teams:pk.teams});joinRoom(code,true,true,mode,pk.uids,pk.teams,rk)},700)}}
 function pickUnits(q,n){const seen=new Set(),units=[];
   for(const m of q){if(seen.has(m.uid))continue;if(m.party&&m.party.id&&Array.isArray(m.party.m)&&m.party.m.length>1){const g=q.filter(x=>x.party&&x.party.id===m.party.id);g.forEach(x=>seen.add(x.uid));
       if(g.length===m.party.m.length&&g.length<=n)units.push(g.map(x=>x.uid))}else{seen.add(m.uid);units.push([m.uid])}}
@@ -4122,13 +4233,13 @@ function pickUnits(q,n){const seen=new Set(),units=[];
 function createRoom(mode){if(NET.room)return;NET.pub=!!$('#pubRoom').checked;joinRoom(randCode(),true,false,mode)}
 function hostLobby(){if(!NET.lobby||!NET.host||NET.auto)return;NET.lobby.track(lobbyMeta(NET.pub?{st:'host',room:{code:NET.code,mode:NET.mode,count:Math.max(1,NET.members.length),max:MODES[NET.mode].n}}:{st:'room'}))}
 function roomMeta(){return{v:GAME_VER,uid:ME.uid,name:ME.name,char:NET.mode==='relay'&&RELAY.length===3?RELAY[0]:selOK(),relay:NET.mode==='relay'&&RELAY.length===3?RELAY.slice():null,cos:myCos(),ready:!!NET.ready,team:NET.myTeam||0,t:NET.joinT,host:NET.host,mode:NET.host?NET.mode:undefined,auto:NET.auto}}
-function joinRoom(code,host,auto,mode,uids,teams){code=(code||'').toUpperCase().trim();if(!/^[A-Z0-9]{5}$/.test(code)){onMsg('房間代碼是 5 個英數字');return}
-  NET.code=code;NET.host=host;NET.auto=auto;NET.ready=false;NET.verWarn=false;NET.matchId=null;NET.mode=mode||'1v1';NET.expect=uids||null;NET.myTeam=(teams&&teams[ME.uid])||0;NET.joinT=Date.now();NET.members=[];NET.started=false;NET.queueMode=auto?NET.queueMode:null;
+function joinRoom(code,host,auto,mode,uids,teams,rk){code=(code||'').toUpperCase().trim();if(!/^[A-Z0-9]{5}$/.test(code)){onMsg('房間代碼是 5 個英數字');return}
+  NET.code=code;NET.host=host;NET.auto=auto;NET.ranked=!!(auto&&rk);NET.ready=false;NET.verWarn=false;NET.matchId=null;NET.mode=mode||'1v1';NET.expect=uids||null;NET.myTeam=(teams&&teams[ME.uid])||0;NET.joinT=Date.now();NET.members=[];NET.started=false;NET.queueMode=auto?NET.queueMode:null;
   NET.hostSeen=0;clearInterval(NET.helloTimer);if(!host)NET.pub=false;
   if(NET.lobby){if(host&&!auto)hostLobby();else NET.lobby.track(lobbyMeta({st:'room'}))}
   NET.room=joinChannel('xfb-room-'+code,ME.uid,{onPresence:roomPresence,onMsg:roomMsg,onError:()=>{$('#rmMsg').textContent='房間連線失敗'}});
   NET.room.track(roomMeta());
-  if(auto){$('#qInfo').textContent='配對成功，準備開戰…';NET.autoTimer=setTimeout(()=>{if(NET.room&&!NET.started){leaveRoom(true);NET.matching=false;if(NET.queueMode)startQueue(NET.queueMode)}},15000)}
+  if(auto){$('#qInfo').textContent='配對成功，準備開戰…';NET.autoTimer=setTimeout(()=>{if(NET.room&&!NET.started){leaveRoom(true);NET.matching=false;if(NET.queueMode)startQueue(NET.queueMode,undefined,NET.queueRk)}},15000)}
   else{show('room');renderRoom();
     if(!host){$('#rmMsg').textContent='正在連線到房主…';let tries=0;
       NET.helloTimer=setInterval(()=>{if(!NET.room||NET.started){clearInterval(NET.helloTimer);return}
@@ -4153,7 +4264,7 @@ function roomMsg(e,d){
   if(e==='rdygo'&&!NET.host){$('#rmMsg').textContent='全員準備完成！即將開始…';return}
   if(e==='hello'&&NET.host&&NET.room){NET.room.send('here',{mode:NET.mode});NET.room.track(roomMeta());return}
   if(e==='here'&&!NET.host){NET.hostSeen=Date.now();if(d.mode)NET.mode=d.mode;$('#rmMsg').textContent='';if(!NET.auto)renderRoom();return}
-  if(e==='start'&&!NET.started)beginOnline(d.players,d.mode,'client',d.matchId||null);
+  if(e==='start'&&!NET.started){if(NET.auto)NET.ranked=!!d.rk&&!!d.matchId;}if(e==='start'&&!NET.started)beginOnline(d.players,d.mode,'client',d.matchId||null);
   else if(e==='in'&&NET.role==='host'){if(d.q&&NET.ack&&d.q<=(NET.ack[d.u]||0))return;NET.inputs[d.u]=d;NET.ack=NET.ack||{};NET.ack[d.u]=d.q||0;NET.inAt=NET.inAt||{};NET.inAt[d.u]=performance.now();const P=NET.pend[d.u]||(NET.pend[d.u]={});for(const[id,k]of(Array.isArray(d.p)?d.p:[]))if(id>(NET.lastP[d.u]||0)){P[k]=1;NET.lastP[d.u]=id}}
   else if(e==='rtc')p2pSignal(d);
   else if(e==='snap'&&NET.role==='client'){if(performance.now()-(NET.p2pSnapAt||0)>400)applySnap(d)}
@@ -4199,10 +4310,10 @@ async function hostStart(){const n=MODES[NET.mode].n;if(!NET.host||NET.members.l
   const players=NET.members.map((m,i)=>({uid:m.uid,name:m.name,char:chars[i],team:teams[i],cos:m.cos||null,relay:NET.mode==='relay'?relayFix(m):null}));
   if(NET.starting)return;NET.starting=true;
   const roomCode=NET.code,mode0=NET.mode,sig=NET.members.map(m=>m.uid).sort().join(',');
-  const matchId=NET.auto?await AUTH.startMatch(players,NET.mode):null;// 好友房不計戰績// 登記失敗仍可打，但本場不計獎勵（不走舊自報路徑）
+  let matchId=null;if(NET.auto){if(NET.ranked){const r=await AUTH.startRanked(players,NET.mode);if(r&&typeof r==='object'){matchId=r.fallback||null;NET.ranked=false}else matchId=r}else matchId=await AUTH.startMatch(players,NET.mode)}if(!matchId)NET.ranked=false;// 好友房不計戰績// 登記失敗仍可打，但本場不計獎勵（不走舊自報路徑）
   NET.starting=false;
   if(NET.started||!NET.room||!NET.host||NET.code!==roomCode||NET.mode!==mode0||NET.members.length!==n||NET.members.map(m=>m.uid).sort().join(',')!==sig)return;
-  NET.room.send('start',{players,mode:NET.mode,matchId});beginOnline(players,NET.mode,'host',matchId)}
+  NET.room.send('start',{players,mode:NET.mode,matchId,rk:NET.ranked?1:0});beginOnline(players,NET.mode,'host',matchId)}
 
 // ---------- 對戰 ----------
 const SPAWNS={2:[200,900],3:[180,550,920],4:[150,420,680,950],5:[130,340,550,760,970]};
@@ -4336,10 +4447,11 @@ async function showResult(win){if(!G||!G.online||G.online.done)return;G.online.d
     $('#rsPod').innerHTML=ord.map(i=>{const r=top[i];if(!r)return'';return '<div class="p'+(i+1)+'">'+(i===0&&r.win?'<span class="cr">♛</span>':'')+'<canvas width="24" height="40" data-ci="'+r.ci+'" data-sk="'+(r.skin||'')+'"></canvas><span class="pn">'+esc(r.name)+(r.uid===ME.uid?'（你）':'')+'</span><div class="blk">'+(i+1)+'</div></div>'}).join('');drawPorts($('#rsPod'))}
   $('#rsConf').innerHTML=won?Array.from({length:40},(_,i)=>'<i style="left:'+(Math.random()*100)+'%;animation-delay:'+(Math.random()*1.2)+'s;animation-duration:'+(1.8+Math.random()*1.6)+'s;background:'+['#ffd23f','#ff6a8a','#5fe0ff','#7aff9a','#c08aff'][i%5]+'"></i>').join(''):'';
   const friendly=!NET.auto&&!!NET.room;$('#bRsRoom').style.display=friendly?'':'none';$('#bRsLobby').style.display=friendly?'none':'';
-  show('result');sfx(won?'bell':'ui');
+  if(!(NET.ranked&&NET.matchId)){show('result');sfx(won?'bell':'ui')}
   setTimeout(()=>{$('#rsBoard').querySelectorAll('.nm').forEach(el=>countUp(el,+el.dataset.n,900))},700);
-  const c0=ME?ME.coins:0,acF=!!NET.acFlag;await AUTH.report(!!won,G&&G.used?[...G.used]:[],NET.matchId);NET.matchId=null;const c1=ME?ME.coins:0;const why=friendly?'好友房不計戰績':acF?'偵測到異常傷害，本場不計':'本場未計獎勵';
-  $('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won&&c1>c0?'<span>◎ <b id="rsCoin">'+c0+'</b>　<span class="plus">＋'+(c1-c0)+'</span></span>':(won||friendly||acF)?'<span>◎ <b>'+c1+'</b></span><i>'+why+'</i>':'<span>◎ <b>'+c1+'</b></span><i>贏了才有金幣喔</i>')+(ME?'<i>勝場 '+ME.wins+'</i>':'');if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
+  const c0=ME?ME.coins:0,acF=!!NET.acFlag,mid=NET.matchId,rkd=!!NET.ranked&&!!mid;await AUTH.report(!!won,G&&G.used?[...G.used]:[],mid);NET.matchId=null;const c1=ME?ME.coins:0;const why=friendly?'好友房不計戰績':acF?'偵測到異常傷害，本場不計':'本場未計獎勵';
+  $('#rsInfo').innerHTML='<span>本場獎勵</span>'+(won&&c1>c0?'<span>◎ <b id="rsCoin">'+c0+'</b>　<span class="plus">＋'+(c1-c0)+'</span></span>':(won||friendly||acF)?'<span>◎ <b>'+c1+'</b></span><i>'+why+'</i>':'<span>◎ <b>'+c1+'</b></span><i>贏了才有金幣喔</i>')+(ME?'<i>勝場 '+ME.wins+'</i>':''); {const rr=$('#rsRk');rr.hidden=!rkd;rr.textContent=''}if(won)setTimeout(()=>countUp($('#rsCoin'),c1,700,c0),900);
+  if(rkd){const me0=NET.players.find(p=>p.uid===ME.uid)||{};rkResOpen(won,win,me0,acF);AUTH.rankResult(mid).then(r=>rkResPlay(r,won,win,acF))}
   if(friendly){inChClose();NET.started=false;NET.role=null;NET.ready=false;try{NET.room.track(roomMeta())}catch(_){}if(NET.lobby&&NET.host)hostLobby();renderRoom()}
   else{leaveRoom(true);NET.role=null}updAcct()}
 function cdStart(){G.cd=3;cdShow(3);setTimeout(()=>{if(!G)return;const yz=G.fighters.some(f=>f.char&&f.char.id==='yingzhu'&&!f.isClone)||(G.online&&(NET.players||[]).some(p=>(CHARS[p.char]||{}).id==='yingzhu'));if(yz)voicePlay('yz_open')},300);try{inputReset()}catch(_){}}
@@ -4447,7 +4559,7 @@ function partyRecv(e,d){if(!d||!ME||d.to!==ME.uid||d.from===ME.uid)return;
   if(e==='pupd'){PARTY.members=d.members;PARTY.names=d.names;PARTY.leader=d.leader;partyRender()}
   else if(e==='pfull'){toast('隊伍已滿');PARTY=null;partyRender()}
   else if(e==='pleave'){PARTY.members=PARTY.members.filter(u=>u!==d.from);toast((d.name||'隊友')+' 離開隊伍');if(NET.queueMode==='2v2'&&!NET.room)cancelQueue(true);if(PARTY.members.length<2&&PARTY.leader!==ME.uid)PARTY=null;else if(PARTY.leader===d.from)PARTY.leader=ME.uid;partyRender()}
-  else if(e==='pq'){if(NET.room||(state==='play'&&G))return;(async()=>{if(!NET.lobby)await enterLobby();show('online');lmodeSet('2v2');startQueue('2v2',d.t)})()}
+  else if(e==='pq'){if(NET.room||(state==='play'&&G))return;(async()=>{if(!NET.lobby)await enterLobby();show('online');lmodeSet('2v2');startQueue('2v2',d.t,!!d.rk)})()}
   else if(e==='pqc'){if(NET.queueMode==='2v2'&&!NET.room){cancelQueue(true);toast('隊友取消了配對')}}}
 function partyAccept(){const d=PINV;PINV=null;if(!d)return;PARTY={id:d.pid,leader:d.from,members:[d.from,ME.uid],names:{[d.from]:d.name,[ME.uid]:ME.name}};partyMsg('pacc',{to:d.from,pid:d.pid});toast('已加入 '+d.name+' 的隊伍');if(!NET.lobby)enterLobby();else{show('online');renderOnline()}partyRender()}
 setInterval(()=>{if(ME&&!(state==='play'&&G)&&Date.now()-FR.t>60000)frLoad()},5000);
@@ -4733,7 +4845,15 @@ $('#bRmChar').onclick=()=>{selMode=NET.mode==='relay'?'relay':'room';buildCards(
 $('#bRmTeam').onclick=()=>{sfx('ui');const ts=assignTeams(NET.members,NET.mode),i=NET.members.findIndex(m=>m.uid===ME.uid);NET.myTeam=(ts[i]===1?2:1);NET.room.track(roomMeta())};
 $('#bRmStart').onclick=()=>{sfx('ui');if(NET.mode==='relay'&&RELAY.length<3&&!NET.ready){toast('三角接力：先選好 3 位老師');selMode='relay';buildCards();show('sel');return}NET.ready=!NET.ready;if(NET.room)NET.room.track(roomMeta());renderRoom();if(NET.host)setTimeout(readyCheck,150)};
 $('#bRsLobby').onclick=()=>{if(NET.room)leaveRoom(true);enterLobby()};$('#bRsMenu').onclick=()=>{if(NET.room)leaveRoom(true);leaveLobby();show('menu')};$('#bRsRoom').onclick=()=>{sfx('ui');if(!NET.room){enterLobby();return}show('room');renderRoom()};
-function bdTab(t){document.querySelectorAll('.bdtabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.bt===t));$('#bdPlayers').style.display=t==='p'?'':'none';$('#bdChar').style.display=t==='c'?'':'none';if(t==='c')bdChars()}
+function bdTab(t){document.querySelectorAll('.bdtabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.bt===t));$('#bdPlayers').style.display=t==='p'?'':'none';$('#bdChar').style.display=t==='c'?'':'none';$('#bdRank').style.display=t==='r'?'':'none';if(t==='c')bdChars();if(t==='r')bdRanks()}
+async function bdRanks(){const box=$('#bdRList'),me=$('#bdRMe'),hd=$('#rkHd');box.innerHTML='<div class="empty">讀取中…</div>';me.innerHTML='';
+  const now=new Date(Date.now()+8*3600e3),ss=now.getUTCFullYear()+' 年 '+(now.getUTCMonth()+1)+' 月賽季',left=Math.ceil((Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1)-now)/864e5);
+  hd.innerHTML='<b>'+ss+'</b><i>還剩 '+left+' 天・每季從 0 分開始・打滿 5 場季末發金幣</i><div class="tiers">'+RK_G.map((g,i)=>'<span class="rkb" style="--rc:'+g.c+'">'+g.n+(i<3?' 4→1・'+(i*400)+'+':'・1200+ 顯示名次')+'・◎'+RANK_COIN[i]+(i===3?'（前3名 +100）':'')+'</span>').join('')+'</div>';
+  try{const[rows,mine]=await Promise.all([AUTH.rankBoard(),ME?AUTH.rankMe():null]);if(mine)RANK=mine;
+    const row=(r,i,m)=>'<div class="bdr rk'+(m?' me':'')+(i<3?' top'+(i+1):'')+'"><span>'+(i==null?'—':i+1)+'</span><span>'+esc(r.name)+(m?'（你）':'')+'</span><span>'+rkBadge(r.pts,i==null?null:i+1)+'</span><span>'+r.pts+'</span><span>'+r.wins+'/'+r.games+'</span></div>';
+    box.innerHTML=rows.map((r,i)=>row(r,i,ME&&r.name===ME.name)).join('')||'<div class="empty">本季還沒有人打排位<br>到「連線對戰」按「排位賽」搶第一！</div>';
+    if(ME&&mine&&!rows.some(r=>r.name===ME.name)){me.innerHTML=row({name:ME.name,pts:mine.pts,wins:mine.wins,games:mine.games},mine.pos?mine.pos-1:null,true)}}
+  catch(e){box.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}}
 document.querySelectorAll('.bdtabs .chip').forEach(b=>b.onclick=()=>{sfx('ui');bdTab(b.dataset.bt)});
 async function bdChars(){const box=$('#bdCList');box.innerHTML='<div class="empty">讀取中…</div>';await gcsLoad(true);
   const L=CHARS.filter(c=>c.ok&&c.id&&c.id!=='maoniang').map(c=>{const o=GCS[c.id]||{g:0,w:0};return{c,g:o.g|0,w:o.w|0,r:o.g?o.w/o.g:-1}}).sort((a,b)=>b.r-a.r||b.g-a.g);
