@@ -3912,13 +3912,23 @@ function inChOpen(players){inChClose();const code=NET.code;if(!code)return;NET.i
   if(NET.role==='host'){for(const p of players)if(p.uid!==ME.uid)NET.inChs.push(joinChannel('xfb-in-'+code+'-'+p.uid,'h'+ME.uid,{onMsg:(e,d)=>{if(e==='in')roomMsg('in',d)}}))}
   else NET.inCh=joinChannel('xfb-in-'+code+'-'+ME.uid,'c'+ME.uid,{onReady:()=>{NET.inReady=true}})}
 // ===== 手機直連（WebRTC）：對戰資料直接在玩家之間傳，連不上才走 Supabase =====
-const RTC_CFG={iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:stun.l.google.com:19302'}]};
+let RTC_CFG={iceServers:[{urls:'stun:stun.cloudflare.com:3478'},{urls:'stun:stun.l.google.com:19302'}]};
+// 中繼伺服器（Cloudflare TURN）：手機網路直連失敗時，改走 Cloudflare 中繼，而不是 Supabase。
+// 金鑰放在 Cloudflare Pages 的伺服器端（/api/turn），遊戲只拿到幾小時有效的臨時通行證。
+const TURN_API='https://xingfu-brawl.pages.dev/api/turn';let TURN_AT=0;
+async function turnFetch(){if(LOCAL||Date.now()-TURN_AT<3600e3)return;TURN_AT=Date.now();
+  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),4000);const r=await fetch(TURN_API,{signal:ctl.signal});clearTimeout(tm);if(!r.ok)throw 0;
+    const j=await r.json();let list=j.iceServers;if(list&&!Array.isArray(list))list=[list];if(!list||!list.length)throw 0;
+    // 瀏覽器連 53 埠常會逾時，濾掉
+    list=list.map(x=>({...x,urls:[].concat(x.urls).filter(u=>!/:53(\?|$)/.test(u))})).filter(x=>x.urls.length);
+    RTC_CFG={iceServers:[{urls:'stun:stun.l.google.com:19302'},...list]}}catch(_){TURN_AT=Date.now()-3300e3}}
+setTimeout(turnFetch,1500);
 function p2pSupported(){return typeof RTCPeerConnection==='function'}
 function p2pRecv(fromUid,raw){const go=()=>{let m;try{m=JSON.parse(raw)}catch(_){return}
     if(m.e==='snap'&&NET.role==='client'){NET.p2pSnapAt=performance.now();applySnap(m.d)}
     else if(m.e==='in'&&NET.role==='host')roomMsg('in',m.d)};
   if(LOCAL&&window.__loss&&Math.random()<window.__loss)return;const L=LOCAL?(window.__lag||0)+(window.__jit?Math.random()*window.__jit:0):0;if(L)setTimeout(go,L);else go()}
-function p2pPeer(uid){const P={uid,pc:new RTCPeerConnection(RTC_CFG),dc:null,open:false,qIce:[],t0:performance.now()};NET.peers[uid]=P;
+function p2pPeer(uid){turnFetch();const P={uid,pc:new RTCPeerConnection(RTC_CFG),dc:null,open:false,qIce:[],t0:performance.now()};NET.peers[uid]=P;
   P.pc.onicecandidate=ev=>{if(ev.candidate&&NET.room)NET.room.send('rtc',{to:uid,from:ME.uid,k:'ice',c:ev.candidate.toJSON()})};
   P.pc.onconnectionstatechange=()=>{const st=P.pc.connectionState;if(st==='failed'||st==='closed'){P.open=false;p2pStatus()}};
   return P}
