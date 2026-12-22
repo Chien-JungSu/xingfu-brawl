@@ -3756,7 +3756,149 @@ const STORY=[
      {s:'b',t:'撿鞋運動。撿起來的人會回血'},
      {s:'mn',t:'老師你還在講那個笑話'},
      {s:'b',t:'物理老師的笑話是有週期的。每 6.7 秒講一次'},
-     {fx:'clear',end:'未完待續……',next:'黑霧往頂樓去了——這一次，貓娘要親口對它說什麼？'}]}];
+     {fx:'clear',next:'黑霧往頂樓去了。可是通往頂樓的路上，還有好幾位老師……'}]},
+  {id:'zhizhi',ch:'第八章',name:'休止符',title:'黑霧魔化・指揮家芝芝',song:'glamour',hp:5500,dm:1.45,enR:4,cdm:1.5,
+   pre:[{s:'nar',t:'往頂樓的路上。三樓的音樂教室傳出好大聲的合唱，可是教室裡一個人都沒有。'},
+     {s:'mn',t:'芝芝老師？這些聲音是哪裡來的'},
+     {s:'b',t:'貓娘，你聽。黑霧經過這裡以後，全校說過的話都被錄進鋼琴裡了'},
+     {s:'b',t:'每一句都想當主旋律，沒有一句肯停下來。這樣的曲子，誰聽得下去'},
+     {s:'mn',t:'那要怎麼辦'},
+     {s:'b',t:'加休止符。音樂裡最重要的，是不出聲的那一拍。有人停下來，別人的聲音才聽得見'},
+     {s:'mn',t:'所以……要先停下來，聽別人說？'},
+     {s:'b',t:'對。來，我們試一次。全部的人——安靜'},
+     {s:'nar',t:'合唱聲停了一瞬間。下一秒，所有聲音一起炸開，比剛才大十倍。'},
+     {s:'fog',t:'（……不要停……停下來，就沒有人記得我們了……）'},
+     {s:'mn',t:'老師，它好像不想停'},
+     {s:'b',t:'沒關係，老師音域很寬，壓得過它。這就叫做……'},
+     {s:'b',t:'「芝」音壓倒一切！',rim:1},
+     {s:'mn',t:'老師……講冷笑話是我的工作吧'},
+     {s:'nar',t:'黑霧從鋼琴裡湧出來，纏上了芝芝老師的指揮棒。'},
+     {fx:'transform'},{s:'mn',t:'這次是老師自己講的喔🥀'},{fx:'boss'},{fx:'fight'}],
+   post:[{fx:'revert'},
+     {s:'b',t:'……我剛剛是不是逼全校合唱了三個小時'},
+     {s:'mn',t:'還一直說我拍子不對'},
+     {s:'b',t:'抱歉。不過在黑霧裡我發現，那些聲音不是在吵架。它們都在等同一個休止符'},
+     {s:'b',t:'等一個人真的停下來，好好聽它們說完'},
+     {s:'mn',t:'……就像我那張紙條'},
+     {s:'b',t:'嗯。去吧，頂樓還有兩層。記得，到了那裡，先聽，再說'},
+     {s:'nar',t:'鋼琴自己彈出最後一個和弦，很輕，像是在說謝謝。'},
+     {fx:'clear',next:'四樓走廊上，貼滿了被紅筆改過的考卷……'}]},
+  {id:'chelsea',ch:'第九章',name:'過去式',title:'黑霧魔化・紅筆女王 Chelsea',song:'peak',hp:5800,dm:1.5,enR:4,cdm:1.5,
+   pre:[{s:'nar',t:'四樓走廊。公布欄上貼滿了考卷，每一張都被紅筆改得滿滿的。'},
+     {s:'b',t:'Stop right there. 貓娘，上課時間你在走廊跑什麼'},
+     {s:'mn',t:'Chelsea 老師！黑霧往頂樓去了，我要去找它'},
+     {s:'b',t:'我知道。它剛剛經過這裡，還把我改到一半的作文全部翻了一遍'},
+     {s:'b',t:'你知道它最喜歡哪一句嗎？「I wanted someone to listen.」……每一句都是過去式'},
+     {s:'mn',t:'為什麼是過去式'},
+     {s:'b',t:'因為寫的人覺得已經來不及了。寫下來的時候，就已經放棄了'},
+     {s:'mn',t:'……我那張紙條也是嗎'},
+     {s:'b',t:'那要看你。過去式是可以改的。把 wanted 改成 want，事情就還沒結束'},
+     {s:'fog',t:'（……來不及了……全部……都過去了……）'},
+     {s:'mn',t:'老師，可以借我一支紅筆嗎？我想改一句話'},
+     {s:'b',t:'Of course. 不過你要先通過我的單字小考'},
+     {s:'mn',t:'現在？？'},
+     {s:'b',t:'英文老師的原則：Never 放水'},
+     {s:'mn',t:'考試考到這種地步，這就叫做……'},
+     {s:'mn',t:'「英」接不暇！',rim:1},
+     {s:'b',t:'……That\'s not even funny.'},
+     {s:'nar',t:'公布欄上的考卷一張張飛起來，黑霧順著紅筆的筆跡，爬上了 Chelsea 老師的手。'},
+     {fx:'transform'},{s:'mn',t:'我收回剛剛那句🥀'},{fx:'boss'},{fx:'fight'}],
+   post:[{fx:'revert'},
+     {s:'b',t:'……我剛剛是不是把你的名字改成了過去式'},
+     {s:'mn',t:'你還把我的血量扣成負的'},
+     {s:'b',t:'Sorry. 不過被附身的時候，我看到黑霧手上拿著好多寫到一半的句子'},
+     {s:'b',t:'每一句都停在「I wanted」，後面什麼都沒寫'},
+     {s:'mn',t:'因為寫的人覺得，不會有人看完'},
+     {s:'b',t:'那你上去以後，幫它把句子寫完。用現在式'},
+     {s:'nar',t:'Chelsea 老師把一支紅筆塞進貓娘手裡。'},
+     {s:'b',t:'這支是 present tense 專用的，只能拿來寫還來得及的事'},
+     {s:'mn',t:'Thank you, teacher.'},
+     {s:'b',t:'文法正確。快去'},
+     {fx:'clear',next:'通往頂樓的最後一段樓梯，燈全部熄了……'}]},
+  {id:'xiaohui',ch:'第十章',name:'心跳',title:'黑霧魔化・熄燈護理師小惠',song:'doom',hp:6100,dm:1.5,enR:4.5,cdm:1.5,
+   pre:[{s:'nar',t:'通往頂樓的最後一段樓梯。燈全部熄了，只剩逃生指示燈亮著綠光。'},
+     {s:'b',t:'誰在那裡？……貓娘？'},
+     {s:'mn',t:'小惠老師？你怎麼在這裡'},
+     {s:'b',t:'我在保健室聽到樓上一直有東西在撞門，就上來看看。上面那團黑霧，是你要找的吧'},
+     {s:'mn',t:'嗯。我要上去跟它說話'},
+     {s:'b',t:'等一下，先過來。手給我'},
+     {s:'nar',t:'小惠老師按住貓娘的手腕，安靜地數了十五秒。'},
+     {s:'b',t:'心跳一百四。你很害怕'},
+     {s:'mn',t:'……我沒有'},
+     {s:'b',t:'身體不會說謊。害怕不丟臉，硬撐著不說，才會出事'},
+     {s:'b',t:'保健室最常遇到的學生，都是說「沒事」的那種。肚子痛說沒事，被欺負也說沒事'},
+     {s:'b',t:'等到真的倒下來，才發現他們已經撐很久了'},
+     {s:'mn',t:'……所以老師一直在等他們說出來'},
+     {s:'b',t:'對，我一直在等。只是有時候我也會想，有沒有人在等我說'},
+     {s:'fog',t:'（……那就說啊……說出來……讓大家聽見……）'},
+     {s:'nar',t:'樓梯間突然全黑，連逃生指示燈都熄了。'},
+     {s:'mn',t:'老師？！你還好嗎'},
+     {s:'b',t:'沒事……我只是，有點累'},
+     {s:'mn',t:'老師你剛剛才說，說「沒事」的人最危險耶。你這是……'},
+     {s:'mn',t:'「健」忘吧！',rim:1},
+     {s:'b',t:'……被你抓到了'},
+     {fx:'transform'},{s:'mn',t:'我只是在關心你🥀'},{fx:'boss'},{fx:'fight'}],
+   post:[{fx:'revert'},
+     {s:'b',t:'……我剛剛是不是把燈關了，還讓你什麼都看不到'},
+     {s:'mn',t:'老師你還一直幫自己回血'},
+     {s:'b',t:'職業病。謝謝你，貓娘。被附身的時候，我把一直沒說的話都說出來了'},
+     {s:'b',t:'「我也很累」、「我也想被照顧」。說出來以後……好像真的輕鬆一點'},
+     {s:'mn',t:'原來說出來，是這種感覺'},
+     {s:'b',t:'嗯。所以上去以後，不要只想著打倒它'},
+     {s:'b',t:'它跟你一樣，一直在等有人問它一句「你還好嗎」'},
+     {s:'nar',t:'樓梯頂端，通往頂樓的鐵門慢慢打開了。門外一片漆黑。'},
+     {s:'b',t:'去吧。我在這裡等你。等你下來，我再幫你量一次心跳'},
+     {fx:'clear',next:'頂樓的門打開了——最終章，貓娘要面對的，是自己。'}]},
+  {id:'maoniang',key:'finale',finale:1,ch:'最終章',name:'拜託有人看看我',title:'黑霧本體・影之貓娘',bossName:'影之貓娘',song:'finale',hp:7000,dm:1.55,enR:5,cdm:1.6,
+   pre:[{s:'nar',t:'興附頂樓。整座學校都在腳下，黑霧在天空正中央慢慢旋轉，像一個巨大的漩渦。'},
+     {s:'mn',t:'……我來了'},
+     {s:'fog',t:'你終於來了。我還以為，你又要把我摺得很小很小，塞回箱子最底下'},
+     {s:'mn',t:'你就是那張紙條'},
+     {s:'fog',t:'我是你沒說出口的每一句話。每次你講完冷笑話，大家笑完就走掉，我就長大一點'},
+     {s:'fog',t:'每一句「拜託有人看看我」，你都換成了一個笑話'},
+     {s:'mn',t:'因為……講真心話沒人理，會比講笑話沒人笑更難過'},
+     {s:'fog',t:'所以我替你說。我讓老師們變得好大聲、好可怕，這樣大家就不得不聽了'},
+     {s:'mn',t:'可是大家只會更害怕，然後更不敢說話'},
+     {s:'fog',t:'那你說要怎麼辦！你連自己都不聽我說！'},
+     {s:'nar',t:'黑霧從天空墜落，在貓娘面前聚成一個身影——跟他長得一模一樣，只是全身漆黑，眼睛是紅色的。'},
+     {fx:'transform'},
+     {s:'b',t:'這樣，你總看得到我了吧'},
+     {s:'mn',t:'我不會再把你藏起來了。不過在那之前……'},
+     {s:'mn',t:'你也要先聽我說一次！'},
+     {s:'b',t:'那就打贏我啊。這一次，沒有笑話可以躲了'},
+     {fx:'boss'},{fx:'fight'}],
+   post:[{fx:'revert'},
+     {s:'b',t:'……你為什麼不躲了'},
+     {s:'mn',t:'因為我想把你說的話，好好聽完'},
+     {s:'mn',t:'你說得對。我一直在等別人看我，可是我自己，從來沒有好好看過你'},
+     {s:'nar',t:'貓娘深吸一口氣，對著整座學校大喊。'},
+     {s:'mn',t:'「我其實很怕沒有人在乎我！一直講冷笑話，是因為我不知道還能怎麼讓大家看我！」'},
+     {s:'nar',t:'聲音在校園裡迴盪。過了很久很久，沒有任何回應。'},
+     {s:'b',t:'……你看，還是沒有人'},
+     {fx:'crowd',ids:['guoshi','junbao','yingzhu','cangge','guangshun','shishi','xiaojie','zhizhi','chelsea','xiaohui']},
+     {s:'t:guoshi',t:'有啦有啦，我們都在這裡'},
+     {s:'t:junbao',t:'你喊那麼大聲，整棟樓都聽到了'},
+     {s:'t:yingzhu',t:'貓娘同學，這段可以當作文題材了'},
+     {s:'t:cangge',t:'我發誓，這次一點說謊的味道都沒有'},
+     {s:'t:guangshun',t:'我的膝蓋也聽到了'},
+     {s:'t:shishi',t:'這就叫做——終於有人提供了市場真正需要的東西'},
+     {s:'mn',t:'你們……怎麼都上來了'},
+     {s:'t:xiaojie',t:'共振啊。你的聲音一出來，所有人都被推了一下'},
+     {s:'t:zhizhi',t:'那是我今天聽過最好聽的一句獨唱'},
+     {s:'t:chelsea',t:'而且是現在式。文法滿分'},
+     {s:'t:xiaohui',t:'心跳還是一百四。不過這次，是好的那種'},
+     {s:'nar',t:'影子貓娘看著大家。慢慢地，它的嘴角往上彎了一點。'},
+     {s:'b',t:'……原來，被聽見是這種感覺'},
+     {fx:'vanish'},
+     {s:'nar',t:'黑色的身影化成一片一片的光，飄進天空。籠罩學校好幾個禮拜的黑霧，終於散開了。'},
+     {s:'nar',t:'陽光照在頂樓上。很普通，很溫暖。'},
+     {s:'mn',t:'……那個。大家，謝謝你們聽我說完'},
+     {s:'t:guoshi',t:'好了好了，感動完了。報告還是要交喔'},
+     {s:'mn',t:'不會吧……這就叫做……'},
+     {s:'mn',t:'「報」應嗎！',rim:1},
+     {s:'nar',t:'頂樓安靜了三秒。然後，所有人一起笑了出來。'},
+     {s:'nar',t:'這一次，不是因為笑話好笑。'},
+     {fx:'clear',end:'全劇終',info:'貓娘終於把那張紙條上的話，親口說了出來。<br>黑霧散了，興附的天空又亮了。',next:'謝謝你陪貓娘走完這段路。<br>有想說的話就說出來吧——總會有人在聽。'}]}];
 const BOSS_AI={
   guoshi:{1:[20,240],2:[130,320],3:[0,170]},
   junbao:{1:[0,210],2:[50,280],3:[0,320],4:[0,380]},
@@ -3770,12 +3912,16 @@ const BOSS_AI={
   chelsea:{1:[20,220],2:[30,300],3:[0,999],4:[0,999]},
   zhizhi:{1:[30,300],2:[0,60],3:[0,150],4:[0,999]},
   chengcheng:{1:[0,40],2:[40,260],3:[0,999],4:[0,999]},
-  xiaohui:{1:[40,210],2:[0,999],3:[30,300],4:[0,999]}};
+  xiaohui:{1:[40,210],2:[0,999],3:[30,300],4:[0,999]},
+  maoniang:{1:[0,140],2:[0,170],3:[0,70],4:[0,999]}};
 
 // ---------- 故事對戰 ----------
-function chapterOpen(i){return i===0||UNL.set.has(STORY[i-1].id)}
+function skey(S){return S.key||S.id}
+function chapterOpen(i){return i===0||UNL.set.has(skey(STORY[i-1]))}
+function shadowPal(p){const o={};for(const k in p){const v=p[k];if(typeof v!=='string'||v[0]!=='#'){o[k]=v;continue}const n=parseInt(v.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255,l=(r*.3+g*.59+b*.11)/255;
+  const R=Math.round(20+l*70),G2=Math.round(10+l*30),B=Math.round(32+l*90);o[k]='#'+((R<<16)|(G2<<8)|B).toString(16).padStart(6,'0')}if(o.eye)o.eye='#ff2a3a';return o}
 function newStoryGame(ci){const S=STORY[ci];newGame();G.fighters=[];G.dummy=null;
-  const p=makeTeacher(mnIdx(),250,1),b=makeTeacher(CHARS.findIndex(c=>c.id===S.id),330,2);b.name='';
+  const p=makeTeacher(mnIdx(),250,1),b=makeTeacher(CHARS.findIndex(c=>c.id===S.id),330,2);b.name='';if(S.finale){b.pal=shadowPal(b.char.pal);b.nine=1;b.redEye=1;b.alive=false}
   p.face=1;b.face=-1;p.stocks=3;p.spawnX=140;b.spawnX=560;G.player=p;G.fighters.push(p,b);G.fogs=[];
   G.story={ci,S,boss:b,fighting:0,mem:0,won:0,lost:0,bg:S.bg||null};G.camX=Math.max(0,Math.min(WORLD_W-W,(cx(p)+cx(b))/2-W/2))}
 function setBossForm(b,k){const s=1+.5*Math.max(0,Math.min(1,k)),feet=b.y+b.h;b.scale=s>1.001?s:0;b.w=Math.round(14*(b.scale||1));b.h=Math.round(34*(b.scale||1));b.y=feet-b.h}
@@ -3839,7 +3985,8 @@ function storyPost(){const S=G.story,p=G.player,b=S.boss;S.fighting=0;state='sce
   for(const f of[p,b]){Object.assign(f,{koT:0,stun:0,kbT:0,foamT:0,pinT:0,jailT:0,rootT:0,silenceT:0,atkT:0,cast:0,channel:null,pp:null,dash:null,essay:null,soup:null,pounce:null,cling:null,swimD:null,smash:null,vx:0,vy:0,invT:0,hurt:0,slowT:0,weakT:0,inWater:false});f.y=GROUND_Y-f.h;f.onGround=true}
   b.hp=b.maxHp;p.hp=Math.max(p.hp,1);b.x=Math.max(260,Math.min(WORLD_W-260,cx(p)+40));p.x=b.x-60;p.face=1;b.face=-1;
   SC={steps:S.S.post,i:-1};playMusic('none');$('#dlg').style.display='block';scNext()}
-function scSpk(s){if(s==='b'){const b=G.story.boss;return{n:G.story.S.id==='guoshi'?'士士':b.char.name,c:'#ff9a9a',e:b}}const o=SPK[s]||SPK.nar;return Object.assign({},o,s==='mn'?{e:G.player}:{})}
+function scSpk(s){if(s==='b'){const b=G.story.boss;return{n:G.story.S.bossName||(G.story.S.id==='guoshi'?'士士':b.char.name),c:G.story.S.finale?'#c08aff':'#ff9a9a',e:b}}
+  if(s&&s.slice(0,2)==='t:'){const id=s.slice(2),e=G.fighters.find(f=>f.crowd&&f.char.id===id)||G.fighters.find(f=>f.char&&f.char.id===id);const c=CHARS.find(x=>x.id===id);return{n:c?c.name:id,c:'#9ad0ff',e}}const o=SPK[s]||SPK.nar;return Object.assign({},o,s==='mn'?{e:G.player}:{})}
 function scDrawPortrait(s){const c=$('#dlgP'),g=c.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,c.width,c.height);
   if(s==='nar'){c.style.display='none';return}c.style.display='';
   if(s==='fog'){drawFogFace(g,20,22,9,G.t);return}
@@ -3850,25 +3997,30 @@ function scLine(st){const sp=scSpk(st.s);SC.typ={t:0,full:st.t};$('#dlgN').textC
 function scNext(){if(!SC)return;SC.i++;const st=SC.steps[SC.i];if(!st)return;SC.st=st;SC.t=0;SC.typ=null;
   if(!st.fx)return scLine(st);
   $('.dbox').style.visibility='hidden';const S=G.story,b=S.boss;
-  if(st.fx==='transform'){SC.dur=3;sfx('doom');playMusic(S.S.song)}
+  if(st.fx==='transform'){SC.dur=3;sfx('doom');playMusic(S.S.song);if(b.alive===false){b.alive=true;burst(cx(b),b.y+b.h/2,30,['#2a1a3a','#7a3aa8','#c08aff'],160,.8,2)}}
   else if(st.fx==='revert'){SC.dur=1.8;sfx('summon')}
   else if(st.fx==='boss'){SC.dur=2.4;sfx('cutIn');G.shake=6}
   else if(st.fx==='mem'){S.mem=st.on;S.memLabel=st.label||'～ 回憶 ～';S.memHide=!!st.hide;S.bg=st.on?(st.bg||S.S.bg||null):(S.S.bg||null);if(st.on){S.memX=b.x;b.x=G.camX+W/2-b.w/2;b.face=1}else{b.x=S.memX;b.face=-1}sfx('swap');scNext()}
   else if(st.fx==='fight'){storyFight()}
+  else if(st.fx==='crowd'){storyCrowd(st.ids||[]);SC.dur=1.6;sfx('bell')}
+  else if(st.fx==='vanish'){SC.dur=2.2;sfx('summon');G.shake=4}
   else if(st.fx==='clear'){storyClear(st)}}
-function scFinishFx(st){const b=G.story.boss;if(st.fx==='transform'){setBossForm(b,1);b.redEye=1}else if(st.fx==='revert'){setBossForm(b,0);b.redEye=0}}
+function storyCrowd(ids){const p=G.player;let k=0;for(const id of ids){const ci=CHARS.findIndex(c=>c.id===id);if(ci<0)continue;const side=k%2?1:-1,d=40+Math.floor(k/2)*30;
+  const e=makeTeacher(ci,Math.max(10,Math.min(WORLD_W-24,cx(p)+side*d-7)),1);e.crowd=1;e.name='';e.face=-side;e.y=GROUND_Y-e.h-40-Math.random()*30;e.vy=0;e.onGround=false;G.fighters.push(e);
+  burst(cx(e),e.y+20,8,['#ffffff','#ffd23f'],90,.4);k++}}
+function scFinishFx(st){const b=G.story.boss;if(st.fx==='transform'){b.alive=true;setBossForm(b,1);b.redEye=1}else if(st.fx==='revert'){setBossForm(b,0);b.redEye=0}}
 function scTap(){if(!SC||state!=='scene'||!SC.st)return;const st=SC.st;if(st.fx)return;
   if(SC.typ&&SC.typ.t*36<SC.typ.full.length){SC.typ.t=99;$('#dlgT').textContent=SC.typ.full;return}scNext()}
 function scSkip(){if(!SC||state!=='scene')return;let i=SC.i;if(SC.st&&SC.st.fx&&(SC.st.fx==='transform'||SC.st.fx==='revert'))scFinishFx(SC.st);
   for(i=SC.i+1;i<SC.steps.length;i++){const st=SC.steps[i];if(st.fx==='fight'||st.fx==='clear')break;
-    if(st.fx==='transform'||st.fx==='revert')scFinishFx(st);if(st.fx==='mem'){const S=G.story,b=S.boss;S.mem=st.on;S.memLabel=st.label||'～ 回憶 ～';S.memHide=!!st.hide;S.bg=st.on?(st.bg||S.S.bg||null):(S.S.bg||null);if(!st.on&&S.memX!=null){b.x=S.memX;b.face=-1}}}
+    if(st.fx==='transform'||st.fx==='revert')scFinishFx(st);if(st.fx==='crowd')storyCrowd(st.ids||[]);if(st.fx==='vanish'){G.story.boss.alive=false;G.story.clearSky=1}if(st.fx==='mem'){const S=G.story,b=S.boss;S.mem=st.on;S.memLabel=st.label||'～ 回憶 ～';S.memHide=!!st.hide;S.bg=st.on?(st.bg||S.S.bg||null):(S.S.bg||null);if(!st.on&&S.memX!=null){b.x=S.memX;b.face=-1}}}
   SC.i=i-1;SC.rim=0;scNext()}
 function sceneUpdate(dt){if(!G||!SC)return;G.t+=dt;SC.t+=dt;const st=SC.st,S=G.story,b=S.boss,p=G.player;S.lift=(S.lift||0)+(40-(S.lift||0))*Math.min(1,dt*4);
   for(const q of G.parts){q.life-=dt;if(!q.ring){q.vy+=q.grav*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}}G.parts=G.parts.filter(q=>q.life>0);
   for(const f of G.floats){f.life-=dt;f.y+=f.vy*dt;f.vy*=.96}G.floats=G.floats.filter(f=>f.life>0);
   if(G.banner){G.banner.t-=dt;if(G.banner.t<=0)G.banner=null}G.shake=Math.max(0,G.shake-dt*20);
   for(const f of G.fighters){f.hurt=Math.max(0,f.hurt-dt);if(!f.onGround){f.vy=Math.min(f.vy+GRAV*dt,620);f.y+=f.vy*dt;if(f.y+f.h>=GROUND_Y){f.y=GROUND_Y-f.h;f.vy=0;f.onGround=true}}}
-  const mid=S.mem?cx(b):(cx(p)+cx(b))/2,tg=Math.max(0,Math.min(WORLD_W-W,mid-W/2));G.camX+=(tg-G.camX)*Math.min(1,dt*4);
+  const mid=S.mem?cx(b):b.alive===false?cx(p):(cx(p)+cx(b))/2,tg=Math.max(0,Math.min(WORLD_W-W,mid-W/2));G.camX+=(tg-G.camX)*Math.min(1,dt*4);
   if(SC.rim!=null&&SC.rim>0){SC.rim-=dt;if(SC.rim<=0){SC.rim=0;sfx('rim');floatT(cx(p)+14,p.y-30,'咚 咚 吃～','#ffd23f',12,1.6,-14)}}
   if(S.mem&&S.S.id==='cangge'&&Math.random()<dt*1.4)floatT(cx(b)+(Math.random()<.5?-10:10),b.y-8,Math.random()<.5?'6～':'7～','#ffe8a8',10,1,-25);
   if(SC.typ){SC.typ.t+=dt;const n=Math.min(SC.typ.full.length,Math.floor(SC.typ.t*36));const s=[...SC.typ.full].slice(0,n).join('');if($('#dlgT').textContent!==s&&SC.typ.t<99)$('#dlgT').textContent=s}
@@ -3880,11 +4032,14 @@ function sceneUpdate(dt){if(!G||!SC)return;G.t+=dt;SC.t+=dt;const st=SC.st,S=G.s
     if(k>=1){scFinishFx(st);scNext()}}
   else if(st.fx==='revert'){if(Math.random()<.8)part(b.x+Math.random()*b.w,b.y+Math.random()*b.h,(Math.random()-.5)*30,-80-Math.random()*60,Math.random()<.6?'#2a1a3a':'#7a3aa8',.9,2,-40);
     setBossForm(b,1-Math.min(1,k/.7));if(k>.5)b.redEye=0;if(k>=1){scFinishFx(st);scNext()}}
-  else if(st.fx==='boss'){if(k>=1)scNext()}}
-function storyClear(st){const S=G.story,id=S.S.id,ci=S.ci,c=CHARS.find(x=>x.id===id);const fresh=unlockChar(id);
+  else if(st.fx==='boss'){if(k>=1)scNext()}
+  else if(st.fx==='crowd'){if(k>=1)scNext()}
+  else if(st.fx==='vanish'){if(b.alive!==false){for(let i=0;i<4;i++)G.parts.push({x:b.x+Math.random()*b.w,y:b.y+Math.random()*b.h,vx:(Math.random()-.5)*40,vy:-60-Math.random()*80,col:Math.random()<.5?'#ffffff':'#ffd23f',life:1,max:1,size:2,grav:-30});
+      if(k>.45){b.alive=false;burst(cx(b),b.y+b.h/2,40,['#ffffff','#ffd23f','#c08aff'],180,1,2);G.story.clearSky=1}}if(k>=1)scNext()}}
+function storyClear(st){const S=G.story,id=S.S.id,ci=S.ci,c=CHARS.find(x=>x.id===id);const fresh=unlockChar(skey(S.S));
   $('#dlg').style.display='none';SC=null;state='over';playMusic('menu');
   $('#seT').textContent=st.end||S.S.ch+' 通關！';
-  $('#seI').innerHTML='成功把<b>'+c.name+'（'+c.sub+'）</b>從黑霧中救回來了！'+(st.next?'<br><br><b>'+st.next+'</b>':'');
+  $('#seI').innerHTML=(st.info||'成功把<b>'+c.name+'（'+c.sub+'）</b>從黑霧中救回來了！')+(st.next?'<br><br><b>'+st.next+'</b>':'');
   spriteTo($('#seC'),CHARS.indexOf(c),false);$('#seC').style.display='';
   $('#bSeNext').style.display=ci+1<STORY.length?'':'none';$('#bSeNext').textContent='下一章';$('#bSeNext').onclick=()=>storyStart(ci+1);
   show('stEnd');if(fresh)sfx('bell')}
@@ -3896,7 +4051,7 @@ function storyEnd(win){const S=G.story,ci=S.ci;SC=null;state='over';$('#dlg').st
 function drawFogFace(g,x,y,r,t){for(let i=0;i<6;i++){const a=i/6*Math.PI*2+t*.8;pcircle(g,Math.round(x+Math.cos(a)*r*.6),Math.round(y+Math.sin(a)*r*.4),Math.round(r*.7),'#2a1a3a')}
   pcircle(g,x,y,r,'#14081c');const bl=Math.floor(t*1.5)%5===0&&(t*1.5%1)<.25;g.fillStyle='#ff2a3a';if(!bl){g.fillRect(x-5,y-2,3,2);g.fillRect(x+3,y-2,3,2)}else{g.fillRect(x-5,y-1,3,1);g.fillRect(x+3,y-1,3,1)}
   g.fillStyle='#7a3aa8';g.fillRect(x-3,y+4,7,1)}
-function drawFogSky(g,ox,t){const S=G.story;if(S.mem)return;g.fillStyle='rgba(30,8,44,.34)';g.fillRect(0,0,W,130);g.fillStyle='rgba(30,8,44,.16)';g.fillRect(0,130,W,50);
+function drawFogSky(g,ox,t){const S=G.story;if(S.mem||S.clearSky)return;g.fillStyle='rgba(30,8,44,.34)';g.fillRect(0,0,W,130);g.fillStyle='rgba(30,8,44,.16)';g.fillRect(0,130,W,50);
   const sx=ox*.15;for(let x=0;x<W;x+=2){const y1=Math.round(30+Math.sin((x+sx)*.045+t*.6)*8+Math.sin((x+sx)*.13-t*.9)*3),y2=Math.round(y1+16+Math.sin((x+sx)*.07+t*.4)*6);
     g.fillStyle='rgba(16,4,26,.6)';g.fillRect(x,0,2,y1);g.fillStyle='rgba(56,16,76,.38)';g.fillRect(x,y1,2,y2-y1)}
   for(let i=0;i<26;i++){const x=Math.round(((i*53+t*(8+i%5*3)-sx)%W+W)%W),y=Math.round(20+(i*29%60)+Math.sin(t+i)*4);g.fillStyle=i%3?'rgba(120,60,160,.5)':'rgba(10,2,16,.6)';g.fillRect(x,y,2,2)}}
@@ -3942,22 +4097,22 @@ function drawStoryHUD(g){const S=G.story,p=G.player,b=S.boss;
   g.fillStyle='#14121f';g.fillRect(hx+Math.round(hw/2),17,1,9);
   if(S.S.enR)enBar2(g,b,hx,29,hw,3);
   comboFx(g);banner2(g);drawRH(g,G.t);if(G.court)drawCourt(g,G.court);if(G.cut)drawCut(g,G.cut)}
-function spriteTo(cv,ci,lock){const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,cv.width,cv.height);const c=CHARS[ci];
-  const[pc,pg]=mk(24,40);drawTeacher(pg,baseBody({kind:'teacher',char:c,name:'',x:5,y:4,w:14,h:34,pal:c.pal,face:1,onGround:true}),0,0);
+function spriteTo(cv,ci,lock,pal){const g=cv.getContext('2d');g.imageSmoothingEnabled=false;g.clearRect(0,0,cv.width,cv.height);const c=CHARS[ci];
+  const[pc,pg]=mk(24,40);drawTeacher(pg,baseBody({kind:'teacher',char:c,name:'',x:5,y:4,w:14,h:34,pal:pal||c.pal,face:1,onGround:true,redEye:pal?1:0}),0,0);
   if(lock){pg.globalCompositeOperation='source-atop';pg.fillStyle='#14121f';pg.fillRect(0,0,24,40)}g.drawImage(pc,0,0,cv.width,cv.height)}
 function setBtnLabels(c){const b=c.btn;$('#s1t').textContent=b[0];$('#s3t').textContent=b[2];$('#s4t').textContent=b[3];if(typeof s2t!=='undefined'&&s2t)s2t.textContent=b[1]}
-function buildStory(){const box=$('#chList');box.innerHTML='';chsDrag(box);const curI=Math.max(0,STORY.findIndex((S,i)=>chapterOpen(i)&&!UNL.set.has(S.id)));
+function buildStory(){const box=$('#chList');box.innerHTML='';chsDrag(box);const curI=Math.max(0,STORY.findIndex((S,i)=>chapterOpen(i)&&!UNL.set.has(skey(S))));
   if(buildStory.sel==null||!STORY[buildStory.sel])buildStory.sel=curI;let doneN=0;
-  STORY.forEach((S,i)=>{const open=chapterOpen(i),done=UNL.set.has(S.id),c=CHARS.find(x=>x.id===S.id);if(done)doneN++;
+  STORY.forEach((S,i)=>{const open=chapterOpen(i),done=UNL.set.has(skey(S)),c=CHARS.find(x=>x.id===S.id);if(done)doneN++;
     const d=document.createElement('button');d.className='stn'+(open?'':' lock')+(done?' done':'')+(open&&!done?' cur':'')+(i===buildStory.sel?' sel':'');
-    d.innerHTML='<span class="nd">'+(done?'✓':open?(i+1):'🔒')+'</span><span class="lb">'+(i+1)+' '+(open?esc(S.name):'？？？')+'<i>'+(open?esc(c.name):'未解鎖')+'</i></span>';
+    d.innerHTML='<span class="nd">'+(done?'✓':open?(i+1):'🔒')+'</span><span class="lb">'+(S.finale?'終':(i+1))+' '+(open?esc(S.name):'？？？')+'<i>'+(open?esc(S.bossName||c.name):'未解鎖')+'</i></span>';
     d.onclick=()=>{if(box._moved)return;auInit();sfx('ui');buildStory.sel=i;buildStory()};box.appendChild(d)});
   $('#stProg').textContent='進度 '+doneN+' / '+STORY.length;
-  const i=buildStory.sel,S=STORY[i],open=chapterOpen(i),done=UNL.set.has(S.id),c=CHARS.find(x=>x.id===S.id);
+  const i=buildStory.sel,S=STORY[i],open=chapterOpen(i),done=UNL.set.has(skey(S)),c=CHARS.find(x=>x.id===S.id);
   $('#stDet').innerHTML='<em>'+esc(S.ch)+'</em><b>'+(open?esc(S.name):'？？？')+'</b><div class="stboss"><canvas width="48" height="80" id="stBossCv"></canvas><span>BOSS<i>'+(open?esc(S.title||c.name):'？？？')+'</i></span></div>'+
-    '<p>'+(done?'已通關！'+esc(c.name)+' 已經在所有模式解鎖，可以再挑戰一次。':open?'Boss 每隔一段時間會露出弱點，抓準時機猛攻。過關後 '+esc(c.name)+' 會在所有模式解鎖。':'先通過'+esc(STORY[i-1].ch)+'才能挑戰。')+'</p>'+
+    '<p>'+(S.finale?(done?'已通關！謝謝你陪貓娘走到最後。可以再看一次結局。':open?'最終章。黑霧的本體在頂樓等著貓娘——這一次，它長得跟貓娘一模一樣。':'先通過'+esc(STORY[i-1].ch)+'才能挑戰。'):done?'已通關！'+esc(c.name)+' 已經在所有模式解鎖，可以再挑戰一次。':open?'Boss 每隔一段時間會露出弱點，抓準時機猛攻。過關後 '+esc(c.name)+' 會在所有模式解鎖。':'先通過'+esc(STORY[i-1].ch)+'才能挑戰。')+'</p>'+
     '<button class="mb'+(open?'':' ghost')+'" id="bStGo"'+(open?'':' disabled')+'>'+(done?'再挑戰一次':open?'開始'+esc(S.ch):'🔒 尚未解鎖')+'</button>';
-  spriteTo($('#stBossCv'),CHARS.indexOf(c),!open);
+  spriteTo($('#stBossCv'),CHARS.indexOf(c),!open,S.finale?shadowPal(c.pal):null);
   $('#bStGo').onclick=()=>{if(!open)return;auInit();sfx('ui');storyStart(i)};
   const cur=box.children[buildStory.sel];requestAnimationFrame(()=>{if(cur)box.scrollLeft=cur.offsetLeft-(box.clientWidth-cur.offsetWidth)/2})}
 function chsDrag(box){if(box._dg)return;box._dg=1;let down=false,sx=0,sl=0;
