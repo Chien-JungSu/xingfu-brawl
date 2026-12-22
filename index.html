@@ -564,6 +564,13 @@ b.rb{background:linear-gradient(90deg,#ff7a7a,#ffd23f,#7aff9a,#7fe0ff,#d0a0ff);-
 .mpick{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}.mpick .mcard{padding-left:2px;padding-right:2px;min-width:0}.mpick .mcard b{font-size:13px;white-space:nowrap}@media (max-height:380px){.lgo{min-height:60px!important}.lgo .mb{padding-top:4px!important;padding-bottom:4px!important;font-size:20px!important}.mpick .mcard{min-height:54px}}
 .mpick .mcard small{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bdtabs{display:flex;gap:6px}
+#admT{display:none;pointer-events:auto;position:absolute;top:calc(30px + env(safe-area-inset-top));left:calc(50% + 26px);width:28px;height:24px;align-items:center;justify-content:center;font-size:13px;background:#2a2450;color:#fff;box-shadow:0 -3px 0 #000,0 3px 0 #000,-3px 0 0 #000,3px 0 0 #000;opacity:.85;cursor:pointer}
+body.isadm #ctrl.show #admT{display:flex}
+#admP{position:fixed;inset:0;z-index:95;display:none;align-items:flex-start;justify-content:flex-end;pointer-events:none}#admP.show{display:flex}
+.admw{pointer-events:auto;margin:calc(56px + env(safe-area-inset-top)) 12px 0 0;width:min(300px,70vw);background:rgba(20,16,40,.94);border:3px solid #000;box-shadow:0 0 0 2px #6a5ad8;padding:8px 10px;display:flex;flex-direction:column;gap:6px;color:#e5e8ff;font-size:12px}
+.admh{display:flex;justify-content:space-between;align-items:center}.admh b{color:var(--y)}
+.admw{max-height:calc(100vh - 70px);overflow:auto}.admw label{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 6px;font-size:12px}.admw label span{color:var(--y);font-weight:900}.admw input[type=range]{width:100%;margin:0}
+.admr{display:flex;flex-wrap:wrap;gap:6px}.admw .admc{flex-wrap:nowrap;white-space:nowrap;justify-content:flex-start;gap:3px}.admw .admc input{width:14px;height:14px;margin:0}.admw .chip{font-size:11px;padding:3px 8px}.admn{font-size:11px;color:#ffb0a0;min-height:0}
 #rkres{overflow:hidden;justify-content:center;background:#1a1640;padding-top:max(14px,env(safe-area-inset-top))!important;padding-bottom:10px}
 #rkres.rkW{background:#2a1d5c}#rkres.rkL{background:#1b1a30}
 .rkbg{position:absolute;inset:0;overflow:hidden;pointer-events:none}.rkrays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.07) 0 9deg,transparent 9deg 18deg);animation:rkspin 30s linear infinite;pointer-events:none}
@@ -620,7 +627,15 @@ body.rhOn #ctrl{visibility:hidden}
   <div class="b" id="s3" data-k="s3"><span id="s3t">召喚</span><em>技3</em><b class="cdn"></b></div>
   <div class="b" id="atk" data-k="atk"><span>攻</span></div>
   <div id="pz">II</div>
+  <div id="admT">🛠</div>
 </div>
+<div id="admP"><div class="admw"><div class="admh"><b>🛠 管理員工具</b><button class="chip" id="admX">關閉</button></div>
+  <div class="admn" id="admN"></div>
+  <label>傷害倍率 <span id="admDv">×1</span><input type="range" id="admD" min="0.5" max="10" step="0.5" value="1"></label>
+  <label>最大血量 <span id="admHv">1000</span><input type="range" id="admH" min="500" max="20000" step="500" value="1000"></label>
+  <div class="admr"><button class="chip" id="admFull">回滿血</button><button class="chip" id="admUlt">大招充滿</button><button class="chip del" id="admRst">全部重設</button></div>
+  <div class="admr"><label class="admc"><input type="checkbox" id="admG"> 無敵</label><label class="admc"><input type="checkbox" id="admC"> 技能無冷卻</label><label class="admc"><input type="checkbox" id="admE"> 無限大招</label></div>
+</div></div>
 
 <div class="scr show" id="tap">
   <div class="logo">興附亂鬥</div>
@@ -1411,7 +1426,7 @@ let FID=0;
 function baseBody(o){return Object.assign({id:++FID,vx:0,vy:0,face:1,onGround:false,jumps:2,stun:0,kbT:0,hurt:0,cast:0,castType:0,cd:[0,0,0,0,0],en:0,ultLock:0,rootT:0,foamT:0,weakT:0,essay:null,silenceT:0,pinT:0,jailT:0,channel:null,dmgFrom:null,pp:null,swimD:null,smash:null,inWater:false,ppSwing:0,koT:0,punchT:0,atkCd:1,dash:null,atkT:0,atkDur:0,combo:0,comboWin:0,queued:false,hitSet:null,walkT:0,dmgMul:1,isClone:false,alive:true},o)}
 function makeTeacher(ci,x,team){const c=CHARS[ci];return baseBody({kind:'teacher',char:c,name:c.name,x,y:GROUND_Y-34,w:14,h:34,hp:c.hp,maxHp:c.hp,team,pal:c.pal})}
 function makeDummy(x){return baseBody({kind:'dummy',name:'人機',x,y:GROUND_Y-40,w:18,h:40,hp:3000,maxHp:3000,team:2,homeX:x,sinceHit:9,koT:0,face:-1})}
-function newGame(){G={t:0,fighters:[],projs:[],terrains:[],parts:[],floats:[],fx:[],foams:[],swords:[],pillars:[],hands:[],court:null,exec:null,pool:null,waves:[],domain:null,freeze:0,shake:0,camX:0,combo:0,comboT:0,maxCombo:0,total:0,paused:false,banner:null};
+function newGame(){admReset(true);G={t:0,fighters:[],projs:[],terrains:[],parts:[],floats:[],fx:[],foams:[],swords:[],pillars:[],hands:[],court:null,exec:null,pool:null,waves:[],domain:null,freeze:0,shake:0,camX:0,combo:0,comboT:0,maxCombo:0,total:0,paused:false,banner:null};
   G.booths=[];G.mkts=[];G.crash=null;const p=makeTeacher(selChar,220,1);G.player=p;const d=makeDummy(560);G.dummy=d;G.fighters.push(p,d);G.camX=0;initPassives()}
 
 const ov=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
@@ -1439,7 +1454,7 @@ function burst(x,y,n,cols,sp=120,life=.5,size=1){for(let i=0;i<n;i++){const a=Ma
 function floatT(x,y,text,col='#fff',size=9,life=.8,vy=-40){G.floats.push({x,y,text,col,size,life,max:life,vy})}
 
 function damage(src,tgt,dmg,o={}){
-  if(!tgt.alive||tgt.koT>0||tgt.invT>0)return;
+  if(!tgt.alive||tgt.koT>0||tgt.invT>0||tgt.admGod)return;
   if(ccPre(src,tgt,dmg,o))return;
   if(tgt.boss&&G.story){o=Object.assign({},o);if(o.kb)o.kb*=.35;if(o.up)o.up*=.4;if(o.stun)o.stun*=.4;if(o.kbT)o.kbT*=.5}
   // 廣順桌球霸體：一般攻擊打不斷（不被擊退、短暫暈眩無效、受傷 -20%），大招或累積受傷 140 才會破
@@ -2173,6 +2188,31 @@ function drawWolfMan(g,e,ox,t){const fl=e.hurt>0.08,c=k=>fl?'#ffffff':k,f=e.face
   R(-3,-38+u,2,3,fur);R(2,-38+u,2,3,fur);R(-2,-37+u,1,1,'#ff9ab0');R(3,-37+u,1,1,'#ff9ab0');R(2,-33+u,2,1,'#ffd23f');
   if(!e.name)return;g.font='8px '+FONT;g.textAlign='center';g.textBaseline='bottom';const ny=by-48+u;g.fillStyle='#000';g.fillText(e.name+' 🐺',X+1,ny+1);g.fillStyle='#ffd23f';g.fillText(e.name+' 🐺',X,ny)}
 
+// ================= 管理員工具：即時調整自己的數值 =================
+const ADM={dmg:1,hp:null,god:false,nocd:false,inf:false,vis:false};
+function admOK(){return!!(ME&&ME.admin&&G&&G.player&&(!G.online||NET.role==='host'))}
+function admActive(){return ADM.dmg!==1||ADM.hp!=null||ADM.god||ADM.nocd||ADM.inf}
+function admReset(quiet){Object.assign(ADM,{dmg:1,hp:null,god:false,nocd:false,inf:false});const P=G&&G.player;if(P&&!quiet){P.dmgMul=1;P.admGod=0;const base=P.char.hp;if(P.maxHp!==base){P.hp=Math.max(1,Math.round(P.hp*base/P.maxHp));P.maxHp=base}}admSync()}
+function admApply(){const v=!!(ME&&ME.admin);if(v!==ADM.vis){ADM.vis=v;document.body.classList.toggle('isadm',v)}
+  if(!admActive()||!admOK())return;const P=G.player;
+  if(G.online&&!NET.admUsed){NET.admUsed=1;G.banner={text:'管理員測試模式・本場不計分',t:2.2};toast('已開啟管理員工具：這場連線對戰不會記錄戰績和排位')}
+  P.dmgMul=ADM.dmg;P.admGod=ADM.god?1:0;
+  if(ADM.hp!=null&&P.maxHp!==ADM.hp){P.hp=Math.max(1,Math.round(P.hp*ADM.hp/P.maxHp));P.maxHp=ADM.hp}
+  if(ADM.nocd&&P.cd)for(let i=1;i<4;i++)P.cd[i]=0;
+  if(ADM.inf)P.en=EN_MAX}
+function admSync(){const P=G&&G.player;const d=$('#admD'),h=$('#admH');if(!d)return;d.value=ADM.dmg;$('#admDv').textContent='×'+ADM.dmg;
+  const hv=ADM.hp!=null?ADM.hp:(P?P.maxHp:1000);h.value=hv;$('#admHv').textContent=hv;$('#admG').checked=ADM.god;$('#admC').checked=ADM.nocd;$('#admE').checked=ADM.inf;
+  const ok=admOK();for(const el of document.querySelectorAll('#admP input,#admP .admr button'))el.disabled=!ok;
+  $('#admN').textContent=!ok&&G&&G.online?'連線對戰中只有房主可以使用（你現在不是房主）':G&&G.online?'連線對戰中使用後，這場不會記錄戰績和排位':''}
+$('#admT').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();sfx('ui');const P=$('#admP');P.classList.toggle('show');admSync()});
+$('#admX').onclick=()=>{sfx('ui');$('#admP').classList.remove('show')};
+$('#admD').oninput=e=>{ADM.dmg=+e.target.value;$('#admDv').textContent='×'+ADM.dmg};
+$('#admH').oninput=e=>{ADM.hp=+e.target.value;$('#admHv').textContent=ADM.hp};
+$('#admG').onchange=e=>{ADM.god=e.target.checked};$('#admC').onchange=e=>{ADM.nocd=e.target.checked};$('#admE').onchange=e=>{ADM.inf=e.target.checked};
+$('#admFull').onclick=()=>{if(!admOK())return;const P=G.player;P.hp=P.maxHp;if(G.online&&!NET.admUsed){ADM.hp=P.maxHp}sfx('refill');floatT(cx(P),P.y-20,'回滿血','#7dff9a',10,1,-20)};
+$('#admUlt').onclick=()=>{if(!admOK())return;const P=G.player;P.en=EN_MAX;if(G.online&&!NET.admUsed){NET.admUsed=1;G.banner={text:'管理員測試模式・本場不計分',t:2.2}}sfx('chime')};
+$('#admRst').onclick=()=>{sfx('ui');admReset(false)};
+
 // ================= 小惠（健康與護理科） =================
 const XH_T=new Set(['xhrope','xhthermo']);
 function xhAllies(e){return G.fighters.filter(f=>f!==e&&f.team===e.team&&f.kind==='teacher'&&!f.isClone&&f.alive!==false&&!f.out)}
@@ -2611,7 +2651,7 @@ function updateFighter(e,it,dt){
   {const was=e.inWater;e.inWater=!!(G.pool&&G.pool.k>=1&&!G.pool.closing&&e.onGround&&Math.abs(e.y+e.h-GROUND_Y)<1.5);if(e.inWater&&!was&&G.t>.2)waterSplash(cx(e),GROUND_Y,1)}
 }
 
-function update(dt){
+function update(dt){admApply();
   G.t+=dt;
   czWorld(dt);
   xhWorld(dt);
@@ -3457,7 +3497,7 @@ function buildCards(){if(Date.now()-GCS_T>60000)gcsLoad().then(()=>{if($('#sel')
   d.appendChild(pc);d.insertAdjacentHTML('beforeend','<b>'+(c.ok?c.name:'？？？')+'</b><i>'+(lk?'🔒 故事解鎖':c.ok?c.sub:'敬請期待')+'</i>');
   if(selMode==='relay'){const k=RELAY.indexOf(i);if(k>=0){d.classList.add('sel');d.insertAdjacentHTML('beforeend','<em class="rlyN">'+(k+1)+'</em>')}}
   if(c.ok)d.onclick=()=>{selChar=i;if(selMode==='relay'&&unlocked(c)){const k=RELAY.indexOf(i);if(k>=0)RELAY.splice(k,1);else if(RELAY.length<3)RELAY.push(i);else toast('最多選 3 位，先點掉一位再換')}buildCards()};box.appendChild(d)});box.scrollTop=st0;
-  const sc=CHARS[selChar],lk=!unlocked(sc),si=STORY.findIndex(S=>S.id===sc.id);$('#cinfo').innerHTML=(GCS[sc.id]&&GCS[sc.id].g?'<div class="cst" style="justify-content:flex-start;margin:0 0 4px"><span>全服勝率</span>'+cstatHTML(sc.id)+'</div>':'')+(lk?'<b>🔒 尚未解鎖</b>：在故事模式'+(si>=0?'「'+STORY[si].ch+'」':'')+'打敗他就能使用。<br>':'')+sc.info;$('#bGo').classList.toggle('dim',lk)}
+  const sc=CHARS[selChar],lk=!unlocked(sc),si=STORY.findIndex(S=>S.id===sc.id);$('#cinfo').innerHTML=(GCS[sc.id]&&GCS[sc.id].g?'<div class="cst" style="justify-content:flex-start;margin:0 0 4px"><span>全服勝率</span>'+cstatHTML(sc.id)+'</div>':'')+(lk?'<b>🔒 尚未解鎖</b>：'+(sc.id==='maoniang'?'完成故事模式「最終章」後，就能在連線和所有模式使用貓娘。':'在故事模式'+(si>=0?'「'+STORY[si].ch+'」':'')+'打敗他就能使用。')+'<br>':'')+sc.info;$('#bGo').classList.toggle('dim',lk)}
 function startGame(){newGame();applyCos(G.player,myCos());cdStart();playMusic('battle');const b=CHARS[selChar].btn;$('#s1t').textContent=b[0];$('#s3t').textContent=b[2];$('#s4t').textContent=b[3];state='play';show(null);$('#ctrl').classList.add('show');last=performance.now();acc=0}
 function setPause(v){if(!G)return;if(v)inputReset();if(G.online){sfx('pause');show(v?'pause':null);$('#bDAtk2').style.display=$('#bResetD').style.display='none';$('#bResume').textContent='繼續（對戰不會暫停）';return}$('#bDAtk2').style.display=$('#bResetD').style.display=G.story?'none':'';$('#bResume').textContent='繼續';sfx('pause');G.paused=v;show(v?'pause':null);musSetVol()}
 function dLabel(){const t='人機：'+(dummyAtk?'會攻擊':'不動');$('#bDAtk').textContent=t;$('#bDAtk2').textContent=t}dLabel();
@@ -3493,7 +3533,7 @@ try{const mf={name:'興附亂鬥 SHCH Brawl',short_name:'興附亂鬥',start_url
 // ===================== 故事模式・貓娘・解鎖 =====================
 // ---------- 解鎖 ----------
 const UNL={def:['maoniang','guangshun','shishi'],set:new Set(lsGet('xfb_unlock',[]))};
-function unlocked(c){return!!(c&&c.ok&&c.id!=='maoniang')}
+function unlocked(c){return!!(c&&c.ok&&(c.id!=='maoniang'||UNL.set.has('finale')))}
 function selOK(){return unlocked(CHARS[selChar])?selChar:Math.max(0,CHARS.findIndex(c=>unlocked(c)))}
 function unlockChar(id){if(UNL.set.has(id))return false;UNL.set.add(id);lsSet('xfb_unlock',[...UNL.set]);
   if(ME&&!LOCAL)sbInit().then(sb=>sb.rpc('xfb_unlock',{cid:id})).catch(()=>{});return true}
@@ -4562,7 +4602,7 @@ async function hostStart(){const n=MODES[NET.mode].n;if(!NET.host||NET.members.l
 
 // ---------- 對戰 ----------
 const SPAWNS={2:[200,900],3:[180,550,920],4:[150,420,680,950],5:[130,340,550,760,970]};
-function beginOnline(players,mode,role,matchId){clearTimeout(NET.autoTimer);NET.started=true;NET.acFlag=0;NET.acEx=0;NET.role=role;NET.matchId=matchId||null;NET.pendingEnd=null;if(role==='client'&&matchId)AUTH.confirmMatch(matchId);NET.queueMode=null;NET.inputs={};NET.pend={};NET.ack={};NET.lastP={};NET.pressQ=[];NET.pressId=0;NET.pressAck=0;NET.pressSent=0;NET.vo={x:0,y:0};NET.wasPred=false;NET.inAt={};NET.q=0;NET.sentAt={};NET.rtt=0;NET.pred=null;NET.hist=[];NET.myWalk=0;NET.fmap=new Map();NET.sndq=[];NET.seq=0;NET.tick=0;NET.snapAt=0;NET.players=players;NET.snapEvery=players.length<=2?3:4;NET.sbuf=[];NET.off=null;NET.atkPred=0;inChOpen(players);NET.p2pN=0;NET.p2pTot=0;NET.p2pSnapAt=0;NET.lastS=0;setTimeout(()=>{if(G&&G.online&&NET.room)p2pStart(players)},NET.role==='host'?700:0);if(NET.role!=='host'){NET.peers={}}
+function beginOnline(players,mode,role,matchId){clearTimeout(NET.autoTimer);NET.started=true;NET.admUsed=0;NET.acFlag=0;NET.acEx=0;NET.role=role;NET.matchId=matchId||null;NET.pendingEnd=null;if(role==='client'&&matchId)AUTH.confirmMatch(matchId);NET.queueMode=null;NET.inputs={};NET.pend={};NET.ack={};NET.lastP={};NET.pressQ=[];NET.pressId=0;NET.pressAck=0;NET.pressSent=0;NET.vo={x:0,y:0};NET.wasPred=false;NET.inAt={};NET.q=0;NET.sentAt={};NET.rtt=0;NET.pred=null;NET.hist=[];NET.myWalk=0;NET.fmap=new Map();NET.sndq=[];NET.seq=0;NET.tick=0;NET.snapAt=0;NET.players=players;NET.snapEvery=players.length<=2?3:4;NET.sbuf=[];NET.off=null;NET.atkPred=0;inChOpen(players);NET.p2pN=0;NET.p2pTot=0;NET.p2pSnapAt=0;NET.lastS=0;setTimeout(()=>{if(G&&G.online&&NET.room)p2pStart(players)},NET.role==='host'?700:0);if(NET.role!=='host'){NET.peers={}}
   if(NET.lobby)NET.lobby.track(lobbyMeta({st:'play'}));
   newGame();G.fighters=[];G.dummy=null;G.player=null;G.online={mode,time:MATCH_TIME,over:false,players};cdStart();
   const xs=SPAWNS[players.length]||SPAWNS[4];
@@ -4679,7 +4719,7 @@ function hostAfterUpdate(){if(!G||!G.online)return;NET.tick++;
       if(teams.size===1)win=[...teams][0];
       else if(teams.size>1){const sc={};for(const f of live)sc[f.team]=(sc[f.team]||0)+f.stocks*10000+Math.max(0,f.hp);let best=-1;for(const t in sc){if(sc[t]>best){best=sc[t];win=+t}else if(sc[t]===best)win=null}}
       G.online.over=true;G.online.win=win;if(win!=null)for(const f of G.fighters)if(f.netUid&&f.team===win&&f.emoId)f.emoT=2.6;G.banner={text:win==null?'平手！':'勝負已分！',t:2};sfx('verdict');
-      const mid0=NET.matchId,room0=NET.room,win0=win;setTimeout(async()=>{await AUTH.finishMatch(mid0,win0);if(room0&&NET.room===room0)room0.send('end',{win:win0,matchId:mid0});if(NET.matchId===mid0)showResult(win0)},2600)}}
+      const mid0=NET.matchId,room0=NET.room,win0=win;setTimeout(async()=>{if(!NET.admUsed)await AUTH.finishMatch(mid0,win0);if(room0&&NET.room===room0)room0.send('end',{win:win0,matchId:mid0});if(NET.matchId===mid0)showResult(win0)},2600)}}
   if(NET.tick%snapEvery()===0&&NET.room){const relayTick=NET.tick%relayEvery()===0;let S=null,need=false;
     for(const p of NET.players){if(p.uid===ME.uid)continue;if(p2pOpenTo(p.uid)){S=S||snapshot();if(p2pSend(p.uid,'snap',S))continue}need=true}
     if(need&&relayTick){S=S||snapshot();NET.room.send('snap',S)}}
