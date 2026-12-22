@@ -1488,7 +1488,7 @@ function startAttack(e){
 function attackHitbox(e){const a=e.char.atk[e.combo];const s=e.scale||1,rg=a.range*s;return{x:e.face>0?e.x+e.w-2:e.x-rg+2,y:e.y+6*s,w:rg,h:24*s}}
 
 const EN_MAX=100;
-function enGain(e,v){if(!e||e.isClone||e.kind!=='teacher'||!(v>0))return;if(e.char&&e.char.id==='shishi'&&!e.boss)v*=.82;if(e.char&&e.char.id==='xiaoqi'&&!e.boss)v*=.82;if(e.char&&e.char.id==='zhizhi'&&!e.boss)v*=.62;if(e.char&&e.char.id==='chelsea'&&!e.boss)v*=.8;if((e.ultLock||0)>0)return;const b=e.en||0;e.en=Math.min(EN_MAX,b+v);
+function enGain(e,v){if(!e||e.isClone||e.kind!=='teacher'||!(v>0))return;if(e.boss)v*=.5;if(e.char&&e.char.id==='shishi'&&!e.boss)v*=.82;if(e.char&&e.char.id==='xiaoqi'&&!e.boss)v*=.82;if(e.char&&e.char.id==='zhizhi'&&!e.boss)v*=.62;if(e.char&&e.char.id==='chelsea'&&!e.boss)v*=.8;if((e.ultLock||0)>0)return;const b=e.en||0;e.en=Math.min(EN_MAX,b+v);
   if(b<EN_MAX&&e.en>=EN_MAX){floatT(cx(e),e.y-26,'大招集滿！','#ff9ad0',11,1.2,-22);if(e===G.player)sfx('bell')}}
 function useSkill(e,n){
   if(n>=1&&n<=4&&tqSilenced(e))return false;
@@ -3958,7 +3958,7 @@ function storyTick(dt){const S=G.story;if(!S)return;const b=S.boss,p=G.player;
   if(p.out){S.lost=1;S.loseT=2;sfx('doom');return}
   if(!S.fighting)return;const B=b.boss;
   for(let i=1;i<4;i++)if(b.cd[i]>0)b.cd[i]=Math.max(0,b.cd[i]-dt*((B.ph2?B.cdm+.5:B.cdm)-1));
-  if(B.enR&&!(b.ultLock>0))b.en=Math.min(EN_MAX,(b.en||0)+dt*B.enR*(B.ph2?1.6:1));
+  if(B.enR&&!(b.ultLock>0))b.en=Math.min(EN_MAX,(b.en||0)+dt*B.enR*.5*(B.ph2?1.3:1));
   if(!B.ph2&&b.hp<b.maxHp*.5){B.ph2=1;b.dmgMul*=1.15;G.banner={text:'狂暴化！',t:1.8};sfx('doom');G.shake=8;b.stun=0;b.kbT=0;
     burst(cx(b),b.y+b.h/2,30,['#c08aff','#2a1a3a','#ff3a5a'],200,.8,2);floatT(cx(b),b.y-20,'黑霧加深……','#c08aff',11,1.6,-15)}
   if(B.weakT>0){B.weakT-=dt;b.stun=Math.max(b.stun,.1);b.atkT=0;b.cast=0;b.channel=null;
